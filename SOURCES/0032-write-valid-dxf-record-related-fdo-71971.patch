@@ -1,0 +1,46 @@
+From 99643319b62c3673b57f31d61a4619625747a444 Mon Sep 17 00:00:00 2001
+From: Markus Mohrhard <markus.mohrhard@googlemail.com>
+Date: Sat, 30 Nov 2013 06:50:50 +0100
+Subject: [PATCH 032/109] write valid dxf record, related fdo#71971
+
+Change-Id: I99f4dfca78cc0fd5d9b947000a99f8414c2a899b
+(cherry picked from commit 7415fc31f5cdf7ff3f78dd304b9576b931a82aeb)
+Reviewed-on: https://gerrit.libreoffice.org/6878
+Reviewed-by: Eike Rathke <erack@redhat.com>
+Tested-by: Eike Rathke <erack@redhat.com>
+---
+ sc/source/filter/excel/xestyle.cxx | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/sc/source/filter/excel/xestyle.cxx b/sc/source/filter/excel/xestyle.cxx
+index 3186cda..486481a 100644
+--- a/sc/source/filter/excel/xestyle.cxx
++++ b/sc/source/filter/excel/xestyle.cxx
+@@ -3021,18 +3021,18 @@ void XclExpDxf::SaveXml( XclExpXmlStream& rStrm )
+     sax_fastparser::FSHelperPtr& rStyleSheet = rStrm.GetCurrentStream();
+     rStyleSheet->startElement( XML_dxf, FSEND );
+ 
+-    if (mpAlign)
+-        mpAlign->SaveXml(rStrm);
+-    if (mpBorder)
+-        mpBorder->SaveXml(rStrm);
+     if (mpFont)
+         mpFont->SaveXml(rStrm);
+     if (mpNumberFmt)
+         mpNumberFmt->SaveXml(rStrm);
+-    if (mpProt)
+-        mpProt->SaveXml(rStrm);
+     if (mpColor)
+         mpColor->SaveXml(rStrm);
++    if (mpAlign)
++        mpAlign->SaveXml(rStrm);
++    if (mpBorder)
++        mpBorder->SaveXml(rStrm);
++    if (mpProt)
++        mpProt->SaveXml(rStrm);
+     rStyleSheet->endElement( XML_dxf );
+ }
+ 
+-- 
+1.8.4.2
+

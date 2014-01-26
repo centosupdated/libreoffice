@@ -1,5 +1,5 @@
 # download path contains version without the last (fourth) digit
-%define libo_version 4.1.3
+%define libo_version 4.1.4
 # Should contain .alphaX / .betaX, if this is pre-release (actually
 # pre-RC) version. The pre-release string is part of tarball file names,
 # so we need a way to define it easily at one place.
@@ -249,23 +249,99 @@ Patch10: libreoffice-rhel6limits.patch
 Patch11: libreoffice-rhel6glib.patch
 %endif
 Patch12: 0001-do-not-build-LibreOffice_Test.patch
-Patch13: 0001-Resolves-rhbz-968892-force-render-full-grapheme-with.patch
-Patch14: 0001-Related-rhbz-968892-discard-impossible-languages-for.patch
-Patch15: 0002-Related-rhbz-968892-discard-impossible-languages-for.patch
-Patch16: 0001-Resolves-fdo-48835-application-menu-for-LibreOffice.patch
-Patch17: 0001-Make-charmap.cxx-compile-with-icu-4.4.patch
-Patch18: 0001-select-sheet-menu-as-a-right-click-popup-to-the-prev.patch
-Patch19: 0001-Resolves-rhbz-1013480-crash-in-EditLineList-operator.patch
-Patch20: 0001-Resolves-rhbz-1015281-crash-on-clicking-custom-anima.patch
-Patch21: 0001-Resolves-rhbz-996162-apparent-NULL-bullet-font.patch
-Patch22: 0001-fdo-70201-sw-eliminate-no-extent-RSID-only-AUTOFMT-h.patch
-Patch23: 0001-WaE-Wstrict-overflow-assuming-signed-overflow-does-n.patch
-Patch24: 0001-Related-rhbz-1020712-wrong-default-font-shown-in-edi.patch
-Patch25: 0001-Related-rhbz-919070-display-1-means-span-all-display.patch
-Patch26: 0001-fdo-67725-unoidl-AggregatingCursor-must-wrap-modules.patch
-Patch27: 0001-Resolves-rhbz-1021915-force-menubar-menus-to-be-up-d.patch
-Patch28: 0001-fdo-70968-Incorrect-rendering-of-Devanagari-short-i-.patch
-Patch29: 0001-resolved-fdo-56209-reviving-FilterFormulaParser.patch
+Patch13: 0001-Resolves-fdo-48835-application-menu-for-LibreOffice.patch
+Patch14: 0001-Make-charmap.cxx-compile-with-icu-4.4.patch
+Patch15: 0001-select-sheet-menu-as-a-right-click-popup-to-the-prev.patch
+Patch16: 0001-Resolves-rhbz-1013480-crash-in-EditLineList-operator.patch
+Patch17: 0001-Resolves-rhbz-1015281-crash-on-clicking-custom-anima.patch
+Patch18: 0001-Related-rhbz-919070-display-1-means-span-all-display.patch
+Patch19: 0001-Resolves-rhbz-1021915-force-menubar-menus-to-be-up-d.patch
+# beginning of additional 4.1 patches
+Patch20: 0002-EMF-Stroke-size-is-always-supposed-to-be-absolute.patch
+Patch21: 0003-fdo-61272-Do-the-mapping-correctly-both-for-WMF-and-.patch
+Patch22: 0004-EMF-Implement-line-dashing.patch
+Patch23: 0005-EMF-Parse-and-render-custom-line-cap-data.patch
+Patch24: 0006-EMF-Line-thickness-has-to-be-considered-when-drawing.patch
+Patch25: 0007-cairo-canvas-Line-dashing-size-depends-on-the-line-w.patch
+Patch26: 0011-resolved-fdo-67572-export-add-in-equivalents-as-inte.patch
+Patch27: 0012-resolved-fdo-61946-use-correct-TabDelta-for-UpdateRe.patch
+Patch28: 0013-resolved-fdo-53103-actually-use-the-external-data-fi.patch
+Patch29: 0014-resolved-fdo-67536-export-internal-equivalents-as-ad.patch
+Patch30: 0016-fix-2D-vs-3D-coordinatesystem-regression-fdo-67300.patch
+Patch31: 0017-fix-validation-error-for-OOXML-chart-export-related-.patch
+Patch32: 0020-fdo-72078-make-status-bar-text-localizable.patch
+Patch33: 0021-don-t-use-fixed-size-icon-sets-fdo-62652.patch
+Patch34: 0025-fdo-71056-add-sup-to-list-of-inline-help-XML-tags.patch
+Patch35: 0029-fdo-71434-don-t-show-master-text-if-PlaceHolder-type.patch
+Patch36: 0032-write-valid-dxf-record-related-fdo-71971.patch
+Patch37: 0036-EMF-Do-not-ignore-source-rectangle-of-the-image-to-b.patch
+Patch38: 0038-EMF-force-canvas-if-EMF-comments-are-used.patch
+Patch39: 0039-Relater-rhbz-903281-NULL-follow-frames-on-drag-drop.patch
+Patch40: 0040-fdo-69984-Handle-duplicate-field-names-correctly.patch
+Patch41: 0042-fdo-71892-sw-fix-crash-when-pasting-table-in-footnot.patch
+Patch42: 0043-fdo-69518-Correctly-handle-the-old-constraint-syntax.patch
+Patch43: 0044-Do-not-create-paths-starting-when-root-is-just.patch
+Patch44: 0046-fdo-66984-Define-an-assignment-operator-to-prevent-d.patch
+Patch45: 0047-EMF-Fill-line-cap-object-if-EmfPlusCustomLineCapData.patch
+Patch46: 0049-fdo-72488-Broken-text-when-showing-visible-space.patch
+Patch47: 0050-CID-736170-CID-736171-CID-736172-Out-of-Bounds-read-.patch
+Patch48: 0056-sax-xmloff-fix-ODF-import-export-of-text-time-text-t.patch
+Patch49: 0057-fdo-66969-Set-selected-page-name-after-building-all-.patch
+Patch50: 0058-fdo-66969-Reset-group-dimension-data-from-all-refere.patch
+Patch51: 0059-fdo-68160-Revert-Resolves-ii122335-Disabling-the-old.patch
+Patch52: 0060-fdo-66864-Return-from-full-screen-should-restore-too.patch
+Patch53: 0061-fdo-70499-selectn-of-lock-unlocked-cells-with-worksh.patch
+Patch54: 0063-correctly-dispose-to-avoid-cyclic-dependencies.patch
+Patch55: 0064-disposed-but-not-dtored.patch
+Patch56: 0065-fdo-72697-accept-future-loext-sender-initials.patch
+Patch57: 0066-odbc-DBMetaData-NULL-pattern-equivalent-to-not-foo.patch
+Patch58: 0067-fdo-72697-actually-write-this-only-in-ODF-1.2-extend.patch
+Patch59: 0068-fdo-72163-fix-safer-way.patch
+Patch60: 0071-Do-not-use-Boost-in-SDK-examples.patch
+Patch61: 0072-Keep-using-component_getImplementationEnvironment-in.patch
+Patch62: 0073-Avoid-inaccurate-floating-point-computations.patch
+Patch63: 0074-fdo-72850-ODF-export-don-t-export-spurious-style-dis.patch
+Patch64: 0075-m_bHasActive-must-be-false-after-last-visible-entry-.patch
+Patch65: 0076-fdo-60705-Don-t-discard-valid-printing-options.patch
+Patch66: 0077-fdo-70232-sw-brown-paper-bag-fix-for-header-sharing-.patch
+Patch67: 0078-fdo-69065-sw-fix-mirrored-page-style-with-first-page.patch
+Patch68: 0079-fdo-71429-sw-fix-crashes-when-changing-header-first-.patch
+Patch69: 0080-XMLPropertyMapEntry-mbImportOnly-and-XMLPropertySetM.patch
+Patch70: 0081-prepare-to-read-loext-vertical-justify-fdo-72922.patch
+Patch71: 0082-prepare-to-accept-loext-contextual-spacing-fdo-58112.patch
+Patch72: 0083-fdo-67370-Hyphens-are-not-visible-in-tagged-PDF.patch
+Patch73: 0084-fdo-72916-correct-rounding-of-time-part-of-DateTime.patch
+Patch74: 0085-Fix-stepping-to-the-next-change.patch
+Patch75: 0086-DOCX-import-close-rPrChange-properly.patch
+Patch76: 0088-fdo-65090-RTF-filter-import-RTF_CLMGF-and-RTF_CLMRG.patch
+Patch77: 0089-Resolves-fdo-72961-Crash-when-you-open-ODFver.1.0-1..patch
+Patch78: 0090-fdo-39206-Add-support-for-image-transformation-in-SV.patch
+Patch79: 0091-EMF-Integer-coordinate-values-are-signed.patch
+Patch80: 0092-EMF-actually-use-lineJoin-attribute-for-polygons.patch
+Patch81: 0093-EMF-mapping-can-rotate-the-width-vector-so-use-resul.patch
+Patch82: 0095-Resolves-fdo-72464-Character-line-break-is-set-to-0-.patch
+Patch83: 0096-Make-CalcFocusRect-look-right.patch
+Patch84: 0097-die-binfilter-die-die-die.patch
+Patch85: 0099-added-EEK-and-LVL-to-EUROCONVERT-EUR-to-LV-locale-da.patch
+Patch86: 0100-cp-2013101510000026-wrong-highlight-of-commented-tex.patch
+Patch87: 0101-cp-2013101510000026-fix-doc-export-of-comments-initi.patch
+Patch88: 0102-cp-2013101510000026-doc-export-of-commented-text-ran.patch
+Patch89: 0103-cp-2013101510000026-doc-import-of-comments-affecting.patch
+Patch90: 0104-pages-with-equal-Priority-and-Class-getting-dropped.patch
+Patch91: 0105-only-write-new-element-and-attributes-in-ODF-1.2-ext.patch
+Patch92: 0106-read-elements-attribs-written-to-extension-namespace.patch
+Patch93: 0107-cp-2013101510000026-fix-file-coruption-caused-by-com.patch
+Patch94: 0108-Fix-fdo-70807-Page-Style-method-isInUse-broken.patch
+Patch95: 0109-No-serviceNames-attribute-in-Loader.patch
+Patch96: 0001-n-839727-rhbz-1038176-Crash-fix.patch
+Patch97: 0002-fdo-72645-Allow-GETPIVOTDATA-to-get-result-from-leaf.patch
+Patch98: 0003-fdo-72645-Case-insensitive-string-comparison-in-GETP.patch
+Patch99: 0004-fdo-72774-Ensure-that-all-the-group-fields-are-in-ca.patch
+Patch100: 0005-fdo-72774-Generate-correct-group-items-for-the-year-.patch
+Patch101: 0006-fix-occasional-crash-on-dragging-and-dropping-pages-.patch
+Patch102: 0007-fdo-37167-create-statement-before-execute-wasNull-ge.patch
+Patch103: 0008-fdo-72219-Fix-for-corruption-of-symbols-in-docx.patch
+# end of additional 4.1 patches
 
 %define instdir %{_libdir}
 %define baseinstdir %{instdir}/libreoffice
@@ -652,6 +728,7 @@ used as a backend server for e.g. document conversion.
 %package glade
 Summary: Support for creating LibreOffice dialogs in glade
 Group: Development/Libraries
+Requires: %{name}-ure = %{epoch}:%{version}-%{release}
 Requires: %{name}-core = %{epoch}:%{version}-%{release}
 Requires: glade3-libgladeui
 
@@ -897,7 +974,7 @@ Rules for auto-correcting common %{langname} typing errors. \
 %langpack -l nr -n %{langpack_lang} -F -H -o nr_ZA
 %define langpack_lang Northern Sotho
 %langpack -l nso -n %{langpack_lang} -F -H -o nso_ZA -w nso_ZA
-%langpack -l or -n Oriya -F -H -Y -s ctl -o or_IN -w or_IN
+%langpack -l or -n Odia -F -H -Y -s ctl -o or_IN -w or_IN
 %langpack -l pa -n Punjabi -F -H -Y -s ctl -L pa-IN -O -v pa_IN -w pa_IN
 %langpack -l pl -n Polish -F -H -Y -M -A -T -X -o pl_PL -V -w pl_PL
 %define langpack_lang Brazilian Portuguese
@@ -1013,23 +1090,97 @@ mv -f redhat.soc extras/source/palettes/standard.soc
 %patch11 -p1 -b .rhel6glib.patch
 %endif
 %patch12 -p1 -b .do-not-build-LibreOffice_Test.patch
-%patch13 -p1 -b .rhbz-968892-force-render-full-grapheme-with.patch
-%patch14 -p1 -b .rhbz-968892-discard-impossible-languages-for.patch
-%patch15 -p1 -b .rhbz-968892-discard-impossible-languages-for.patch
-%patch16 -p1 -b .fdo-48835-application-menu-for-LibreOffice.patch
-%patch17 -p1 -b .Make-charmap.cxx-compile-with-icu-4.4.patch
-%patch18 -p1 -b .select-sheet-menu-as-a-right-click-popup-to-the-prev.patch
-%patch19 -p1 -b .rhbz-1013480-crash-in-EditLineList-operator.patch
-%patch20 -p1 -b .rhbz-1015281-crash-on-clicking-custom-anima.patch
-%patch21 -p1 -b .rhbz-996162-apparent-NULL-bullet-font.patch
-%patch22 -p1 -b .fdo-70201-sw-eliminate-no-extent-RSID-only-AUTOFMT-h.patch
-%patch23 -p1 -b .WaE-Wstrict-overflow-assuming-signed-overflow-does-n.patch
-%patch24 -p1 -b .rhbz-1020712-wrong-default-font-shown-in-edi.patch
-%patch25 -p1 -b .rhbz-919070-display-1-means-span-all-display.patch
-%patch26 -p1 -b .fdo-67725-unoidl-AggregatingCursor-must-wrap-modules.patch
-%patch27 -p1 -b .rhbz-1021915-force-menubar-menus-to-be-up-d.patch
-%patch28 -p1 -b .fdo-70968-Incorrect-rendering-of-Devanagari-short-i-.patch
-%patch29 -p1 -b .resolved-fdo-56209-reviving-FilterFormulaParser.patch
+%patch13 -p1 -b .fdo-48835-application-menu-for-LibreOffice.patch
+%patch14 -p1 -b .Make-charmap.cxx-compile-with-icu-4.4.patch
+%patch15 -p1 -b .select-sheet-menu-as-a-right-click-popup-to-the-prev.patch
+%patch16 -p1 -b .rhbz-1013480-crash-in-EditLineList-operator.patch
+%patch17 -p1 -b .rhbz-1015281-crash-on-clicking-custom-anima.patch
+%patch18 -p1 -b .rhbz-919070-display-1-means-span-all-display.patch
+%patch19 -p1 -b .rhbz-1021915-force-menubar-menus-to-be-up-d.patch
+%patch20 -p1 -b .EMF-Stroke-size-is-always-supposed-to-be-absolute.patch
+%patch21 -p1 -b .fdo-61272-Do-the-mapping-correctly-both-for-WMF-and-.patch
+%patch22 -p1 -b .EMF-Implement-line-dashing.patch
+%patch23 -p1 -b .EMF-Parse-and-render-custom-line-cap-data.patch
+%patch24 -p1 -b .EMF-Line-thickness-has-to-be-considered-when-drawing.patch
+%patch25 -p1 -b .cairo-canvas-Line-dashing-size-depends-on-the-line-w.patch
+%patch26 -p1 -b .resolved-fdo-67572-export-add-in-equivalents-as-inte.patch
+%patch27 -p1 -b .resolved-fdo-61946-use-correct-TabDelta-for-UpdateRe.patch
+%patch28 -p1 -b .resolved-fdo-53103-actually-use-the-external-data-fi.patch
+%patch29 -p1 -b .resolved-fdo-67536-export-internal-equivalents-as-ad.patch
+%patch30 -p1 -b .fix-2D-vs-3D-coordinatesystem-regression-fdo-67300.patch
+%patch31 -p1 -b .fix-validation-error-for-OOXML-chart-export-related-.patch
+%patch32 -p1 -b .fdo-72078-make-status-bar-text-localizable.patch
+%patch33 -p1 -b .don-t-use-fixed-size-icon-sets-fdo-62652.patch
+%patch34 -p1 -b .fdo-71056-add-sup-to-list-of-inline-help-XML-tags.patch
+%patch35 -p1 -b .fdo-71434-don-t-show-master-text-if-PlaceHolder-type.patch
+%patch36 -p1 -b .write-valid-dxf-record-related-fdo-71971.patch
+%patch37 -p1 -b .EMF-Do-not-ignore-source-rectangle-of-the-image-to-b.patch
+%patch38 -p1 -b .EMF-force-canvas-if-EMF-comments-are-used.patch
+%patch39 -p1 -b .Relater-rhbz-903281-NULL-follow-frames-on-drag-drop.patch
+%patch40 -p1 -b .fdo-69984-Handle-duplicate-field-names-correctly.patch
+%patch41 -p1 -b .fdo-71892-sw-fix-crash-when-pasting-table-in-footnot.patch
+%patch42 -p1 -b .fdo-69518-Correctly-handle-the-old-constraint-syntax.patch
+%patch43 -p1 -b .Do-not-create-paths-starting-when-root-is-just.patch
+%patch44 -p1 -b .fdo-66984-Define-an-assignment-operator-to-prevent-d.patch
+%patch45 -p1 -b .EMF-Fill-line-cap-object-if-EmfPlusCustomLineCapData.patch
+%patch46 -p1 -b .fdo-72488-Broken-text-when-showing-visible-space.patch
+%patch47 -p1 -b .CID-736170-CID-736171-CID-736172-Out-of-Bounds-read-.patch
+%patch48 -p1 -b .sax-xmloff-fix-ODF-import-export-of-text-time-text-t.patch
+%patch49 -p1 -b .fdo-66969-Set-selected-page-name-after-building-all-.patch
+%patch50 -p1 -b .fdo-66969-Reset-group-dimension-data-from-all-refere.patch
+%patch51 -p1 -b .fdo-68160-Revert-Resolves-ii122335-Disabling-the-old.patch
+%patch52 -p1 -b .fdo-66864-Return-from-full-screen-should-restore-too.patch
+%patch53 -p1 -b .fdo-70499-selectn-of-lock-unlocked-cells-with-worksh.patch
+%patch54 -p1 -b .correctly-dispose-to-avoid-cyclic-dependencies.patch
+%patch55 -p1 -b .disposed-but-not-dtored.patch
+%patch56 -p1 -b .fdo-72697-accept-future-loext-sender-initials.patch
+%patch57 -p1 -b .odbc-DBMetaData-NULL-pattern-equivalent-to-not-foo.patch
+%patch58 -p1 -b .fdo-72697-actually-write-this-only-in-ODF-1.2-extend.patch
+%patch59 -p1 -b .fdo-72163-fix-safer-way.patch
+%patch60 -p1 -b .Do-not-use-Boost-in-SDK-examples.patch
+%patch61 -p1 -b .Keep-using-component_getImplementationEnvironment-in.patch
+%patch62 -p1 -b .Avoid-inaccurate-floating-point-computations.patch
+%patch63 -p1 -b .fdo-72850-ODF-export-don-t-export-spurious-style-dis.patch
+%patch64 -p1 -b .m_bHasActive-must-be-false-after-last-visible-entry-.patch
+%patch65 -p1 -b .fdo-60705-Don-t-discard-valid-printing-options.patch
+%patch66 -p1 -b .fdo-70232-sw-brown-paper-bag-fix-for-header-sharing-.patch
+%patch67 -p1 -b .fdo-69065-sw-fix-mirrored-page-style-with-first-page.patch
+%patch68 -p1 -b .fdo-71429-sw-fix-crashes-when-changing-header-first-.patch
+%patch69 -p1 -b .XMLPropertyMapEntry-mbImportOnly-and-XMLPropertySetM.patch
+%patch70 -p1 -b .prepare-to-read-loext-vertical-justify-fdo-72922.patch
+%patch71 -p1 -b .prepare-to-accept-loext-contextual-spacing-fdo-58112.patch
+%patch72 -p1 -b .fdo-67370-Hyphens-are-not-visible-in-tagged-PDF.patch
+%patch73 -p1 -b .fdo-72916-correct-rounding-of-time-part-of-DateTime.patch
+%patch74 -p1 -b .Fix-stepping-to-the-next-change.patch
+%patch75 -p1 -b .DOCX-import-close-rPrChange-properly.patch
+%patch76 -p1 -b .fdo-65090-RTF-filter-import-RTF_CLMGF-and-RTF_CLMRG.patch
+%patch77 -p1 -b .Resolves-fdo-72961-Crash-when-you-open-ODFver.1.0-1..patch
+%patch78 -p1 -b .fdo-39206-Add-support-for-image-transformation-in-SV.patch
+%patch79 -p1 -b .EMF-Integer-coordinate-values-are-signed.patch
+%patch80 -p1 -b .EMF-actually-use-lineJoin-attribute-for-polygons.patch
+%patch81 -p1 -b .EMF-mapping-can-rotate-the-width-vector-so-use-resul.patch
+%patch82 -p1 -b .Resolves-fdo-72464-Character-line-break-is-set-to-0-.patch
+%patch83 -p1 -b .Make-CalcFocusRect-look-right.patch
+%patch84 -p1 -b .die-binfilter-die-die-die.patch
+%patch85 -p1 -b .added-EEK-and-LVL-to-EUROCONVERT-EUR-to-LV-locale-da.patch
+%patch86 -p1 -b .cp-2013101510000026-wrong-highlight-of-commented-tex.patch
+%patch87 -p1 -b .cp-2013101510000026-fix-doc-export-of-comments-initi.patch
+%patch88 -p1 -b .cp-2013101510000026-doc-export-of-commented-text-ran.patch
+%patch89 -p1 -b .cp-2013101510000026-doc-import-of-comments-affecting.patch
+%patch90 -p1 -b .pages-with-equal-Priority-and-Class-getting-dropped.patch
+%patch91 -p1 -b .only-write-new-element-and-attributes-in-ODF-1.2-ext.patch
+%patch92 -p1 -b .read-elements-attribs-written-to-extension-namespace.patch
+%patch93 -p1 -b .cp-2013101510000026-fix-file-coruption-caused-by-com.patch
+%patch94 -p1 -b .Fix-fdo-70807-Page-Style-method-isInUse-broken.patch
+%patch95 -p1 -b .No-serviceNames-attribute-in-Loader.patch
+%patch96 -p1 -b .n-839727-rhbz-1038176-Crash-fix.patch
+%patch97 -p1 -b .fdo-72645-Allow-GETPIVOTDATA-to-get-result-from-leaf.patch
+%patch98 -p1 -b .fdo-72645-Case-insensitive-string-comparison-in-GETP.patch
+%patch99 -p1 -b .fdo-72774-Ensure-that-all-the-group-fields-are-in-ca.patch
+%patch100 -p1 -b .fdo-72774-Generate-correct-group-items-for-the-year-.patch
+%patch101 -p1 -b .fix-occasional-crash-on-dragging-and-dropping-pages-.patch
+%patch102 -p1 -b .fdo-37167-create-statement-before-execute-wasNull-ge.patch
+%patch103 -p1 -b .fdo-72219-Fix-for-corruption-of-symbols-in-docx.patch
 
 # TODO: check this
 # these are horribly incomplete--empty translations and copied english
@@ -1040,6 +1191,12 @@ rm -rf translations/source/{gu,he,hr}/helpcontent2
 cp -r translations/source/en-GB translations/source/ms
 cp -r translations/source/en-GB translations/source/ur
 %endif
+
+# fdo#54514 fix Tango icon names
+pushd icon-themes/tango/cmd
+    mv previouspage.png sc_previouspage.png
+    mv sc_gotoendodoc.png sc_gotoendofdoc.png
+popd
 
 %build
 echo build start time is `date`, diskspace: `df -h . | tail -n 1`
@@ -2121,6 +2278,25 @@ update-desktop-database %{_datadir}/applications &> /dev/null || :
 %endif
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1:4.1.4.2-3
+- Mass rebuild 2014-01-24
+
+* Mon Jan 13 2014 Caolán McNamara <caolanm@redhat.com> - 1:4.1.4.2-2
+- Resolves: rhbz#1040777 rename "Oriya" to "Odia"
+
+* Wed Jan 08 2014 David Tardon <dtardon@redhat.com> - 1:4.1.4.2-1
+- Resolves: rhbz#1049791 rebase to 4.1.4
+- also add a load of 4.1.5 patches
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1:4.1.3.2-6
+- Mass rebuild 2013-12-27
+
+* Wed Dec 11 2013 Caolán McNamara <caolanm@redhat.com> - 1:4.1.3.2-5
+- Resolves: rhbz#1035092 no shortcut key for Italian Tools
+
+* Tue Nov 12 2013 David Tardon <dtardon@redhat.com> - 1:4.1.3.2-4
+- Related: rhbz#1019277 fix rpmdiff problem
+
 * Fri Nov 01 2013 David Tardon <dtardon@redhat.com> - 1:4.1.3.2-3
 - Resolves: rhbz#1019277 rebase libreoffice to 4.1.3
 

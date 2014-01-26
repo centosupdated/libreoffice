@@ -1,0 +1,47 @@
+From bedc707bffdfe906a15036a40da1b9179d91b4fc Mon Sep 17 00:00:00 2001
+From: Eike Rathke <erack@redhat.com>
+Date: Fri, 13 Dec 2013 23:05:06 +0100
+Subject: [PATCH 065/109] fdo#72697 accept future <loext:sender-initials>
+
+... of to-be <text:sender-initials>
+
+Change-Id: Ia601c0debc5d66682aa92e14fb063395f9f48ab5
+(cherry picked from commit 1379294741ff85d4c09d9ded7579ad50dea88fb7)
+Reviewed-on: https://gerrit.libreoffice.org/7076
+Reviewed-by: Miklos Vajna <vmiklos@collabora.co.uk>
+Tested-by: Miklos Vajna <vmiklos@collabora.co.uk>
+---
+ xmloff/source/text/txtfldi.cxx | 2 +-
+ xmloff/source/text/txtimp.cxx  | 3 ++-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/xmloff/source/text/txtfldi.cxx b/xmloff/source/text/txtfldi.cxx
+index 875677c..3d99acf 100644
+--- a/xmloff/source/text/txtfldi.cxx
++++ b/xmloff/source/text/txtfldi.cxx
+@@ -3669,7 +3669,7 @@ SvXMLImportContext* XMLAnnotationImportContext::CreateChildContext(
+             pContext = new XMLStringBufferImportContext(GetImport(), nPrefix,
+                                             rLocalName, aDateBuffer);
+     }
+-    else if( XML_NAMESPACE_TEXT == nPrefix )
++    else if( XML_NAMESPACE_TEXT == nPrefix || XML_NAMESPACE_LO_EXT == nPrefix )
+     {
+         if( IsXMLToken( rLocalName, XML_SENDER_INITIALS ) )
+             pContext = new XMLStringBufferImportContext(GetImport(), nPrefix,
+diff --git a/xmloff/source/text/txtimp.cxx b/xmloff/source/text/txtimp.cxx
+index b5028ae..24221a6 100644
+--- a/xmloff/source/text/txtimp.cxx
++++ b/xmloff/source/text/txtimp.cxx
+@@ -155,7 +155,8 @@ static SvXMLTokenMapEntry aTextPElemTokenMap[] =
+     // sender fields
+     { XML_NAMESPACE_TEXT, XML_SENDER_FIRSTNAME,XML_TOK_TEXT_SENDER_FIRSTNAME},
+     { XML_NAMESPACE_TEXT, XML_SENDER_LASTNAME, XML_TOK_TEXT_SENDER_LASTNAME },
+-    { XML_NAMESPACE_TEXT, XML_SENDER_INITIALS, XML_TOK_TEXT_SENDER_INITIALS },
++    { XML_NAMESPACE_LO_EXT, XML_SENDER_INITIALS, XML_TOK_TEXT_SENDER_INITIALS },
++    { XML_NAMESPACE_TEXT,   XML_SENDER_INITIALS, XML_TOK_TEXT_SENDER_INITIALS },
+     { XML_NAMESPACE_TEXT, XML_SENDER_TITLE, XML_TOK_TEXT_SENDER_TITLE },
+     { XML_NAMESPACE_TEXT, XML_SENDER_POSITION, XML_TOK_TEXT_SENDER_POSITION },
+     { XML_NAMESPACE_TEXT, XML_SENDER_EMAIL, XML_TOK_TEXT_SENDER_EMAIL },
+-- 
+1.8.4.2
+

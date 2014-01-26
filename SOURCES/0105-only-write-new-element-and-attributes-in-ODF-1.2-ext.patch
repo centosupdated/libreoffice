@@ -1,0 +1,30 @@
+From a487e676ef96d1e6e2efa8680385720667790a60 Mon Sep 17 00:00:00 2001
+From: Markus Mohrhard <markus.mohrhard@googlemail.com>
+Date: Sat, 28 Dec 2013 08:13:12 +0100
+Subject: [PATCH 105/109] only write new element and attributes in ODF 1.2
+ extended
+
+Change-Id: I038f200f500ef1c6a0815b6332fb17bb2f62282a
+Reviewed-on: https://gerrit.libreoffice.org/7221
+Reviewed-by: Eike Rathke <erack@redhat.com>
+Tested-by: Eike Rathke <erack@redhat.com>
+---
+ sc/source/filter/xml/xmlexprt.cxx | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/sc/source/filter/xml/xmlexprt.cxx b/sc/source/filter/xml/xmlexprt.cxx
+index 0fbc692..4f97260 100644
+--- a/sc/source/filter/xml/xmlexprt.cxx
++++ b/sc/source/filter/xml/xmlexprt.cxx
+@@ -2709,7 +2709,7 @@ void ScXMLExport::WriteTable(sal_Int32 nTable, const Reference<sheet::XSpreadshe
+         AddAttribute( XML_NAMESPACE_TABLE, XML_PRINT, XML_FALSE);
+     SvXMLElementExport aElemT(*this, sElemTab, true, true);
+ 
+-    if (pProtect && pProtect->isProtected())
++    if (pProtect && pProtect->isProtected() && getDefaultVersion() > SvtSaveOptions::ODFVER_012)
+     {
+         if (pProtect->isOptionEnabled(ScTableProtection::SELECT_LOCKED_CELLS))
+             AddAttribute(XML_NAMESPACE_TABLE, XML_SELECT_PROTECTED_CELLS, XML_TRUE);
+-- 
+1.8.4.2
+
