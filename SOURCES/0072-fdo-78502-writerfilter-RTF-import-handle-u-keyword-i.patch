@@ -1,0 +1,86 @@
+From 9f31376e9c55a00905da8f025083d307bc7afa42 Mon Sep 17 00:00:00 2001
+From: Michael Stahl <mstahl@redhat.com>
+Date: Fri, 18 Jul 2014 23:40:40 +0200
+Subject: [PATCH 072/137] fdo#78502: writerfilter: RTF import: handle \u
+ keyword inside levelnumbers
+
+The ";" terminates an entry and shall not be inserted as text,
+even if some over-engineered producer encodes it as {\uc1 \u59 ?}.
+
+Also, remove the special-casing of the \leveltext destination, since the
+bugdoc does contain \uc inside it and it's not obvious why that should
+be ignored.
+
+(cherry picked from commit e93f0852477b44df986807860c821319a921b199)
+
+fdo#78502: actually empty parameter to getParagraph() is not tested
+(cherry picked from commit b9dca968c6fd0ab5ca140c65b0e54d153cd34986)
+
+Change-Id: I1e19c9df39597cb1b22bbda97853c829d7812e29
+Reviewed-on: https://gerrit.libreoffice.org/10398
+Reviewed-by: Miklos Vajna <vmiklos@collabora.co.uk>
+Tested-by: Miklos Vajna <vmiklos@collabora.co.uk>
+---
+ sw/qa/extras/rtfimport/data/fdo78502.rtf       | 12 ++++++++++++
+ sw/qa/extras/rtfimport/rtfimport.cxx           |  6 ++++++
+ writerfilter/source/rtftok/rtfdocumentimpl.cxx |  7 ++++++-
+ 3 files changed, 24 insertions(+), 1 deletion(-)
+ create mode 100644 sw/qa/extras/rtfimport/data/fdo78502.rtf
+
+diff --git a/sw/qa/extras/rtfimport/data/fdo78502.rtf b/sw/qa/extras/rtfimport/data/fdo78502.rtf
+new file mode 100644
+index 0000000..2a1baf3
+--- /dev/null
++++ b/sw/qa/extras/rtfimport/data/fdo78502.rtf
+@@ -0,0 +1,12 @@
++{\rtf \ansi \ansicpg0 \deff0
++{\fonttbl {\f0 \froman \fcharset0 \fprq2 Times New Roman{\*\falt Times New Roman};}{\f1 \fnil \fcharset134 \fprq0 {\uc1 \u23435 ?}{\uc1 \u20307 ?}{\*\falt {\uc1 \u23435 ?}{\uc1 \u20307 ?}};}{\f2 \froman \fcharset0 \fprq0 Symbol{\*\falt Symbol};}}
++{\*\listtable
++{\list \listtemplateid300746803 \listhybrid
++{\listlevel \levelnfc23 \levelnfcn23 \leveljc0 \leveljcn0 \levelstartat1 \levelfollow0 \levelspace0 \levelindent0 \levellegal0 \levelnorestart0 {\leveltext {\uc1 \u1 ?}{\uc1 \u61623 ?}{\uc1 \u59 ?}}{\levelnumbers {\uc1 \u59 ?}}\fs20 \dbch \af1 \hich \af2 \loch \f2 \li720 \lin720 \fi-360 \jclisttab \tx720 }
++{\listlevel \levelnfc23 \levelnfcn23 \leveljc0 \leveljcn0 \levelstartat1 \levelfollow0 \levelspace0 \levelindent0 \levellegal0 \levelnorestart0 {\leveltext {\uc1 \u1 ?}{\uc1 \u61623 ?}{\uc1 \u59 ?}}{\levelnumbers {\uc1 \u59 ?}}\fs20 \dbch \af1 \hich \af2 \loch \f2 \li1440 \lin1440 \fi-360 \jclisttab \tx1440 }
++{\listlevel \levelnfc23 \levelnfcn23 \leveljc0 \leveljcn0 \levelstartat1 \levelfollow0 \levelspace0 \levelindent0 \levellegal0 \levelnorestart0 {\leveltext {\uc1 \u1 ?}{\uc1 \u61623 ?}{\uc1 \u59 ?}}{\levelnumbers {\uc1 \u59 ?}}\fs20 \dbch \af1 \hich \af2 \loch \f2 \li2160 \lin2160 \fi-360 \jclisttab \tx2160 }
++{\listname ;}
++\listid297210762 }
++}
++foo
++\par }
+diff --git a/sw/qa/extras/rtfimport/rtfimport.cxx b/sw/qa/extras/rtfimport/rtfimport.cxx
+index 73ac0c9..ad23410 100644
+--- a/sw/qa/extras/rtfimport/rtfimport.cxx
++++ b/sw/qa/extras/rtfimport/rtfimport.cxx
+@@ -961,6 +961,12 @@ DECLARE_RTFIMPORT_TEST(testFdo58646line, "fdo58646line.rtf")
+     getParagraph(1, "foo\nbar");
+ }
+ 
++DECLARE_RTFIMPORT_TEST(testFdo78502, "fdo78502.rtf")
++{
++    // ";" separators were inserted as text
++    getParagraph(1, "foo");
++}
++
+ DECLARE_RTFIMPORT_TEST(testFdo58646, "fdo58646.rtf")
+ {
+     // Page break was ignored inside a continous section, on title page.
+diff --git a/writerfilter/source/rtftok/rtfdocumentimpl.cxx b/writerfilter/source/rtftok/rtfdocumentimpl.cxx
+index 73eb3f2..9a711d8 100644
+--- a/writerfilter/source/rtftok/rtfdocumentimpl.cxx
++++ b/writerfilter/source/rtftok/rtfdocumentimpl.cxx
+@@ -3466,8 +3466,13 @@ int RTFDocumentImpl::dispatchValue(RTFKeyword nKeyword, int nParam)
+             // static_cast() will do the right thing.
+             if ((SAL_MIN_INT16 <= nParam) && (nParam <= SAL_MAX_UINT16))
+             {
++            if (m_aStates.top().nDestinationState == DESTINATION_LEVELNUMBERS)
++            {
++                if (nParam != ';')
++                    m_aStates.top().aLevelNumbers.push_back(sal_Int32(nParam));
++            }
++            else
+                 m_aUnicodeBuffer.append(static_cast<sal_Unicode>(nParam));
+-                if (m_aStates.top().nDestinationState != DESTINATION_LEVELTEXT)
+                     m_aStates.top().nCharsToSkip = m_aStates.top().nUc;
+             }
+             break;
+-- 
+1.9.3
+

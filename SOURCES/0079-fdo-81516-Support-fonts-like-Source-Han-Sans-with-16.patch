@@ -1,0 +1,31 @@
+From c1a53308423ebf45c7209ca1359b205b6f0ac236 Mon Sep 17 00:00:00 2001
+From: Audrey Tang <audreyt@audreyt.org>
+Date: Tue, 5 Aug 2014 09:56:53 +0200
+Subject: [PATCH 079/137] fdo#81516 Support fonts like Source Han Sans with >
+ 16 FDArray elements
+
+Change-Id: I3f82574f434060d62dc3faeb730341c5b169ce9f
+(cherry picked from commit 3b38a2342e48a2aec3c2e4f5aebf883db4b84101)
+Reviewed-on: https://gerrit.libreoffice.org/10746
+Reviewed-by: David Tardon <dtardon@redhat.com>
+Tested-by: David Tardon <dtardon@redhat.com>
+---
+ vcl/source/fontsubset/cff.cxx | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/vcl/source/fontsubset/cff.cxx b/vcl/source/fontsubset/cff.cxx
+index e2241a1..35b6679 100644
+--- a/vcl/source/fontsubset/cff.cxx
++++ b/vcl/source/fontsubset/cff.cxx
+@@ -405,7 +405,7 @@ private:
+     const char**    mpCharStringOps;
+     const char**    mpCharStringEscs;
+ 
+-    CffLocal    maCffLocal[16];
++    CffLocal    maCffLocal[256];
+     CffLocal*   mpCffLocal;
+ 
+     void        readDictOp( void);
+-- 
+1.9.3
+

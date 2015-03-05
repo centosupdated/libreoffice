@@ -1,0 +1,36 @@
+From e7bd0484228beb4529e84742faf56f813dca495a Mon Sep 17 00:00:00 2001
+From: Michael Stahl <mstahl@redhat.com>
+Date: Fri, 18 Jul 2014 22:07:02 +0200
+Subject: [PATCH 035/137] (related: fdo#78502) writerfilter: RTF import: fix
+ invalid string copy
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+... in leveltext destination.
+
+Change-Id: I74de6d14170130bf33923854a0c9851dc7cc390f
+(cherry picked from commit b94bd40b915ab32d18d43fc60dfda932e4e00ca8)
+Reviewed-on: https://gerrit.libreoffice.org/10397
+Reviewed-by: Caolán McNamara <caolanm@redhat.com>
+Tested-by: Caolán McNamara <caolanm@redhat.com>
+---
+ writerfilter/source/rtftok/rtfdocumentimpl.cxx | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/writerfilter/source/rtftok/rtfdocumentimpl.cxx b/writerfilter/source/rtftok/rtfdocumentimpl.cxx
+index 66abe80..73eb3f2 100644
+--- a/writerfilter/source/rtftok/rtfdocumentimpl.cxx
++++ b/writerfilter/source/rtftok/rtfdocumentimpl.cxx
+@@ -4278,7 +4278,7 @@ int RTFDocumentImpl::popState()
+                 // The first character is the length of the string (the rest should be ignored).
+                 sal_Int32 nLength(aStr.toChar());
+                 OUString aValue;
+-                if (nLength <= aStr.getLength())
++        if (nLength < aStr.getLength())
+                     aValue = aStr.copy(1, nLength);
+                 else
+                     aValue = aStr;
+-- 
+1.9.3
+

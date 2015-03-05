@@ -1,0 +1,46 @@
+From 3f37f7b8b0d99b274e2eadc4eff232ea670cb6fd Mon Sep 17 00:00:00 2001
+From: Christian Lohmaier <lohmaier+LibreOffice@googlemail.com>
+Date: Wed, 6 Aug 2014 20:11:00 +0200
+Subject: [PATCH 084/137] fdo#82137 don't include working directory in tarballs
+
+as this changes permissions when extracting, and those are restrictive,
+since it is a temporary directory
+
+Change-Id: I41b28fe405e5915faeea944eb3cfdbed518ac55d
+(cherry picked from commit 5ca2b6fca9eb975886f6796e6086ddf79be387d5)
+---
+ bin/lo-pack-sources | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/bin/lo-pack-sources b/bin/lo-pack-sources
+index de6a4be..3571638 100755
+--- a/bin/lo-pack-sources
++++ b/bin/lo-pack-sources
+@@ -13,6 +13,7 @@ my %module_dirname = (
+     "help"              => "helpcontent2",
+     "translations"      => "translations"
+ );
++my $lo_topdir_name;
+ 
+ # get libreoffice-build version from the given libreoffice-build sources
+ sub get_config_version($)
+@@ -159,7 +160,7 @@ sub generate_tarball($$$)
+ 
+     print "Creating $tarball...";
+     # generate the tarball in the current directory; avoid "./" prefix in the stored paths; show progress
+-    system ("tar -c $tar_compress_option -f $tarball -C $dir --checkpoint=500 --checkpoint-action=exec=\"echo -n .\" --transform=\"s|^\./||\" .") && 
++    system ("tar -c $tar_compress_option -f $tarball -C $dir --checkpoint=500 --checkpoint-action=exec=\"echo -n .\" $lo_topdir_name") && 
+         die "Error: releasing failed: $!\n";
+     print "\n";
+ }
+@@ -351,7 +352,6 @@ my $state_release_version;
+ my $lo_core_tempdir;
+ my $force;
+ my $verbose=1;
+-my $lo_topdir_name;
+ my %module_tarball_name;
+ 
+ ###################
+-- 
+1.9.3
+

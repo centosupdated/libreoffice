@@ -1,0 +1,41 @@
+From 48242717e3a7a8d4c936bad0b96d75cca70b5e0b Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Toma=C5=BE=20Vajngerl?= <tomaz.vajngerl@collabora.com>
+Date: Fri, 18 Jul 2014 13:36:59 +0200
+Subject: [PATCH 046/137] bnc#881024 Handle 0 font height just like outdev &
+ drawinglayer
+
+Change-Id: I80055e4101873e0ddd408ac1f0ee9c75cc3bf6b3
+Reviewed-on: https://gerrit.libreoffice.org/10435
+Reviewed-by: Andras Timar <andras.timar@collabora.com>
+Tested-by: Andras Timar <andras.timar@collabora.com>
+---
+ cppcanvas/source/mtfrenderer/implrenderer.cxx | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/cppcanvas/source/mtfrenderer/implrenderer.cxx b/cppcanvas/source/mtfrenderer/implrenderer.cxx
+index a8145bb..b7cbcab 100644
+--- a/cppcanvas/source/mtfrenderer/implrenderer.cxx
++++ b/cppcanvas/source/mtfrenderer/implrenderer.cxx
+@@ -809,7 +809,18 @@ namespace cppcanvas
+ 
+             // TODO(Q3): This code smells of programming by
+             // coincidence (the next two if statements)
+-            const ::Size rFontSizeLog( rFont.GetSize() );
++
++            ::Size rFontSizeLog( rFont.GetSize() );
++
++            if (rFontSizeLog.Height() == 0)
++            {
++                // guess 16 pixel (as in VCL)
++                rFontSizeLog = ::Size(0, 16);
++
++                // convert to target MapUnit if not pixels
++                rFontSizeLog = OutputDevice::LogicToLogic(rFontSizeLog, MAP_PIXEL, rParms.mrVDev.GetMapMode());
++            }
++
+             const sal_Int32 nFontWidthLog = rFontSizeLog.Width();
+             if( nFontWidthLog != 0 )
+             {
+-- 
+1.9.3
+

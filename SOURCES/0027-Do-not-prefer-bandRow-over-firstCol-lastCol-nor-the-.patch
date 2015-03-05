@@ -1,0 +1,44 @@
+From 087eb8031b444d62a10d744e7b5983f97c59883c Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Mat=C3=BA=C5=A1=20Kukan?= <matus.kukan@collabora.com>
+Date: Tue, 15 Jul 2014 11:28:30 +0200
+Subject: [PATCH 027/137] Do not prefer bandRow over firstCol/lastCol, nor the
+ same with bandCol.
+
+Change-Id: I0c573d721212c870e9ecc99ba5e8494073e09aaf
+(cherry picked from commit 5d2f12a44d2af3e42e0c3a17ff556f5ada27b1b8)
+Reviewed-on: https://gerrit.libreoffice.org/10330
+Reviewed-by: Andras Timar <andras.timar@collabora.com>
+Tested-by: Andras Timar <andras.timar@collabora.com>
+---
+ oox/source/drawingml/table/tablecell.cxx | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/oox/source/drawingml/table/tablecell.cxx b/oox/source/drawingml/table/tablecell.cxx
+index c3c4f49..1bb6241 100644
+--- a/oox/source/drawingml/table/tablecell.cxx
++++ b/oox/source/drawingml/table/tablecell.cxx
+@@ -228,7 +228,9 @@ void TableCell::pushToXCell( const ::oox::core::XmlFilterBase& rFilterBase, ::oo
+     if ( rProperties.isBandRow() )
+     {
+         if ( ( !rProperties.isFirstRow() || ( nRow != 0 ) ) &&
+-            ( !rProperties.isLastRow() || ( nRow != nMaxRow ) ) )
++            ( !rProperties.isLastRow() || ( nRow != nMaxRow ) ) &&
++            ( !rProperties.isFirstCol() || ( nColumn != 0 ) ) &&
++            ( !rProperties.isLastCol() || ( nColumn != nMaxColumn ) ) )
+         {
+             sal_Int32 nBand = nRow;
+             if ( rProperties.isFirstRow() )
+@@ -303,7 +305,9 @@ void TableCell::pushToXCell( const ::oox::core::XmlFilterBase& rFilterBase, ::oo
+     }
+     if ( rProperties.isBandCol() )
+     {
+-        if ( ( !rProperties.isFirstCol() || ( nColumn != 0 ) ) &&
++        if ( ( !rProperties.isFirstRow() || ( nRow != 0 ) ) &&
++            ( !rProperties.isLastRow() || ( nRow != nMaxRow ) ) &&
++            ( !rProperties.isFirstCol() || ( nColumn != 0 ) ) &&
+             ( !rProperties.isLastCol() || ( nColumn != nMaxColumn ) ) )
+         {
+             sal_Int32 nBand = nColumn;
+-- 
+1.9.3
+

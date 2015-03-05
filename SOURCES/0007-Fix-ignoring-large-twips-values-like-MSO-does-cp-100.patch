@@ -1,0 +1,61 @@
+From 088eef7c97dc4d496826a3f3ae4fdec7f36b6ada Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Mat=C3=BA=C5=A1=20Kukan?= <matus.kukan@collabora.com>
+Date: Wed, 9 Jul 2014 14:25:04 +0200
+Subject: [PATCH 007/137] Fix ignoring large twips values like MSO does
+ (cp#1000087)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+which was introduced in 10b4da63e3143108ba75891e9e98fdaa2f7953ab.
+
+Since 1e47614cdb84b018a22a334dad0cdd9f0f53892c, only
+convertTwipToMM100Unsigned() ignores large values, which presumably
+was not the intention. At least commit message suggests so.
+
+So, move the check back to convertTwipToMM100().
+
+(cherry picked from commit 4d1621136c464b462a598571ecdcfe2ae119d8c7)
+
+Conflicts:
+	writerfilter/source/dmapper/ConversionHelper.cxx
+
+Change-Id: I17040f1987e24789b9de39a837d9f7ecaed520fb
+Reviewed-on: https://gerrit.libreoffice.org/10193
+Reviewed-by: Caolán McNamara <caolanm@redhat.com>
+Tested-by: Caolán McNamara <caolanm@redhat.com>
+---
+ writerfilter/source/dmapper/ConversionHelper.cxx | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/writerfilter/source/dmapper/ConversionHelper.cxx b/writerfilter/source/dmapper/ConversionHelper.cxx
+index 7c0c2a1..40a1a29 100644
+--- a/writerfilter/source/dmapper/ConversionHelper.cxx
++++ b/writerfilter/source/dmapper/ConversionHelper.cxx
+@@ -230,6 +230,10 @@ OUString ConvertMSFormatStringToSO(
+ 
+ sal_Int32 convertTwipToMM100(sal_Int32 _t)
+ {
++    // It appears that MSO handles large twip values specially, probably legacy 16bit handling,
++    // anything that's bigger than 32767 appears to be simply ignored.
++    if( _t >= 0x8000 )
++        return 0;
+     return TWIP_TO_MM100( _t );
+ }
+ 
+@@ -237,11 +241,7 @@ sal_uInt32 convertTwipToMM100Unsigned(sal_Int32 _t)
+ {
+     if( _t < 0 )
+         return 0;
+-    // It appears that MSO handles large twip values specially, probably legacy 16bit handling,
+-    // anything that's bigger than 32767 appears to be simply ignored.
+-    if( _t >= 0x8000 )
+-        return 0;
+-    return TWIP_TO_MM100( _t );
++    return convertTwipToMM100( _t );
+ }
+ 
+ sal_Int32 convertEMUToMM100(sal_Int32 _t)
+-- 
+1.9.3
+
