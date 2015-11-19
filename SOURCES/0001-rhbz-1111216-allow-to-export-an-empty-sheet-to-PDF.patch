@@ -25,5 +25,5 @@ index 9aeceb7..75cabca 100644
  
  static sal_Int32 lcl_GetRendererNum( sal_Int32 nSelRenderer, const OUString& rPagesStr, sal_Int32 nTotalPages )
 -- 
-2.1.0
+1.9.3
 
