@@ -53,7 +53,7 @@ Summary:        Free Software Productivity Suite
 Name:           libreoffice
 Epoch:          1
 Version:        %{libo_version}.2
-Release:        5%{?libo_prerelease}%{?dist}
+Release:        5%{?libo_prerelease}%{?dist}.1
 License:        (MPLv1.1 or LGPLv3+) and LGPLv3 and LGPLv2+ and BSD and (MPLv1.1 or GPLv2 or LGPLv2 or Netscape) and Public Domain and ASL 2.0 and Artistic and MPLv2.0 and CC0
 Group:          Applications/Productivity
 URL:            http://www.libreoffice.org/
@@ -377,6 +377,10 @@ Patch77: 0002-java-dir-for-powepc64-and-powepc64le-can-differ.patch
 Patch78: 0001-rulers-Make-the-numbers-a-bit-smaller-and-always-wit.patch
 Patch79: 0001-ppc64-simplify-this-a-little.patch
 Patch80: 0002-ppc64-using-a-fp-register-also-consumes-a-gp-registe.patch
+Patch81: 0001-LinkUpdateMode-is-a-global-setting.patch
+Patch82: 0002-coverity-1266485-Untrusted-value-as-argument.patch
+Patch83: 0003-ww8-make-sure-we-don-t-wrap-around.patch
+Patch84: 0004-convert-pStatus-to-vector-and-use-at-to-check-offset.patch
 
 %define instdir %{_libdir}
 %define baseinstdir %{instdir}/libreoffice
@@ -2341,6 +2345,14 @@ update-desktop-database %{_datadir}/applications &> /dev/null || :
 %endif
 
 %changelog
+* Wed Dec 02 2015 David Tardon <dtardon@redhat.com> - 1:4.3.7.2-5.1
+- Resolves: rhbz#1285820 various flaws
+- CVE-2015-4551 Arbitrary file disclosure in Calc and Writer
+- CVE-2015-5212 Integer underflow in PrinterSetup length
+- CVE-2015-5213 Integer overflow in DOC files
+- CVE-2015-5214 Bookmarks in DOC documents are insufficiently checked
+  causing memory corruption
+
 * Tue Jul 14 2015 David Tardon <dtardon@redhat.com> - 1:4.3.7.2-5
 - Related: rhbz#1205091 fix for ppc64
 - Related: rhbz#1205091 fix deps for gdb-debug-support subpackage
