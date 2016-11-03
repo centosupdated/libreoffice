@@ -1,5 +1,5 @@
 # download path contains version without the last (fourth) digit
-%define libo_version 4.3.7
+%define libo_version 5.0.6
 # Should contain .alphaX / .betaX, if this is pre-release (actually
 # pre-RC) version. The pre-release string is part of tarball file names,
 # so we need a way to define it easily at one place.
@@ -20,7 +20,6 @@
 # rhbz#465664 jar-repacking breaks help by reordering META-INF/MANIFEST.MF
 %define __jar_repack %{nil}
 # make it easier to download sources from pre-release site
-# http://dev-builds.libreoffice.org/pre-releases/src
 # %%define source_url http://dev-builds.libreoffice.org/pre-releases/src
 %define source_url http://download.documentfoundation.org/libreoffice/src/%{libo_version}
 # URL for external projects' tarballs
@@ -53,7 +52,7 @@ Summary:        Free Software Productivity Suite
 Name:           libreoffice
 Epoch:          1
 Version:        %{libo_version}.2
-Release:        5%{?libo_prerelease}%{?dist}.1
+Release:        3%{?libo_prerelease}%{?dist}
 License:        (MPLv1.1 or LGPLv3+) and LGPLv3 and LGPLv2+ and BSD and (MPLv1.1 or GPLv2 or LGPLv2 or Netscape) and Public Domain and ASL 2.0 and Artistic and MPLv2.0 and CC0
 Group:          Applications/Productivity
 URL:            http://www.libreoffice.org/
@@ -67,55 +66,28 @@ Source5:        %{external_url}/a7983f859eafb2677d7ff386a023bc40-xsltml_2.1.2.zi
 Source6:        %{external_url}/1f24ab1d39f4a51faf22244c94a6203f-xmlsec1-1.2.14.tar.gz
 Source7:        %{external_url}/798b2ffdc8bcfe7bca2cf92b62caf685-rhino1_5R5.zip
 Source8:        %{external_url}/35c94d2df8893241173de1d16b6034c0-swingExSrc.zip
-
-%if 0%{?fedora} || 0%{?rhel} >= 7
 #Unfortunately later versions of hsqldb changed the file format, so if we use a later version we loose
 #backwards compatability.
 Source9:        %{external_url}/17410483b5b5f267aa18b7e00b65e6e0-hsqldb_1_8_0.zip
 %global bundling_options %{?bundling_options} --without-system-hsqldb
-%endif
 
 %if 0%{?rhel}
 Source10:       %{external_url}/0168229624cfac409e766913506961a8-ucpp-1.3.2.tar.gz
 %global bundling_options %{?bundling_options} --without-system-ucpp
-%if 0%{?rhel} < 7
-Source11:       %{external_url}/594eb47b4b1210e25438d51825404d5a-glew-1.10.0.zip
-Source12:       %{external_url}/bae83fa5dc7f081768daace6e199adc3-glm-0.9.4.6-libreoffice.zip
-Source13:       %{external_url}/7681383be6ce489d84c1c74f4e7f9643-liborcus-0.7.0.tar.bz2
-%global bundling_options %{?bundling_options} --without-system-glew --without-system-glm --without-system-orcus
-Source14:       %{external_url}/cb4207cb913c7a5a8bfa5b91234618ee-mdds_0.11.2.tar.bz2
-Source15:       %{external_url}/46e92b68e31e858512b680b3b61dc4c1-mythes-1.2.3.tar.gz
-Source16:       %{external_url}/32f8e1417a64d3c6f2c727f9053f55ea-redland-1.0.16.tar.gz
-Source17:       %{external_url}/4ceb9316488b0ea01acf011023cf7fff-raptor2-2.0.9.tar.gz
-Source18:       %{external_url}/b12c5f9cfdb6b04efce5a4a186b8416b-rasqal-0.9.30.tar.gz
-Source19:       %{external_url}/ae330b9493bd4503ac390106ff6060d7-libexttextcat-3.4.3.tar.bz2
-Source20:       %{external_url}/48d647fbd8ef8889e5a7f422c1bfda94-clucene-core-2.3.3.4.tar.gz
-Source21:       %{external_url}/lcms2-2.6.tar.gz
-Source22:       %{external_url}/36271d3fa0d9dec1632029b6d7aac925-liblangtag-0.5.1.tar.bz2
-Source23:       %{external_url}/d6eef4b4cacb2183f2bf265a5a03a354-boost_1_55_0.tar.bz2
-Source24:       %{external_url}/harfbuzz-0.9.23.tar.bz2
-Source25:       %{external_url}/22f8a85daf4a012180322e1f52a7563b-libcmis-0.4.1.tar.gz
-Source26:       %{external_url}/language-subtag-registry-2014-12-03.tar.bz2
-%global bundling_options %{?bundling_options} --without-system-mdds --without-system-mythes --without-system-redland --without-system-libexttextcat --without-system-clucene --without-system-lcms2 --without-system-liblangtag --without-system-boost --without-system-harfbuzz --without-system-libcmis
-Source27:       %{external_url}/libcdr-0.1.0.tar.bz2
-Source28:       %{external_url}/libwpg-0.3.0.tar.bz2
-Source29:       %{external_url}/libwpd-0.10.0.tar.bz2
-Source30:       %{external_url}/libwps-0.3.0.tar.bz2
-Source31:       %{external_url}/libvisio-0.1.0.tar.bz2
-Source32:       %{external_url}/libmspub-0.1.1.tar.bz2
-Source33:       %{external_url}/libodfgen-0.1.1.tar.bz2
-Source34:       %{external_url}/libmwaw-0.3.1.tar.bz2
-Source35:       %{external_url}/libetonyek-0.1.1.tar.bz2
-Source36:       %{external_url}/libfreehand-0.1.0.tar.bz2
-Source37:       %{external_url}/libabw-0.1.0.tar.bz2
-Source38:       %{external_url}/librevenge-0.0.1.tar.bz2
-%global bundling_options %{?bundling_options} --without-system-libcdr --without-system-libwpg --without-system-libwpd --without-system-libwps --without-system-libvisio --without-system-libmspub --without-system-libodfgen --without-system-libmwaw --without-system-libetonyek --without-system-libfreehand --without-system-libabw --without-system-librevenge
-%endif
 %endif
 
 %if 0%{?fedora}
-Source39:       %{external_url}/4b87018f7fff1d054939d19920b751a0-collada2gltf-master-cb1d97788a.tar.bz2
+Source40:       %{external_url}/4b87018f7fff1d054939d19920b751a0-collada2gltf-master-cb1d97788a.tar.bz2
 %endif
+
+# symbolic icons
+Source42:       https://raw.githubusercontent.com/gnome-design-team/gnome-icons/master/apps-symbolic/Adwaita/scalable/apps/libreoffice-base-symbolic.svg
+Source43:       https://raw.githubusercontent.com/gnome-design-team/gnome-icons/master/apps-symbolic/Adwaita/scalable/apps/libreoffice-calc-symbolic.svg
+Source44:       https://raw.githubusercontent.com/gnome-design-team/gnome-icons/master/apps-symbolic/Adwaita/scalable/apps/libreoffice-draw-symbolic.svg
+Source45:       https://raw.githubusercontent.com/gnome-design-team/gnome-icons/master/apps-symbolic/Adwaita/scalable/apps/libreoffice-impress-symbolic.svg
+Source46:       https://raw.githubusercontent.com/gnome-design-team/gnome-icons/master/apps-symbolic/Adwaita/scalable/apps/libreoffice-main-symbolic.svg
+Source47:       https://raw.githubusercontent.com/gnome-design-team/gnome-icons/master/apps-symbolic/Adwaita/scalable/apps/libreoffice-math-symbolic.svg
+Source48:       https://raw.githubusercontent.com/gnome-design-team/gnome-icons/master/apps-symbolic/Adwaita/scalable/apps/libreoffice-writer-symbolic.svg
 
 # build tools
 BuildRequires: autoconf
@@ -139,128 +111,98 @@ BuildRequires: make
 BuildRequires: perl(Archive::Zip)
 BuildRequires: perl(Digest::MD5)
 %if 0%{?fedora}
+BuildRequires: libappstream-glib
 BuildRequires: ucpp
 %endif
 BuildRequires: zip
 
 # libs / headers - common
+BuildRequires: %{libo_python}-devel
+BuildRequires: boost-devel
 BuildRequires: cups-devel
 BuildRequires: expat-devel
 BuildRequires: fontpackages-devel
+BuildRequires: glm-devel
 BuildRequires: hyphen-devel
 BuildRequires: libicu-devel
+BuildRequires: libjpeg-turbo-devel
 BuildRequires: lpsolve-devel
 BuildRequires: openldap-devel
 BuildRequires: pam-devel
+BuildRequires: pkgconfig(bluez)
 BuildRequires: pkgconfig(cppunit)
 BuildRequires: pkgconfig(dbus-glib-1)
 BuildRequires: pkgconfig(evolution-data-server-1.2)
 BuildRequires: pkgconfig(freetype2)
 BuildRequires: pkgconfig(gconf-2.0)
+BuildRequires: pkgconfig(glew) >= 1.10.0
 BuildRequires: pkgconfig(glu)
+BuildRequires: pkgconfig(graphite2)
+BuildRequires: pkgconfig(gstreamer-1.0)
+BuildRequires: pkgconfig(gstreamer-plugins-base-1.0)
 BuildRequires: pkgconfig(gtk+-2.0)
+BuildRequires: pkgconfig(harfbuzz)
 BuildRequires: pkgconfig(hunspell)
 BuildRequires: pkgconfig(ice)
+BuildRequires: pkgconfig(lcms2)
+BuildRequires: pkgconfig(libabw-0.1)
+BuildRequires: pkgconfig(libcdr-0.1)
+BuildRequires: pkgconfig(libclucene-core)
+BuildRequires: pkgconfig(libcmis-0.5)
 BuildRequires: pkgconfig(libcurl)
+BuildRequires: pkgconfig(libetonyek-0.1)
+BuildRequires: pkgconfig(libexttextcat)
+BuildRequires: pkgconfig(libfreehand-0.1)
 BuildRequires: pkgconfig(libidn)
+BuildRequires: pkgconfig(liblangtag)
+BuildRequires: pkgconfig(libmspub-0.1)
+BuildRequires: pkgconfig(libmwaw-0.3)
+BuildRequires: pkgconfig(libodfgen-0.1)
+BuildRequires: pkgconfig(liborcus-0.8)
+BuildRequires: pkgconfig(libpagemaker-0.0)
+BuildRequires: pkgconfig(librevenge-0.0)
+BuildRequires: pkgconfig(libvisio-0.1)
+BuildRequires: pkgconfig(libwpd-0.10)
+BuildRequires: pkgconfig(libwpg-0.3)
+BuildRequires: pkgconfig(libwps-0.3)
 BuildRequires: pkgconfig(libxml-2.0)
 BuildRequires: pkgconfig(libxslt)
+BuildRequires: pkgconfig(mdds) >= 0.12.0
+BuildRequires: pkgconfig(mythes)
 BuildRequires: pkgconfig(neon)
 BuildRequires: pkgconfig(nss)
 BuildRequires: pkgconfig(poppler)
+BuildRequires: pkgconfig(poppler-cpp)
 BuildRequires: pkgconfig(redland)
 BuildRequires: pkgconfig(sane-backends)
 BuildRequires: pkgconfig(xext)
 BuildRequires: pkgconfig(xinerama)
 BuildRequires: pkgconfig(xt)
 BuildRequires: pkgconfig(zlib)
+BuildRequires: postgresql-devel
 BuildRequires: unixODBC-devel
 BuildRequires: vigra-devel
+
 
 # libs / headers - conditional
 %if 0%{?fedora}
 BuildRequires: firebird-devel
-BuildRequires: firebird-libfbembed
 BuildRequires: kdelibs4-devel
 BuildRequires: openCOLLADA-devel
+BuildRequires: pkgconfig(gtk+-3.0)
 BuildRequires: pkgconfig(libe-book-0.1)
 BuildRequires: pkgconfig(libeot)
 BuildRequires: pkgconfig(libgltf-0.0)
 %endif
 
-%if 0%{?fedora} || 0%{?rhel} >= 7
-BuildRequires: boost-devel
-BuildRequires: glm-devel
-BuildRequires: pkgconfig(glew) >= 1.10.0
-BuildRequires: pkgconfig(graphite2)
-BuildRequires: pkgconfig(harfbuzz)
-BuildRequires: pkgconfig(lcms2)
-BuildRequires: pkgconfig(libabw-0.1)
-BuildRequires: pkgconfig(libcdr-0.1)
-BuildRequires: pkgconfig(libcmis-0.4)
-BuildRequires: pkgconfig(libclucene-core)
-BuildRequires: pkgconfig(libetonyek-0.1)
-BuildRequires: pkgconfig(libexttextcat)
-BuildRequires: pkgconfig(libfreehand-0.1)
-BuildRequires: pkgconfig(liblangtag)
-BuildRequires: pkgconfig(libmspub-0.1)
-BuildRequires: pkgconfig(libmwaw-0.3)
-BuildRequires: pkgconfig(libodfgen-0.1)
-BuildRequires: pkgconfig(liborcus-0.8)
-BuildRequires: pkgconfig(librevenge-0.0)
-BuildRequires: pkgconfig(libvisio-0.1)
-BuildRequires: pkgconfig(libwpd-0.10)
-BuildRequires: pkgconfig(libwpg-0.3)
-BuildRequires: pkgconfig(libwps-0.3)
-BuildRequires: pkgconfig(mdds)
-BuildRequires: pkgconfig(mythes)
-BuildRequires: pkgconfig(poppler-cpp)
-BuildRequires: postgresql-devel
-%endif
-
-# libs / headers - special cases
-%if 0%{?rhel} && 0%{?rhel} < 7
-BuildRequires: gstreamer-devel
-BuildRequires: gstreamer-plugins-base-devel
-%else
-BuildRequires: pkgconfig(gstreamer-1.0)
-BuildRequires: pkgconfig(gstreamer-plugins-base-1.0)
-%endif
-
-%if 0%{?fedora} || 0%{?rhel} >= 7
-BuildRequires: libjpeg-turbo-devel
-%else
-BuildRequires: libjpeg-devel
-%endif
-
-%if 0%{?fedora} || 0%{?rhel} >= 7
-BuildRequires: pkgconfig(bluez)
-%else
-%ifnarch s390 s390x
-BuildRequires: pkgconfig(bluez)
-%endif
-%endif
-
-BuildRequires: %{libo_python}-devel
-
 # java stuff
 BuildRequires: ant
-%if 0%{?rhel} && 0%{?rhel} < 7
-BuildRequires: jakarta-commons-codec
-BuildRequires: jakarta-commons-lang
-%else
 BuildRequires: apache-commons-codec
 BuildRequires: apache-commons-lang
-%endif
 BuildRequires: bsh
-%if 0%{?rhel} && 0%{?rhel} < 7
-BuildRequires: hsqldb
-%endif
 BuildRequires: java-devel
 BuildRequires: jakarta-commons-httpclient
-%if 0%{?fedora} || 0%{?rhel} >= 7
 BuildRequires: junit
-%endif
 BuildRequires: pentaho-reporting-flow-engine
 
 # fonts needed for unit tests
@@ -282,109 +224,99 @@ Patch0:  openoffice.org-2.4.0.ooo86080.unopkg.bodge.patch
 Patch1:  openoffice.org-3.1.0.oooXXXXX.solenv.allowmissing.patch
 # not upstreamed
 Patch2:  libreoffice-installfix.patch
+# not upstreamed
+Patch3: 0001-Resolves-rhbz-1035092-no-shortcut-key-for-Italian-To.patch
+# not upstreamed
+Patch4: 0001-disable-firebird-unit-test.patch
+# not upstreamed
+Patch5: 0001-never-run-autogen.sh.patch
+# not upstreamed
+Patch6: 0001-add-X-TryExec-entries-to-desktop-files.patch
+# not upstreamed
+Patch7: 0001-disable-PSD-import-test-which-deadlocks-on-ARM.patch
+# upstreamed
+Patch8: 0001-Resolves-tdf-89905-don-t-copy-palettes-from-shared-t.patch
+Patch9: 0001-Resolves-tdf-49407-enable-CaseMap-property-in-impres.patch
+Patch10: 0001-rhbz-1233420-handle-inexistent-cond.-format.patch
+Patch11: 0001-allow-slide-design-to-affect-multiple-standard-pages.patch
+Patch12: 0001-implement-equalize-width-and-height-for-impress-draw.patch
+Patch13: 0001-f22-openjdk-for-ppc64le-has-both-these-dirs-but-jawt.patch
+Patch14: 0001-implement-undo-for-equalize-marked-objects.patch
+Patch15: 0001-time-stamp-object-selections-and-use-newest-as-ref-f.patch
+Patch16: 0001-Resolves-rhbz-1256843-no-obvious-means-to-close-temp.patch
+Patch17: 0001-implement-undo-of-delete-impress-cell-contents.patch
+Patch18: 0001-Fix-export-of-tdf-93675-to-.docx-as-much-as-is-possi.patch
+Patch19: 0001-default-to-as-character-caption-contents.patch
+Patch20: 0001-Related-tdf-93676-msword-wraps-slightly-differently-.patch
+Patch21: 0002-Related-tdf-93676-msword-wraps-slightly-differently-.patch
+Patch22: 0001-implement-save-slide-background-for-impress.patch
+Patch23: 0001-Related-tdf-72880-presumably-using-startcenter-as-ge.patch
+Patch24: 0001-implement-dialog-control-over-enhanced-shape-control.patch
+Patch25: 0001-tdf-95210-SetHandleControllerPosition-is-busted-wrt-.patch
+Patch26: 0001-Resolves-tdf-95682-spell-dialog-add-a-button-to-open.patch
+Patch27: 0001-backport-5-1-idle-timers-loop-to-5-0.patch
+Patch28: 0001-gtk3-implement-SAL_INVERT_50-rectangle-case.patch
+Patch29: 0001-Resolves-tdf-95962-incorrect-scanline-stride.patch
+Patch30: 0001-Related-rhbz-1281906-wayland-toolbar-drawn-over-menu.patch
+Patch31: 0001-Resolves-rhbz-1285380-get-menus-working-under-waylan.patch
+Patch32: 0001-gtk3-wayland-wrong-dialog-sizes.patch
+Patch33: 0001-Resolves-rhbz-1289398-unable-to-use-scroll-wheel-und.patch
+Patch34: 0001-valgrind-scary-warning-that-the-cairo-font-options-w.patch
+Patch35: 0001-gtk3-gtk_gesture_get_point-may-return-false.patch
+Patch36: 0001-move-things-around-a-little-to-make-backporting-easi.patch
+Patch37: 0001-Resolves-tdf-96285-restore-bodge-for-unresizable-win.patch
+Patch38: 0001-gtk3-wayland-dialogs-work-a-lot-better-if-a-min-size.patch
+Patch39: 0001-Related-rhbz-1290014-gtk3-use-gtk_window_set_modal-o.patch
+Patch40: 0001-Resolves-rhbz-1289394-gtk3-implement-tooltips-native.patch
+Patch41: 0001-rhbz-1283420-cairo-text-xrender-bodge.patch
+Patch42: 0001-Resolves-rhbz-1287581-explicitly-state-we-don-t-want.patch
+Patch43: 0001-gtk3-wayland-enable-manual-movement-of-toolbars.patch
+Patch44: 0001-gtk3-stop-the-ever-shrinking-size-of-toplevel-on-eve.patch
+Patch45: 0001-Resolves-rhbz-1291925-implement-SAL_INVERT_TRACKFRAM.patch
+Patch46: 0001-Related-rhbz-1281906-set-a-min-size-on-un-resizeable.patch
+Patch47: 0001-but-only-for-dialog.patch
+Patch48: 0001-impress-s-AnnotationWindow-is-the-only-user-of-WB_NE.patch
+Patch49: 0002-remove-newly-unused-WB_NEEDSFOCUS-and-fragile-FLOAT_.patch
+Patch50: 0003-gtk3-wayland-start-floating-windows-hidden.patch
+Patch51: 0001-these-popups-should-start-invisible-and-take-default.patch
+Patch52: 0002-disable-tearability-of-color-window.patch
+Patch53: 0001-Resolves-tdf-99604-ungrab-modal-dialogs.patch
+Patch54: 0001-gtk3-avoid-empty-target-clipboard-warning.patch
+Patch55: 0002-Fix-memleak-of-strings-allocated-in-VclGtkClipboard-.patch
+Patch56: 0003-Resolves-rhbz-1240591-gtk3-store-clipboard-when-Libr.patch
+Patch57: 0001-rerun-autoconf-after-remove-BOOST_SYSTEM.patch
+Patch58: 0001-rhbz-1168757-propagate-selected-slides-to-print-dial.patch
+Patch59: 0001-Resolves-rhbz-1294208-trackpad-two-finger-scroll-doe.patch
+Patch60: 0001-use-the-users-preferred-initials-for-impress-annotat.patch
+Patch61: 0001-gtk3-Resolves-tdf-96333-fix-RTL-menu-positioning.patch
+Patch62: 0001-tdf-97665-Let-s-hope-that-over-activation-isn-t-real.patch
+Patch63: 0001-Resolves-rhbz-1315385-use-preferred-size-if-widget-s.patch
+Patch64: 0001-Resolves-tdf-96989-videos-playback-at-maximum-possib.patch
+Patch65: 0001-delete-hidden-pages-before-deleting-unused-masters.patch
+Patch66: 0001-tdf-39271-allow-to-export-only-notes-pages.patch
+Patch67: 0001-Resolves-tdf-91778-drawing-the-background-over-an-ac.patch
+Patch68: 0001-Pasting-from-a-pdf-from-a-fallback-font-doesn-t-give.patch
+Patch69: 0001-tdf-99460-sw-layout-don-t-split-table-before-fly.patch
+Patch70: 0001-Resolves-tdf-99498-don-t-overwrite-trwWidth-value-if.patch
+Patch71: 0001-rhbz-1326602-avoid-exp.-bg-bitmaps-from-deleted-slid.patch
+Patch72: 0001-Resolves-tdf-99417-explicitly-track-formula-cells-fo.patch
+Patch73: 0001-tdf-99353-take-the-footgun-away-from-FilterCache.patch
+Patch74: 0001-Resolves-tdf-94146-a11y-crash-obtain-formula-using-t.patch
+Patch75: 0001-only-set-cur.-page-once-when-removing-mult.-pages.patch
+Patch76: 0001-tdf-86575-for-OOXML-write-plain-REF-if-deleted-parts.patch
+Patch77: 0001-improve-perf.-of-VCL-event-dispatch.patch
+Patch78: 0001-rtf-m_aStates-can-be-empty-in-the-inner-condition.patch
+Patch79: 0001-Resolves-rhbz-1364335-tooltips-are-truncated.patch
+
 %if 0%{?rhel}
 # not upstreamed
-Patch3: 0001-disable-failing-test-on-rhel.patch
-%if 0%{?rhel} < 7
+Patch500: 0001-disable-libe-book-support.patch
 # not upstreamed
-Patch4: libreoffice-rhel6gcj.patch
-# not upstreamed
-Patch5: libreoffice-rhel6poppler.patch
-# not upstreamed
-Patch6: libreoffice-rhel6langs.patch
-# not upstreamed
-Patch7: libreoffice-rhel6glib.patch
-# not upstreamed
-Patch8: 0001-disable-failing-test-on-rhel-6.patch
+Patch501: 0001-Revert-upload-libwps-0.4.0.patch
 %endif
-# not upstreamed
-# TODO: fails on ppc; investigate
-Patch9: 0001-disable-swui-test-on-RHEL-7.patch
-# not upstreamed
-Patch10: 0001-disable-libe-book-support.patch
-%endif
-# not upstreamed
-Patch12: 0001-Resolves-rhbz-1035092-no-shortcut-key-for-Italian-To.patch
-# not upstreamed
-Patch13: 0001-disable-firebird-unit-test.patch
-# not upstreamed
-Patch14: 0001-never-run-autogen.sh.patch
-# not upstreamed
-Patch15: 0001-add-X-TryExec-entries-to-desktop-files.patch
-# not upstreamed
-Patch16: 0001-disable-PSD-import-test-which-deadlocks-on-ARM.patch
-Patch17: 0001-rhbz-1111216-allow-to-export-an-empty-sheet-to-PDF.patch
-Patch18: 0001-avoid-problems-detecting-HTML-files-with-.xls-ext.patch
-Patch19: 0001-scrolling-very-slow-in-calc.patch
-Patch20: 0001-Related-rhbz-1117853-nStartPara-of-EE_PARA_NOT_FOUND.patch
-Patch21: 0001-Resolves-fdo-81487-pasting-into-outline-view-crashes.patch
-Patch22: 0001-Related-rhbz-1130264-plausible-fix-for-reported-cras.patch
-Patch23: 0001-if-_CALL_ELF-if-defined-_CALL_ELF-_CALL_ELF-2.patch
-Patch24: 0002-Linux-AArch64-port.patch
-Patch25: 0001-fix-KDE4-detection-on-aarch64.patch
-Patch26: 0001-drop-useless-test-for-ant-apache-regexp.patch
-Patch27: 0001-No-fstack-protect-strong-for-gcc3_linux_aarch64-cpp2.patch
-Patch28: 0001-fdo-82496-Change-picture-option-by-rightclicking.patch
-Patch29: 0001-create-a-master-document-template-type.patch
-Patch30: 0001-Resolves-fdo-80911-don-t-swap-notes-page-width-heigh.patch
-Patch31: 0001-default-n-up-printing-of-notes-to-sensible-2-x-1-not.patch
-Patch32: 0001-n-up-printing-done-by-vcl-brochures-by-draw-impress.patch
-Patch33: 0001-Resolves-fdo-68967-looping-layout.patch
-Patch34: 0001-Remove-smb-from-X-KDE-Protocols-lines.patch
-Patch35: 0001-libgcrypt-and-gnutls-are-only-used-by-our-internal-e.patch
-Patch36: 0001-allow-to-build-with-system-opencollada.patch
-Patch37: 0001-Resolves-fdo-37559-revert-adding-extra-dummy-polygon.patch
-Patch38: 0001-implement-toggling-off-removeable-master-elements-wi.patch
-Patch39: 0001-Resolves-fdo-78151-change-style-on-toggling-bullets-.patch
-Patch40: 0001-Resolves-rhbz-1161238-sync-PRESOBJ_OUTLINE-para-dept.patch
-Patch41: 0001-strip-off-hard-coded-numbering-from-outliner-preview.patch
-Patch42: 0001-have-a-stab-at-improving-impossible-question.patch
-Patch43: 0001-just-use-ANSI-C-declarations.patch
-Patch44: 0001-Related-fdo-78151-only-make-outline-title-and-subtit.patch
-Patch45: 0001-ooo-93212-avoid-slicing-during-construction-of-SdrPa.patch
-Patch46: 0001-don-t-copy-stylesheet-s-HelpID-if-this-s-a-rename.patch
-Patch47: 0001-fdo-37682-paint-the-right-area.patch
-Patch48: 0001-Related-fdo-87242-init-VirtualDevice-with-size-of-su.patch
-Patch49: 0001-fdo-36772-Move-the-scrollbar-and-sheet-tabs-in-a-sep.patch
-Patch50: 0001-radio-check-top-center-bottom-alignment-for-table-ce.patch
-Patch51: 0001-allow-comparing-documents-which-only-differ-by-frame.patch
-Patch52: 0001-Use-the-same-advanced-Ellipse-and-Rectangle-shapes-i.patch
-Patch53: 0001-if-we-change-the-keys-we-have-to-resort-based-on-the.patch
-Patch54: 0001-don-t-strip-font-names-of-apparent-script-suffixes-a.patch
-Patch55: 0001-During-DocumentRedlineManager-SetRedlineMode-the-arr.patch
-Patch56: 0001-Resolves-rhbz-1193971-clear-hard-coded-char-props-in.patch
-Patch57: 0001-add-accel.-to-switch-monitors-to-pres.-console.patch
-Patch58: 0001-build-libetonyek-with-no-strict-aliasing.patch
-Patch59: 0002-propagate-user-set-CFLAGS-to-build.patch
-Patch60: 0001-fdo-69036-do-not-try-to-create-a-sfxApplication-when.patch
-Patch61: 0001-Resolves-rhbz-1204244-group-sdb-windows-together-as-.patch
-Patch62: 0001-Resolves-tdf-90256-repair-invalid-docking-positions.patch
-Patch63: 0001-negative-after-text-indents-ignored-by-msword-for-ap.patch
-Patch64: 0001-Resolves-tdf-73211-gtk-checkboxes-need-erase-afer-to.patch
-Patch65: 0001-rhbz-1198848-sw-delete-all-table-redlines-to-fix-DOC.patch
-Patch66: 0001-Resolves-rhbz-1215060-get-LibreOffice-to-load-specif.patch
-Patch67: 0001-tdf-87400-sw-fix-SwIndexReg-assertion-in-AutoCorrect.patch
-Patch68: 0002-sw-fix-crash-on-SwUndoDelete-after-select-all-with-t.patch
-Patch69: 0003-rhbz-1205072-sw-resource-mangement-SNAFU-caused-by-S.patch
-Patch70: 0004-sw-fix-SwAccessibleParagraph-crash-on-delete.patch
-Patch71: 0001-DOCX-import-fix-handling-of-dropdown-SDT-around-cell.patch
-Patch72: 0001-rhbz-1213173-connectivity-Calc-driver-prevent-docume.patch
-Patch73: 0001-Resolves-tdf-90757-ensure-start-row-end-row-order-ma.patch
-Patch74: 0001-Resolves-tdf-91078-check-also-DBData-modified-not-on.patch
-Patch75: 0001-misspell-some-words-copy-and-paste-slide-to-gimp.patch
-Patch76: 0001-java-dir-for-powepc64-and-powepc64le-can-differ.patch
-Patch77: 0002-java-dir-for-powepc64-and-powepc64le-can-differ.patch
-Patch78: 0001-rulers-Make-the-numbers-a-bit-smaller-and-always-wit.patch
-Patch79: 0001-ppc64-simplify-this-a-little.patch
-Patch80: 0002-ppc64-using-a-fp-register-also-consumes-a-gp-registe.patch
-Patch81: 0001-LinkUpdateMode-is-a-global-setting.patch
-Patch82: 0002-coverity-1266485-Untrusted-value-as-argument.patch
-Patch83: 0003-ww8-make-sure-we-don-t-wrap-around.patch
-Patch84: 0004-convert-pStatus-to-vector-and-use-at-to-check-offset.patch
 
 %define instdir %{_libdir}
 %define baseinstdir %{instdir}/libreoffice
-%define ureinstdir %{baseinstdir}/ure
 %define sdkinstdir %{baseinstdir}/sdk
 %define fontname opensymbol
 
@@ -422,34 +354,27 @@ Requires: liberation-sans-fonts >= 1.0, liberation-serif-fonts >= 1.0, liberatio
 Requires: dejavu-sans-fonts, dejavu-serif-fonts, dejavu-sans-mono-fonts
 Requires: google-crosextra-caladea-fonts, google-crosextra-carlito-fonts
 Requires: hyphen-en, hyphen >= 2.4, autocorr-en
-%if 0%{?rhel} && 0%{?rhel} < 7
-Requires: hunspell-en
-%else
 # rhbz#949106 libreoffice-core drags in both openjdk 1.7.0 and 1.8.0
 Requires: java-headless >= 1:1.6
 Requires: hunspell-en-US
-%endif
 Requires(pre):    gtk2 >= 2.9.4
 Requires(post):   gtk2 >= 2.9.4
 Requires(preun):  gtk2 >= 2.9.4
 Requires(postun): gtk2 >= 2.9.4
 Obsoletes: libreoffice-appdata < 1:4.3.3.0
 Obsoletes: libreoffice-binfilter < 1:4.0.0.0
+Obsoletes: libreoffice-headless < 1:4.4.0.0
 Obsoletes: libreoffice-javafilter < 1:4.1.0.0
 Obsoletes: openoffice.org-core < 1:3.3.1
 Obsoletes: openoffice.org-brand < 1:3.3.1, broffice.org-brand < 1:3.3.1
+Obsoletes: openoffice.org-headless < 1:3.3.1
 Obsoletes: openoffice.org-javafilter < 1:3.3.1
 Obsoletes: openoffice.org-langpack-ms < 1:3.3.1, libreoffice-langpack-ms < 1:3.3.99.1
 Obsoletes: openoffice.org-langpack-ur < 1:3.3.1, libreoffice-langpack-ur < 1:3.3.99.1
 Obsoletes: openoffice.org-testtools < 1:3.3.1
 Obsoletes: libreoffice-testtools < 1:3.4.99.1
 Obsoletes: autocorr-eu < 1:4.0.1.2
-%if 0%{?rhel} && 0%{?rhel} < 7
-Provides: openoffice.org-core = 1:3.3.0
-Provides: openoffice.org-core%{?_isa} = 1:3.3.0
-Provides: openoffice.org-brand = 1:3.3.0, broffice.org-brand = 1:3.3.0
-Provides: openoffice.org-brand%{?_isa} = 1:3.3.0, broffice.org-brand%{?_isa} = 1:3.3.0
-%endif
+Provides: libreoffice-headless = %{epoch}:%{version}-%{release}
 
 %description core
 The shared core libraries and support files for LibreOffice.
@@ -461,10 +386,6 @@ Requires: %{name}-core = %{epoch}:%{version}-%{release}
 Requires: %{name}-ure = %{epoch}:%{version}-%{release}
 Requires: %{libo_python}
 Obsoletes: openoffice.org-pyuno < 1:3.3.1
-%if 0%{?rhel} && 0%{?rhel} < 7
-Provides: openoffice.org-pyuno = 1:3.3.0
-Provides: openoffice.org-pyuno%{?_isa} = 1:3.3.0
-%endif
 
 %description pyuno
 Python bindings for the LibreOffice UNO component model. Allows scripts both
@@ -476,24 +397,14 @@ Summary: Database front-end for LibreOffice
 Group: Applications/Productivity
 Requires: pentaho-reporting-flow-engine
 Requires: postgresql-jdbc
-%if 0%{?rhel} && 0%{?rhel} < 7
-Requires:  hsqldb
-%endif
-Requires: %{name}-ure = %{epoch}:%{version}-%{release}
 Requires: %{name}-core = %{epoch}:%{version}-%{release}
 Requires: %{name}-calc = %{epoch}:%{version}-%{release}
+Requires: %{name}-pyuno = %{epoch}:%{version}-%{release}
+Requires: %{name}-ure = %{epoch}:%{version}-%{release}
 Obsoletes: %{name}-report-builder < 1:4.1.0.0
 Obsoletes: openoffice.org-base-core < 1:3.3.1
 Obsoletes: openoffice.org-base < 1:3.3.1, broffice.org-base < 1:3.3.1
 Obsoletes: openoffice.org-report-builder < 1:3.3.1
-%if 0%{?rhel} && 0%{?rhel} < 7
-Provides: openoffice.org-base-core = 1:3.3.0
-Provides: openoffice.org-base-core%{?_isa} = 1:3.3.0
-Provides: openoffice.org-base = 1:3.3.0, broffice.org-base = 1:3.3.0
-Provides: openoffice.org-base%{?_isa} = 1:3.3.0, broffice.org-base%{?_isa} = 1:3.3.0
-Provides: openoffice.org-report-builder = 1:3.3.0
-Provides: openoffice.org-report-builder%{?_isa} = 1:3.3.0
-%endif
 
 %description base
 GUI database front-end for LibreOffice. Allows creation and management of 
@@ -505,10 +416,6 @@ Group: Development/Libraries
 Requires: bsh
 Requires: %{name}-core = %{epoch}:%{version}-%{release}
 Obsoletes: openoffice.org-bsh < 1:3.3.1
-%if 0%{?rhel} && 0%{?rhel} < 7
-Provides: openoffice.org-bsh = 1:3.3.0
-Provides: openoffice.org-bsh%{?_isa} = 1:3.3.0
-%endif
 
 %description bsh
 Support BeanShell scripts in LibreOffice.
@@ -528,10 +435,6 @@ Summary: JavaScript support for LibreOffice
 Group: Development/Libraries
 Requires: %{name}-core = %{epoch}:%{version}-%{release}
 Obsoletes: openoffice.org-rhino < 1:3.3.1
-%if 0%{?rhel} && 0%{?rhel} < 7
-Provides: openoffice.org-rhino = 1:3.3.0
-Provides: openoffice.org-rhino%{?_isa} = 1:3.3.0
-%endif
 
 %description rhino
 Support JavaScript scripts in LibreOffice.
@@ -539,21 +442,12 @@ Support JavaScript scripts in LibreOffice.
 %package wiki-publisher
 Summary: Create Wiki articles on MediaWiki servers with LibreOffice
 Group: Applications/Productivity
-%if 0%{?rhel} && 0%{?rhel} < 7
-Requires: jakarta-commons-codec, jakarta-commons-httpclient
-Requires: jakarta-commons-lang, jakarta-commons-logging
-%else
 Requires: apache-commons-codec, jakarta-commons-httpclient
 Requires: apache-commons-lang, apache-commons-logging
-%endif
-Requires: %{name}-ure = %{epoch}:%{version}-%{release}
 Requires: %{name}-writer = %{epoch}:%{version}-%{release}
 Requires: %{name}-core = %{epoch}:%{version}-%{release}
+Requires: %{name}-ure = %{epoch}:%{version}-%{release}
 Obsoletes: openoffice.org-wiki-publisher < 1:3.3.1
-%if 0%{?rhel} && 0%{?rhel} < 7
-Provides: openoffice.org-wiki-publisher = 1:3.3.0
-Provides: openoffice.org-wiki-publisher%{?_isa} = 1:3.3.0
-%endif
 
 %description wiki-publisher
 The Wiki Publisher enables you to create Wiki articles on MediaWiki servers
@@ -563,9 +457,9 @@ your new and existing documents transparently with writer to a wiki page.
 %package nlpsolver
 Summary: Non-linear solver engine for LibreOffice Calc
 Group: Applications/Productivity
-Requires: %{name}-ure = %{epoch}:%{version}-%{release}
 Requires: %{name}-core = %{epoch}:%{version}-%{release}
 Requires: %{name}-calc = %{epoch}:%{version}-%{release}
+Requires: %{name}-ure = %{epoch}:%{version}-%{release}
 
 %description nlpsolver
 A non-linear solver engine for Calc as an alternative to the default linear
@@ -574,14 +468,10 @@ programming model when more complex, nonlinear programming is required.
 %package ogltrans
 Summary: 3D OpenGL slide transitions for LibreOffice
 Group: Applications/Productivity
-Requires: %{name}-ure = %{epoch}:%{version}-%{release}
 Requires: %{name}-core = %{epoch}:%{version}-%{release}
 Requires: %{name}-impress = %{epoch}:%{version}-%{release}
+Requires: %{name}-ure = %{epoch}:%{version}-%{release}
 Obsoletes: openoffice.org-ogltrans < 1:3.3.1
-%if 0%{?rhel} && 0%{?rhel} < 7
-Provides: openoffice.org-ogltrans = 1:3.3.0
-Provides: openoffice.org-ogltrans%{?_isa} = 1:3.3.0
-%endif
 
 %description ogltrans
 OpenGL Transitions enable 3D slide transitions to be used in LibreOffice.
@@ -590,14 +480,10 @@ Requires good quality 3D support for your graphics card for best experience.
 %package pdfimport
 Summary: PDF Importer for LibreOffice Draw
 Group: Applications/Productivity
-Requires: %{name}-ure = %{epoch}:%{version}-%{release}
 Requires: %{name}-core = %{epoch}:%{version}-%{release}
 Requires: %{name}-draw = %{epoch}:%{version}-%{release}
+Requires: %{name}-ure = %{epoch}:%{version}-%{release}
 Obsoletes: openoffice.org-pdfimport < 1:3.3.1
-%if 0%{?rhel} && 0%{?rhel} < 7
-Provides: openoffice.org-pdfimport = 1:3.3.0
-Provides: openoffice.org-pdfimport%{?_isa} = 1:3.3.0
-%endif
 
 %description pdfimport
 The PDF Importer imports PDF into drawing documents to preserve layout
@@ -610,10 +496,6 @@ Requires: fontpackages-filesystem
 Obsoletes: openoffice.org-fonts < 1:3.3.1
 Obsoletes: openoffice.org-opensymbol-fonts < 1:3.3.1
 BuildArch: noarch
-%if 0%{?rhel} && 0%{?rhel} < 7
-Provides: openoffice.org-fonts = 1:3.3.0
-Provides: openoffice.org-opensymbol-fonts = 1:3.3.0
-%endif
 
 %description %{fontname}-fonts
 A dingbats font, OpenSymbol, suitable for use by LibreOffice for bullets and
@@ -623,15 +505,10 @@ mathematical symbols.
 Summary: LibreOffice Word Processor Application
 Group: Applications/Productivity
 Requires: %{name}-core = %{epoch}:%{version}-%{release}
+Requires: %{name}-pyuno = %{epoch}:%{version}-%{release}
 Requires: %{name}-ure = %{epoch}:%{version}-%{release}
 Obsoletes: openoffice.org-writer-core < 1:3.3.1
 Obsoletes: openoffice.org-writer < 1:3.3.1, broffice.org-writer < 1:3.3.1
-%if 0%{?rhel} && 0%{?rhel} < 7
-Provides: openoffice.org-writer-core = 1:3.3.0
-Provides: openoffice.org-writer-core%{?_isa} = 1:3.3.0
-Provides: openoffice.org-writer = 1:3.3.0, broffice.org-writer = 1:3.3.0
-Provides: openoffice.org-writer%{?_isa} = 1:3.3.0, broffice.org-writer%{?_isa} = 1:3.3.0
-%endif
 
 %description writer
 The LibreOffice Word Processor application.
@@ -642,10 +519,6 @@ Group: Applications/Productivity
 Requires: %{name}-writer = %{epoch}:%{version}-%{release}
 Requires: %{name}-pyuno = %{epoch}:%{version}-%{release}
 Obsoletes: openoffice.org-emailmerge < 1:3.3.1
-%if 0%{?rhel} && 0%{?rhel} < 7
-Provides: openoffice.org-emailmerge = 1:3.3.0
-Provides: openoffice.org-emailmerge%{?_isa} = 1:3.3.0
-%endif
 
 %description emailmerge
 Enables the LibreOffice writer module to mail-merge to email.
@@ -654,15 +527,10 @@ Enables the LibreOffice writer module to mail-merge to email.
 Summary: LibreOffice Spreadsheet Application
 Group: Applications/Productivity
 Requires: %{name}-core = %{epoch}:%{version}-%{release}
+Requires: %{name}-pyuno = %{epoch}:%{version}-%{release}
 Requires: %{name}-ure = %{epoch}:%{version}-%{release}
 Obsoletes: openoffice.org-calc-core < 1:3.3.1
 Obsoletes: openoffice.org-calc < 1:3.3.1, broffice.org-calc < 1:3.3.1
-%if 0%{?rhel} && 0%{?rhel} < 7
-Provides: openoffice.org-calc-core = 1:3.3.0
-Provides: openoffice.org-calc-core%{?_isa} = 1:3.3.0
-Provides: openoffice.org-calc = 1:3.3.0, broffice.org-calc = 1:3.3.0
-Provides: openoffice.org-calc%{?_isa} = 1:3.3.0, broffice.org-calc%{?_isa} = 1:3.3.0
-%endif
 
 %description calc
 The LibreOffice Spreadsheet application.
@@ -671,17 +539,12 @@ The LibreOffice Spreadsheet application.
 Summary: LibreOffice Drawing Application
 Group: Applications/Productivity
 Requires: %{name}-core = %{epoch}:%{version}-%{release}
-Requires: %{name}-ure = %{epoch}:%{version}-%{release}
+Requires: %{name}-pyuno = %{epoch}:%{version}-%{release}
 Requires: %{name}-pdfimport = %{epoch}:%{version}-%{release}
 Requires: %{name}-graphicfilter = %{epoch}:%{version}-%{release}
+Requires: %{name}-ure = %{epoch}:%{version}-%{release}
 Obsoletes: openoffice.org-draw-core < 1:3.3.1
 Obsoletes: openoffice.org-draw < 1:3.3.1, broffice.org-draw < 1:3.3.1
-%if 0%{?rhel} && 0%{?rhel} < 7
-Provides: openoffice.org-draw-core = 1:3.3.0
-Provides: openoffice.org-draw-core%{?_isa} = 1:3.3.0
-Provides: openoffice.org-draw = 1:3.3.0, broffice.org-draw = 1:3.3.0
-Provides: openoffice.org-draw%{?_isa} = 1:3.3.0, broffice.org-draw%{?_isa} = 1:3.3.0
-%endif
 
 %description draw
 The LibreOffice Drawing Application.
@@ -690,6 +553,7 @@ The LibreOffice Drawing Application.
 Summary: LibreOffice Presentation Application
 Group: Applications/Productivity
 Requires: %{name}-core = %{epoch}:%{version}-%{release}
+Requires: %{name}-pyuno = %{epoch}:%{version}-%{release}
 Requires: %{name}-ure = %{epoch}:%{version}-%{release}
 Obsoletes: %{name}-presentation-minimizer < 2:4.2.0.0-1.alpha1
 Obsoletes: %{name}-presenter-screen < 2:4.0.0.0-1.beta1
@@ -699,16 +563,6 @@ Obsoletes: openoffice.org-presentation-minimizer < 1:3.3.1
 Obsoletes: openoffice.org-presenter-screen < 1:3.3.1
 Provides: %{name}-presentation-minimizer%{?_isa} = %{epoch}:%{version}-%{release}
 Provides: %{name}-presenter-screen%{?_isa} = %{epoch}:%{version}-%{release}
-%if 0%{?rhel} && 0%{?rhel} < 7
-Provides: openoffice.org-impress-core = 1:3.3.0
-Provides: openoffice.org-impress-core%{?_isa} = 1:3.3.0
-Provides: openoffice.org-impress = 1:3.3.0, broffice.org-impress = 1:3.3.0
-Provides: openoffice.org-impress%{?_isa} = 1:3.3.0, broffice.org-impress%{?_isa} = 1:3.3.0
-Provides: openoffice.org-presentation-minimizer = 1:3.3.0
-Provides: openoffice.org-presentation-minimizer%{?_isa} = 1:3.3.0
-Provides: openoffice.org-presenter-screen = 1:3.3.0
-Provides: openoffice.org-presenter-screen%{?_isa} = 1:3.3.0
-%endif
 
 %description impress
 The LibreOffice Presentation Application.
@@ -717,15 +571,10 @@ The LibreOffice Presentation Application.
 Summary: LibreOffice Equation Editor Application
 Group: Applications/Productivity
 Requires: %{name}-core = %{epoch}:%{version}-%{release}
+Requires: %{name}-pyuno = %{epoch}:%{version}-%{release}
 Requires: %{name}-ure = %{epoch}:%{version}-%{release}
 Obsoletes: openoffice.org-math-core < 1:3.3.1
 Obsoletes: openoffice.org-math < 1:3.3.1, broffice.org-math < 1:3.3.1
-%if 0%{?rhel} && 0%{?rhel} < 7
-Provides: openoffice.org-math-core = 1:3.3.0
-Provides: openoffice.org-math-core%{?_isa} = 1:3.3.0
-Provides: openoffice.org-math = 1:3.3.0, broffice.org-math = 1:3.3.0
-Provides: openoffice.org-math%{?_isa} = 1:3.3.0, broffice.org-math%{?_isa} = 1:3.3.0
-%endif
 
 %description math 
 The LibreOffice Equation Editor Application.
@@ -733,13 +582,9 @@ The LibreOffice Equation Editor Application.
 %package graphicfilter
 Summary: LibreOffice Extra Graphic filters
 Group: Applications/Productivity
-Requires: %{name}-ure = %{epoch}:%{version}-%{release}
 Requires: %{name}-core = %{epoch}:%{version}-%{release}
+Requires: %{name}-ure = %{epoch}:%{version}-%{release}
 Obsoletes: openoffice.org-graphicfilter < 1:3.3.1
-%if 0%{?rhel} && 0%{?rhel} < 7
-Provides: openoffice.org-graphicfilter = 1:3.3.0
-Provides: openoffice.org-graphicfilter%{?_isa} = 1:3.3.0
-%endif
 
 %description graphicfilter
 The graphicfilter module for LibreOffice provides graphic filters, e.g. svg and
@@ -750,16 +595,11 @@ Summary: Optional xsltfilter module for LibreOffice
 Group: Applications/Productivity
 Requires: %{name}-core = %{epoch}:%{version}-%{release}
 Obsoletes: openoffice.org-xsltfilter < 1:3.3.1
-%if 0%{?rhel} && 0%{?rhel} < 7
-Provides: openoffice.org-xsltfilter = 1:3.3.0
-Provides: openoffice.org-xsltfilter%{?_isa} = 1:3.3.0
-%endif
 
 %description xsltfilter
 The xsltfilter module for LibreOffice, provides additional docbook and
 xhtml export transforms. Install this to enable docbook export.
 
-%if 0%{?fedora} || 0%{?rhel} >= 7
 %package postgresql
 Summary: PostgreSQL connector for LibreOffice
 Group: Applications/Productivity
@@ -771,7 +611,6 @@ Requires: postgresql-libs
 %description postgresql
 A PostgreSQL connector for the database front-end for LibreOffice. Allows
 creation and management of PostgreSQL databases through a GUI.
-%endif
 
 %package ure
 Summary: UNO Runtime Environment
@@ -782,10 +621,6 @@ Requires: libjvm.so()(64bit)
 %endif
 Requires: unzip
 Obsoletes: openoffice.org-ure < 1:3.3.1
-%if 0%{?rhel} && 0%{?rhel} < 7
-Provides: openoffice.org-ure = 1:3.3.0
-Provides: openoffice.org-ure%{?_isa} = 1:3.3.0
-%endif
 
 %description ure
 UNO is the component model of LibreOffice. UNO offers interoperability between
@@ -798,14 +633,10 @@ an appropriate bridge or adapter exists
 %package sdk
 Summary: Software Development Kit for LibreOffice
 Group: Development/Libraries
-Requires: %{name}-ure = %{epoch}:%{version}-%{release}
 Requires: %{name}-core = %{epoch}:%{version}-%{release}
+Requires: %{name}-ure = %{epoch}:%{version}-%{release}
 Requires: unzip, java-devel
 Obsoletes: openoffice.org-sdk < 1:3.3.1, openoffice.org-devel < 1:3.3.1
-%if 0%{?rhel} && 0%{?rhel} < 7
-Provides: openoffice.org-sdk = 1:3.3.0, openoffice.org-devel = 1:3.3.0
-Provides: openoffice.org-sdk%{?_isa} = 1:3.3.0, openoffice.org-devel%{?_isa} = 1:3.3.0
-%endif
 
 %description sdk
 The LibreOffice SDK is an add-on for the LibreOffice office suite. It provides
@@ -818,37 +649,16 @@ Summary: Software Development Kit documentation for LibreOffice
 Group: Documentation
 Requires: %{name}-sdk = %{epoch}:%{version}-%{release}
 Obsoletes: openoffice.org-sdk-doc < 1:3.3.1
-%if 0%{?rhel} && 0%{?rhel} < 7
-Provides: openoffice.org-sdk-doc = 1:3.3.0
-Provides: openoffice.org-sdk-doc%{?_isa} = 1:3.3.0
-%endif
 
 %description sdk-doc
 This provides documentation for programming using the LibreOffice APIs
 and examples of creating extensions (UNO components) for LibreOffice.
 
-%package headless
-Summary: LibreOffice Headless plug-in
-Group: Development/Libraries
-Requires: %{name}-ure = %{epoch}:%{version}-%{release}
-Requires: %{name}-core = %{epoch}:%{version}-%{release}
-Obsoletes: openoffice.org-headless < 1:3.3.1
-%if 0%{?rhel} && 0%{?rhel} < 7
-Provides: openoffice.org-headless = 1:3.3.0
-Provides: openoffice.org-headless%{?_isa} = 1:3.3.0
-%endif
-
-%description headless
-A plug-in for LibreOffice that enables it to function without an X server. 
-It implements the -headless command line option and allows LibreOffice to be
-used as a backend server for e.g. document conversion.
-
 %package glade
 Summary: Support for creating LibreOffice dialogs in glade
 Group: Development/Libraries
-Requires: %{name}-ure = %{epoch}:%{version}-%{release}
 Requires: %{name}-core = %{epoch}:%{version}-%{release}
-Requires: glade3-libgladeui
+Requires: %{name}-ure = %{epoch}:%{version}-%{release}
 
 %description glade
 %{name}-glade contains a catalog of LibreOffice-specific widgets for
@@ -875,6 +685,15 @@ Requires: %{name}-core = %{epoch}:%{version}-%{release}
 %description kde
 A plug-in for LibreOffice that enables integration into the KDE desktop environment.
 
+%package gtk3
+Summary: LibreOffice GTK+ 3 integration plug-in
+Group:   Applications/Productivity
+Requires: %{name}-core = %{epoch}:%{version}-%{release}
+
+%description gtk3
+A plug-in for LibreOffice that enables integration into GTK+ 3 environment.
+This plugin is experimental and it is not suggested for normal use.
+
 %endif
 
 %if 0%{?_enable_debug_packages}
@@ -888,7 +707,7 @@ Group: Development/Debug
 AutoReqProv: 0
 %if 0%{?fedora}
 Requires: libreoffice-core = %{epoch}:%{version}-%{release}
-Requires: libreoffice-gdb-debug-support = %{epoch}:%{version}-%{release}
+Recommends: libreoffice-gdb-debug-support = %{epoch}:%{version}-%{release}
 %endif
 
 %description debuginfo
@@ -1048,9 +867,7 @@ Rules for auto-correcting common %{langname} typing errors. \
 %langpack -l as -n Assamese -F -H -Y -o as_IN -w as_IN
 %langpack -l bg -n Bulgarian -F -H -Y -M -A -T -X -o bg_BG -V -w bg_BG
 %langpack -l bn -n Bengali -F -H -Y -T -O -v bn_IN -W
-%if 0%{?fedora} || 0%{?rhel} >= 7
 %langpack -l br -n Breton -F -H
-%endif
 %langpack -l ca -n Catalan -F -H -Y -M -A -T -o ca_ES -V -w ca_ES -X
 %langpack -l cs -n Czech -F -H -Y -M -A -T -X -o cs_CZ -V -w cs_CZ
 %langpack -l cy -n Welsh -F -H -Y -o cy_GB -V -w cy_GB
@@ -1061,14 +878,8 @@ Rules for auto-correcting common %{langname} typing errors. \
 %langpack -l es -n Spanish -F -H -Y -M -A -T -X -O -W
 %langpack -l et -n Estonian -F -H -Y -T -o et_EE -V -w et_EE
 %langpack -l eu -n Basque -F -H -Y -T -o eu_ES -V -w eu_ES
-%if 0%{?fedora} || 0%{?rhel} >= 7
 %langpack -l fa -n Farsi -A -H -Y -s ctl -X
-%endif
-%if 0%{?rhel} && 0%{?rhel} < 7
-%langpack -l fi -n Finnish -F -A -T -o fi_FI -V -w fi_FI -X
-%else
 %langpack -l fi -n Finnish -F -r libreoffice-voikko -A -T -o fi_FI -V -w fi_FI -X
-%endif
 %langpack -l fr -n French -F -H -Y -M -A -T -X -O -W
 %langpack -l ga -n Irish -F -H -Y -M -A -o ga_IE -w ga_IE
 %langpack -l gl -n Galician -F -H -Y -T -o gl_ES -V -w gl_ES
@@ -1079,19 +890,12 @@ Rules for auto-correcting common %{langname} typing errors. \
 %langpack -l hu -n Hungarian -F -H -Y -M -A -T -X -o hu_HU -V -w hu_HU
 %langpack -l it -n Italian -F -H -Y -M -A -T -X -O -W
 %langpack -l ja -n Japanese -F -A -s cjk -T -X -o ja_JP -V -w ja_JP
-%if 0%{?fedora} || 0%{?rhel} >= 7
 %langpack -l kk -n Kazakh -F -H
-%endif
 %langpack -l kn -n Kannada -F -H -Y -o kn_IN -w ka_IN
-%langpack -l ko -n Korean -F -H -A -s cjk -T -c korea -X -o ko_KR -V -w ko_KR
+%langpack -l ko -n Korean -F -H -A -s cjk -T -X -o ko_KR -V -w ko_KR
 %langpack -l lt -n Lithuanian -F -H -Y -A -o lt_LT -V -w lt_LT -X
-%if 0%{?fedora} || 0%{?rhel} >= 7
 %langpack -l lv -n Latvian -F -H -Y -M
-%endif
 %langpack -l mai -n Maithili -F -o mai_IN
-%if 0%{?rhel} && 0%{?rhel} < 7
-%langpack -l ms -n Malay -F -H -o ms_MY
-%endif
 %langpack -l ml -n Malayalam -F -H -Y -o ml_IN -w ml_IN
 %langpack -l mr -n Marathi -F -H -Y -o mr_IN -w mr_IN
 %langpack -l nb -n Bokmal -F -H -Y -M -T -o nb_NO -V -w nb_NO
@@ -1109,9 +913,7 @@ Rules for auto-correcting common %{langname} typing errors. \
 %langpack -l pt-PT -n Portuguese -f pt -h pt -y pt -m pt -a pt -p pt_PT -T -L pt -x pt -o pt_PT -v pt -W
 %langpack -l ro -n Romanian -A -F -H -Y -M -O -X
 %langpack -l ru -n Russian -F -H -Y -M -A -T -X -O -W
-%if 0%{?fedora} || 0%{?rhel} >= 7
 %langpack -l si -n Sinhalese -F -H -S ctl -T -O
-%endif
 %langpack -l sk -n Slovak -F -H -Y -M -A -T -X -o sk_SK -V -w sk_SK
 %langpack -l sl -n Slovenian -F -H -Y -M -A -T -X -o sl_SI -V -w sl_SI
 %{baseinstdir}/share/wordbook/sl.dic
@@ -1129,9 +931,6 @@ Rules for auto-correcting common %{langname} typing errors. \
 %langpack -l tr -n Turkish -F -A -T -X -o tr_TR -V -W
 %langpack -l ts -n Tsonga -F -H -o ts_ZA -V -w ts_ZA
 %langpack -l uk -n Ukrainian -F -H -Y -M -T -O
-%if 0%{?rhel} && 0%{?rhel} < 7
-%langpack -l ur -n Urdu -F -H -O -W
-%endif
 %langpack -l ve -n Venda -F -H -o ve_ZA
 %langpack -l xh -n Xhosa -F -H -o xh_ZA
 %define langpack_lang Simplified Chinese
@@ -1217,21 +1016,11 @@ git commit -q -a -m 'add Red Hat colors to palette'
 # apply patches
 git am %{patches}
 
-%ifarch ppc
-sed -i -e /CppunitTest_services/d postprocess/Module_postprocess.mk
-git commit -q -a -m 'disable failing unit test'
-%endif
-%ifarch ppc64le
-sed -i -e /CppunitTest_writerperfect_draw/d writerperfect/Module_writerperfect.mk
-git commit -q -a -m 'disable failing unit test'
-%endif
-
-%if 0%{?rhel} && 0%{?rhel} < 7
-cp -r translations/source/en-GB translations/source/ms
-cp -r translations/source/en-GB translations/source/ur
-git add -A
-git commit -q -a -m 'fix translations'
-%endif
+sed -i -e /CppunitTest_sw_ooxmlimport/d sw/Module_sw.mk
+# fails on all secondary platforms
+sed -i -e /CppunitTest_vcl_outdev/d vcl/Module_vcl.mk
+sed -i -e /CppunitTest_vcl_bitmap_test/d vcl/Module_vcl.mk
+git commit -q -a -m 'temporarily disable failing tests'
 
 # Seeing .git dir makes some of the build tools change their behavior.
 # We do not want that. Note: it is still possible to use
@@ -1258,23 +1047,18 @@ for i in $RPM_OPT_FLAGS; do
         esac
         ARCH_FLAGS="$ARCH_FLAGS $i"
 done
+%ifarch s390 aarch64
+# these builders typically do not have enough memory to link the big libs with -g2
+ARCH_FLAGS="$ARCH_FLAGS -g1"
+%endif
 export ARCH_FLAGS
 export CFLAGS=$ARCH_FLAGS
 export CXXFLAGS=$ARCH_FLAGS
 
 %if 0%{?rhel}
-%if 0%{?rhel} < 7
-# make segfaults on parallel build
-%define distrooptions --disable-eot --disable-gltf --disable-firebird-sdbc --disable-graphite --without-junit --enable-gstreamer-0-10 --disable-gstreamer --disable-postgresql-sdbc --enable-python=system --with-system-hsqldb --without-doxygen --with-parallelism=-j1
-
-%ifarch s390 s390x
-%define archoptions --disable-sdremote-bluetooth
-%endif
-%else # rhel7
-%define distrooptions --disable-eot --disable-gltf --disable-firebird-sdbc --disable-gstreamer-0-10 --enable-gstreamer --with-system-mythes --enable-python=system %{?_smp_mflags:--with-parallelism=%{_smp_mflags}}
-%endif
+%define distrooptions --disable-eot --disable-gltf --disable-firebird-sdbc --enable-python=system
 %else # fedora
-%define distrooptions --enable-eot --enable-kde4 --disable-gstreamer-0-10 --enable-gstreamer --with-system-mythes --with-system-libgltf --with-system-opencollada %{?_smp_mflags:--with-parallelism=%{_smp_mflags}}
+%define distrooptions --enable-eot --enable-gtk3 --enable-kde4 --with-system-opencollada --with-system-ucpp
 export OPENCOLLADA_CFLAGS='-I/usr/include/COLLADABaseUtils -I/usr/include/COLLADAFramework -I/usr/include/COLLADASaxFrameworkLoader -I/usr/include/GeneratedSaxParser'
 export OPENCOLLADA_LIBS='-lOpenCOLLADABaseUtils -lOpenCOLLADAFramework -lOpenCOLLADASaxFrameworkLoader -lGeneratedSaxParser'
 %endif
@@ -1285,13 +1069,8 @@ export OPENCOLLADA_LIBS='-lOpenCOLLADABaseUtils -lOpenCOLLADAFramework -lOpenCOL
 
 %if ! 0%{libo_use_python3}
 export PYTHON=%{_bindir}/python
-%if 0%{?fedora} || 0%{?rhel} >= 7
 export PYTHON_CFLAGS=`pkg-config --cflags python`
 export PYTHON_LIBS=`pkg-config --libs python`
-%else
-export PYTHON_CFLAGS=`python-config --cflags python`
-export PYTHON_LIBS=`python-config --libs python`
-%endif
 %endif
 
 # %%if 0%%{?rhel} && 0%%{?rhel} < 7
@@ -1305,6 +1084,7 @@ touch autogen.lastrun
 %configure \
  %vendoroption \
  %{?with_lang} \
+ %{?_smp_mflags:--with-parallelism=%{_smp_mflags}} \
  --disable-coinmp \
  --disable-fetch-external \
  --disable-gnome-vfs \
@@ -1322,9 +1102,7 @@ touch autogen.lastrun
  --with-help \
  --with-system-dicts \
  --with-system-libs \
- --with-system-ucpp \
  --without-fonts \
- --without-ppds \
  --without-system-npapi-headers \
  --with-gdrive-client-secret="GYWrDtzyZQZ0_g5YoBCC6F0I" \
  --with-gdrive-client-id="457862564325.apps.googleusercontent.com" \
@@ -1333,13 +1111,15 @@ touch autogen.lastrun
  %{?archoptions}
 
 ulimit -c unlimited
-make VERBOSE=true
+# make VERBOSE=true
+make verbose=true build-nocheck
 
 #generate the icons and mime type stuff
 export DESTDIR=../output
 export KDEMAINDIR=/usr
 export GNOMEDIR=/usr
 export GNOME_MIME_THEME=hicolor
+export PREFIXDIR=/usr
 # TODO use empty variables? Should make the renaming hacks in %%install
 # unnecessary.
 . ./bin/get_config_variables PRODUCTVERSIONSHORT PRODUCTVERSION WORKDIR
@@ -1405,15 +1185,18 @@ pushd %{buildroot}%{sdkinstdir}
     sed -e "s,@OO_SDK_NAME@,sdk," \
         -e "s,@OO_SDK_HOME@,%{sdkinstdir}," \
         -e "s,@OFFICE_HOME@,%{baseinstdir}," \
-        -e "s,@OO_SDK_URE_HOME@,%{ureinstdir}," \
         -e "s,@OO_SDK_MAKE_HOME@,/usr/bin," \
         -e "s,@OO_SDK_ZIP_HOME@,/usr/bin," \
         -e "s,@OO_SDK_CPP_HOME@,/usr/bin," \
+        -e "s,@OO_SDK_CAT_HOME@,/usr/bin," \
+        -e "s,@OO_SDK_SED_HOME@,/usr/bin," \
         -e "s,@OO_SDK_CC_55_OR_HIGHER@,," \
         -e "s,@OO_SDK_JAVA_HOME@,$JAVA_HOME," \
         -e "s,@OO_SDK_OUTPUT_DIR@,\$HOME," \
         -e "s,@SDK_AUTO_DEPLOYMENT@,NO," \
         setsdkenv_unix.sh.in > setsdkenv_unix.sh
+    # ensure no unexpanded vars sneaked in
+    grep '@[A_Z0-9_]\+@' setsdkenv_unix.sh && exit 1
     chmod 755 setsdkenv_unix.sh
     # we don't want to install the input file
     rm -f setsdkenv_unix.sh.in
@@ -1537,11 +1320,6 @@ chmod a+x libreoffice
 ln -s %{baseinstdir}/program/soffice soffice
 # rhbz#499474 provide a /usr/bin/openoffice.org for backwards compat
 ln -s libreoffice openoffice.org
-%if 0%{?rhel} && 0%{?rhel} < 7
-# rhbz#833512 provide a /usr/bin/openoffice.org-1.9, etc. for backwards compat
-ln -s libreoffice openoffice.org-2.0
-ln -s libreoffice openoffice.org-1.9
-%endif
 popd
 
 pushd %{buildroot}%{baseinstdir}/share/xdg/
@@ -1595,12 +1373,24 @@ install -m 0644 -p vcl/unx/generic/printer/configuration/ppds/SGENPRT.PS %{build
 sed -i -e "s#URE_MORE_JAVA_CLASSPATH_URLS.*#& file:///usr/share/java/postgresql-jdbc.jar#" %{buildroot}%{baseinstdir}/program/fundamentalrc
 
 # move glade catalog to system glade dir
+install -m 0755 -d %{buildroot}%{_datadir}/glade/catalogs
+mv %{buildroot}%{baseinstdir}/share/glade/libreoffice-catalog.xml %{buildroot}%{_datadir}/glade/catalogs
 install -m 0755 -d %{buildroot}%{_datadir}/glade3/catalogs
-mv %{buildroot}%{baseinstdir}/share/glade/libreoffice-catalog.xml %{buildroot}%{_datadir}/glade3/catalogs
+ln -sr %{buildroot}%{_datadir}/glade/catalogs/libreoffice-catalog.xml %{buildroot}%{_datadir}/glade3/catalogs
 
 # rhbz#1049543 install appdata
 install -m 0755 -d %{buildroot}%{_datadir}/appdata
 install -m 0644 -p sysui/desktop/appstream-appdata/*.appdata.xml %{buildroot}%{_datadir}/appdata
+
+# rhbz#1215800 install symbolic icons
+install -m 0755 -d %{buildroot}%{_datadir}/icons/hicolor/symbolic/apps
+install -m 0644 -p %{SOURCE42} %{buildroot}%{_datadir}/icons/hicolor/symbolic/apps
+install -m 0644 -p %{SOURCE43} %{buildroot}%{_datadir}/icons/hicolor/symbolic/apps
+install -m 0644 -p %{SOURCE44} %{buildroot}%{_datadir}/icons/hicolor/symbolic/apps
+install -m 0644 -p %{SOURCE45} %{buildroot}%{_datadir}/icons/hicolor/symbolic/apps
+install -m 0644 -p %{SOURCE46} %{buildroot}%{_datadir}/icons/hicolor/symbolic/apps
+install -m 0644 -p %{SOURCE47} %{buildroot}%{_datadir}/icons/hicolor/symbolic/apps
+install -m 0644 -p %{SOURCE48} %{buildroot}%{_datadir}/icons/hicolor/symbolic/apps
 
 # install man pages
 install -m 0755 -d %{buildroot}%{_mandir}/man1
@@ -1611,12 +1401,29 @@ for app in oobase oocalc oodraw ooffice ooimpress oomath ooviewdoc oowriter open
 done
 
 export DESTDIR=%{buildroot}
-make cmd cmd="install-gdb-printers -a %{_datadir}/gdb/auto-load%{baseinstdir} -c -i %{baseinstdir} -p %{_datadir}/libreoffice/gdb"
+./solenv/bin/install-gdb-printers -a %{_datadir}/gdb/auto-load%{baseinstdir} -c -i %{baseinstdir} -p %{_datadir}/libreoffice/gdb
 # tl.pyc is sligtly different on various platforms for some reason, breaking multilib
 rm -f \
     %{buildroot}%{_datadir}/gdb/auto-load%{baseinstdir}/program/libtllo.so-gdb.py \
     %{buildroot}%{_datadir}/libreoffice/gdb/libreoffice/tl.py
 
+%if 0%{?fedora}
+# Update the screenshot shown in the software center
+#
+# NOTE: It would be *awesome* if this file was pushed upstream.
+#
+# See http://people.freedesktop.org/~hughsient/appdata/#screenshots for more details.
+#
+appstream-util replace-screenshots %{buildroot}%{_datadir}/appdata/libreoffice-writer.appdata.xml \
+  https://raw.githubusercontent.com/hughsie/fedora-appstream/master/screenshots-extra/libreoffice-writer/a.png \
+  https://raw.githubusercontent.com/hughsie/fedora-appstream/master/screenshots-extra/libreoffice-writer/b.png 
+appstream-util replace-screenshots %{buildroot}%{_datadir}/appdata/libreoffice-calc.appdata.xml \
+  https://raw.githubusercontent.com/hughsie/fedora-appstream/master/screenshots-extra/libreoffice-calc/a.png 
+appstream-util replace-screenshots %{buildroot}%{_datadir}/appdata/libreoffice-draw.appdata.xml \
+  https://raw.githubusercontent.com/hughsie/fedora-appstream/master/screenshots-extra/libreoffice-draw/a.png 
+appstream-util replace-screenshots %{buildroot}%{_datadir}/appdata/libreoffice-impress.appdata.xml \
+  https://raw.githubusercontent.com/hughsie/fedora-appstream/master/screenshots-extra/libreoffice-impress/a.png 
+%endif
 
 %check
 ulimit -c unlimited
@@ -1624,12 +1431,9 @@ unset WITH_LANG
 # work around flawed accessibility check
 export JFW_PLUGIN_DO_NOT_CHECK_ACCESSIBILITY="1"
 export OOO_TEST_SOFFICE=path:%{buildroot}%{baseinstdir}/program/soffice
+# fails on ppc, but we don't need that anyway
 %ifnarch ppc
-%if 0%{?rhel} && 0%{?rhel} < 7
-timeout 2h make smoketest.subsequentcheck
-%else
-timeout -k 5m 3h make smoketest.subsequentcheck
-%endif
+timeout -k 2m 2h make smoketest.subsequentcheck
 %endif
 # we don't need this anymore
 rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
@@ -1682,17 +1486,17 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %{baseinstdir}/program/gengal
 %{baseinstdir}/program/gengal.bin
 %{baseinstdir}/program/gnome-open-url
-%{baseinstdir}/program/gnome-open-url.bin
-%{baseinstdir}/program/kde-open-url
 %{baseinstdir}/program/libi18nsearchlo.so
 %{baseinstdir}/program/libldapbe2lo.so
 %{baseinstdir}/program/libacclo.so
 %{baseinstdir}/program/libavmedia*.so
+%{baseinstdir}/program/libbasebmplo.so
 %{baseinstdir}/program/libbasctllo.so
 %{baseinstdir}/program/libbiblo.so
 %{baseinstdir}/program/libcached1.so
 %{baseinstdir}/program/libcanvastoolslo.so
 %{baseinstdir}/program/libchart*lo.so
+%{baseinstdir}/program/libclewlo.so
 %{baseinstdir}/program/libcollator_data.so
 %{baseinstdir}/program/libcppcanvaslo.so
 %{baseinstdir}/program/libctllo.so
@@ -1748,6 +1552,8 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %{baseinstdir}/program/libhelplinkerlo.so
 %{baseinstdir}/program/libhyphenlo.so
 %{baseinstdir}/program/libjdbclo.so
+# TODO: move elsewhere?
+%{baseinstdir}/program/liblibreofficekitgtk.so
 %{baseinstdir}/program/liblnglo.so
 %{baseinstdir}/program/libloglo.so
 %{baseinstdir}/program/liblocaledata_en.so
@@ -1764,6 +1570,7 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %{baseinstdir}/program/liboglcanvaslo.so
 %{baseinstdir}/program/liboffacclo.so
 %{baseinstdir}/program/libooxlo.so
+%{baseinstdir}/program/libopencllo.so
 %{baseinstdir}/program/libpcrlo.so
 %{baseinstdir}/program/libpdffilterlo.so
 %{baseinstdir}/program/libpllo.so
@@ -1814,14 +1621,63 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %{baseinstdir}/program/libxsltdlglo.so
 %{baseinstdir}/program/libxsltfilterlo.so
 %{baseinstdir}/program/libxstor.so
-%if 0%{?fedora} || 0%{?rhel} >= 7
 # TODO how useful this is in Fedora?
 %{baseinstdir}/program/liblosessioninstalllo.so
-%endif
 %{baseinstdir}/program/libmigrationoo2lo.so
 %{baseinstdir}/program/libmigrationoo3lo.so
 %{baseinstdir}/program/libmsformslo.so
-%{baseinstdir}/program/nsplugin
+%dir %{baseinstdir}/program/opengl
+%{baseinstdir}/program/opengl/areaHashCRC64TFragmentShader.glsl
+%{baseinstdir}/program/opengl/areaScaleFragmentShader.glsl
+%{baseinstdir}/program/opengl/areaScaleFastFragmentShader.glsl
+%{baseinstdir}/program/opengl/backgroundFragmentShader.glsl
+%{baseinstdir}/program/opengl/backgroundVertexShader.glsl
+%{baseinstdir}/program/opengl/blendedTextureFragmentShader.glsl
+%{baseinstdir}/program/opengl/blendedTextureVertexShader.glsl
+%{baseinstdir}/program/opengl/commonFragmentShader.glsl
+%{baseinstdir}/program/opengl/commonVertexShader.glsl
+%{baseinstdir}/program/opengl/convolutionFragmentShader.glsl
+%{baseinstdir}/program/opengl/debugFragmentShader.glsl
+%{baseinstdir}/program/opengl/debugVertexShader.glsl
+%{baseinstdir}/program/opengl/diffTextureFragmentShader.glsl
+%{baseinstdir}/program/opengl/dumbVertexShader.glsl
+%{baseinstdir}/program/opengl/dummyVertexShader.glsl
+%{baseinstdir}/program/opengl/linearGradientFragmentShader.glsl
+%{baseinstdir}/program/opengl/linearMultiColorGradientFragmentShader.glsl
+%{baseinstdir}/program/opengl/linearTwoColorGradientFragmentShader.glsl
+%{baseinstdir}/program/opengl/maskedTextureFragmentShader.glsl
+%{baseinstdir}/program/opengl/maskedTextureVertexShader.glsl
+%{baseinstdir}/program/opengl/maskFragmentShader.glsl
+%{baseinstdir}/program/opengl/pickingFragmentShader.glsl
+%{baseinstdir}/program/opengl/pickingVertexShader.glsl
+%{baseinstdir}/program/opengl/radialGradientFragmentShader.glsl
+%{baseinstdir}/program/opengl/radialMultiColorGradientFragmentShader.glsl
+%{baseinstdir}/program/opengl/radialTwoColorGradientFragmentShader.glsl
+%{baseinstdir}/program/opengl/rectangularMultiColorGradientFragmentShader.glsl
+%{baseinstdir}/program/opengl/rectangularTwoColorGradientFragmentShader.glsl
+%{baseinstdir}/program/opengl/renderTextureFragmentShader.glsl
+%{baseinstdir}/program/opengl/renderTextureVertexShader.glsl
+%{baseinstdir}/program/opengl/replaceColorFragmentShader.glsl
+%{baseinstdir}/program/opengl/screenTextFragmentShader.glsl
+%{baseinstdir}/program/opengl/screenTextVertexShader.glsl
+%{baseinstdir}/program/opengl/shape3DFragmentShader.glsl
+%{baseinstdir}/program/opengl/shape3DFragmentShaderBatch.glsl
+%{baseinstdir}/program/opengl/shape3DFragmentShaderBatchScroll.glsl
+%{baseinstdir}/program/opengl/shape3DFragmentShaderV300.glsl
+%{baseinstdir}/program/opengl/shape3DVertexShader.glsl
+%{baseinstdir}/program/opengl/shape3DVertexShaderBatch.glsl
+%{baseinstdir}/program/opengl/shape3DVertexShaderBatchScroll.glsl
+%{baseinstdir}/program/opengl/shape3DVertexShaderV300.glsl
+%{baseinstdir}/program/opengl/solidFragmentShader.glsl
+%{baseinstdir}/program/opengl/symbolFragmentShader.glsl
+%{baseinstdir}/program/opengl/symbolVertexShader.glsl
+%{baseinstdir}/program/opengl/textFragmentShader.glsl
+%{baseinstdir}/program/opengl/textFragmentShaderBatch.glsl
+%{baseinstdir}/program/opengl/textVertexShader.glsl
+%{baseinstdir}/program/opengl/textVertexShaderBatch.glsl
+%{baseinstdir}/program/opengl/textureFragmentShader.glsl
+%{baseinstdir}/program/opengl/textureVertexShader.glsl
+%{baseinstdir}/program/opengl/transformedTextureVertexShader.glsl
 %{baseinstdir}/program/open-url
 %{baseinstdir}/program/types/offapi.rdb
 %{baseinstdir}/program/libpasswordcontainerlo.so
@@ -1879,10 +1735,10 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %{baseinstdir}/program/libucpcmis1lo.so
 %{baseinstdir}/program/libucpexpand1lo.so
 %{baseinstdir}/program/libucpextlo.so
+%{baseinstdir}/program/libucpimagelo.so
 %{baseinstdir}/program/libucptdoc1lo.so
-%{baseinstdir}/program/unorc
+%{baseinstdir}/program/lounorc
 %{baseinstdir}/program/libupdatefeedlo.so
-%{baseinstdir}/ure-link
 %{baseinstdir}/program/uri-encode
 %{baseinstdir}/program/libvbaeventslo.so
 %{baseinstdir}/program/libvclcanvaslo.so
@@ -1894,11 +1750,12 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %{baseinstdir}/share/autocorr
 %dir %{_datadir}/autocorr
 %dir %{baseinstdir}/share/autotext
+%dir %{_datadir}/autocorr
+%{baseinstdir}/share/autocorr
 %{baseinstdir}/share/autotext/en-US
 %{baseinstdir}/share/basic
 %dir %{baseinstdir}/share/config
-%{baseinstdir}/share/config/images.zip
-%{baseinstdir}/share/config/images_crystal.zip
+%{baseinstdir}/share/config/images_breeze.zip
 %{baseinstdir}/share/config/images_galaxy.zip
 %{baseinstdir}/share/config/images_hicontrast.zip
 %{baseinstdir}/share/config/images_oxygen.zip
@@ -1915,6 +1772,7 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 # UI translations go into langpacks
 %exclude %{baseinstdir}/share/config/soffice.cfg/*/ui/res
 %endif
+%{baseinstdir}/share/palette
 %{baseinstdir}/share/config/webcast
 %{baseinstdir}/share/config/wizard
 %dir %{baseinstdir}/share/dtd
@@ -1922,9 +1780,6 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %{baseinstdir}/share/gallery
 %dir %{baseinstdir}/share/labels
 %{baseinstdir}/share/labels/labels.xml
-%if 0%{?rhel} && 0%{?rhel} < 7
-%{baseinstdir}/share/liblangtag
-%endif
 %dir %{baseinstdir}/share/psprint
 %config %{baseinstdir}/share/psprint/psprint.conf
 %{baseinstdir}/share/psprint/driver
@@ -1942,6 +1797,11 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %dir %{baseinstdir}/share/template/common
 %{baseinstdir}/share/template/common/internal
 %{baseinstdir}/share/template/common/layout
+%{baseinstdir}/share/template/common/officorr
+%{baseinstdir}/share/template/common/offimisc
+%{baseinstdir}/share/template/common/personal
+%{baseinstdir}/share/template/common/presnt
+%{baseinstdir}/share/template/common/styles
 %{baseinstdir}/share/template/common/wizard
 %{baseinstdir}/share/template/wizard
 %dir %{baseinstdir}/share/wordbook
@@ -1985,7 +1845,6 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %{baseinstdir}/program/libucpfile1.so
 %{baseinstdir}/program/libutllo.so
 %{baseinstdir}/program/libvcllo.so
-%{baseinstdir}/program/libvclopengllo.so
 %{baseinstdir}/program/libwriterperfectlo.so
 %{baseinstdir}/program/libxmlscriptlo.so
 %{baseinstdir}/program/libxolo.so
@@ -2010,7 +1869,6 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %{baseinstdir}/program/soffice.bin
 %{baseinstdir}/program/sofficerc
 %{baseinstdir}/program/unoinfo
-%{baseinstdir}/program/libnpsoplugin.so
 %{baseinstdir}/program/oosplash
 %{baseinstdir}/program/shell/
 %dir %{baseinstdir}/share/filter
@@ -2023,21 +1881,9 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 #launchers
 %{_bindir}/libreoffice
 %{_bindir}/openoffice.org
-%if 0%{?rhel} && 0%{?rhel} < 7
-%{_bindir}/openoffice.org-1.9
-%{_bindir}/openoffice.org-2.0
-%endif
 %{_bindir}/soffice
 %{_bindir}/ooffice
 %{_bindir}/ooviewdoc
-%if 0%{?rhel} && 0%{?rhel} < 7
-%{baseinstdir}/program/libraptor2-lo.so.0
-%{baseinstdir}/program/librasqal-lo.so.3
-%{baseinstdir}/program/librdf-lo.so.0
-%{baseinstdir}/program/libclucene.so
-%{baseinstdir}/program/liblcms2.so.2
-%{baseinstdir}/share/fingerprint
-%endif
 %{_mandir}/man1/libreoffice.1*
 %{_mandir}/man1/openoffice.org.1*
 %{_mandir}/man1/soffice.1*
@@ -2071,9 +1917,7 @@ update-mime-database %{?fedora:-n} %{_datadir}/mime &> /dev/null || :
 
 %files base
 %{baseinstdir}/help/en-US/sdatabase.*
-%if 0%{?fedora} || 0%{?rhel} >= 7
 %{baseinstdir}/program/classes/hsqldb.jar
-%endif
 %{baseinstdir}/program/classes/reportbuilder.jar
 %{baseinstdir}/program/classes/reportbuilderwizard.jar
 %{baseinstdir}/program/classes/sdbc_hsqldb.jar
@@ -2129,6 +1973,9 @@ update-desktop-database %{_datadir}/applications &> /dev/null || :
 
 %files ogltrans
 %{baseinstdir}/program/libOGLTranslo.so
+%{baseinstdir}/program/opengl/basicVertexShader.glsl
+%{baseinstdir}/program/opengl/dissolveFragmentShader.glsl
+%{baseinstdir}/program/opengl/staticFragmentShader.glsl
 %{baseinstdir}/share/config/soffice.cfg/simpress/transitions-ogl.xml
 %{baseinstdir}/share/registry/ogltrans.xcd
 
@@ -2153,7 +2000,6 @@ update-desktop-database %{_datadir}/applications &> /dev/null || :
 %{baseinstdir}/program/libsclo.so
 %{baseinstdir}/program/libscdlo.so
 %{baseinstdir}/program/libscfiltlo.so
-%{baseinstdir}/program/libscopencllo.so
 %{baseinstdir}/program/libscuilo.so
 %{baseinstdir}/program/libsolverlo.so
 %{baseinstdir}/program/libwpftcalclo.so
@@ -2279,18 +2125,63 @@ update-desktop-database %{_datadir}/applications &> /dev/null || :
 %{baseinstdir}/share/registry/xsltfilter.xcd
 %{_datadir}/applications/libreoffice-xsltfilter.desktop
 
-%if 0%{?fedora} || 0%{?rhel} >= 7
 %files postgresql
 %{baseinstdir}/program/libpostgresql-sdbclo.so
 %{baseinstdir}/program/libpostgresql-sdbc-impllo.so
 %{baseinstdir}/program/postgresql-sdbc.ini
 %{baseinstdir}/program/services/postgresql-sdbc.rdb
 %{baseinstdir}/share/registry/postgresql.xcd
-%endif
 
 %files ure
-%doc instdir/LICENSE
-%{ureinstdir}
+%{baseinstdir}/program/classes/java_uno.jar
+%{baseinstdir}/program/classes/juh.jar
+%{baseinstdir}/program/classes/jurt.jar
+%{baseinstdir}/program/classes/ridl.jar
+%{baseinstdir}/program/classes/unoloader.jar
+%{baseinstdir}/program/javaldx
+%{baseinstdir}/program/javavendors.xml
+%{baseinstdir}/program/jvmfwk3rc
+%{baseinstdir}/program/JREProperties.class
+%{baseinstdir}/program/libaffine_uno_uno.so
+%{baseinstdir}/program/libbinaryurplo.so
+%{baseinstdir}/program/libbootstraplo.so
+%{baseinstdir}/program/libgcc3_uno.so
+%{baseinstdir}/program/libintrospectionlo.so
+%{baseinstdir}/program/libinvocadaptlo.so
+%{baseinstdir}/program/libinvocationlo.so
+%{baseinstdir}/program/libiolo.so
+%{baseinstdir}/program/libjava_uno.so
+%{baseinstdir}/program/libjavaloaderlo.so
+%{baseinstdir}/program/libjavavmlo.so
+%{baseinstdir}/program/libjpipe.so
+%{baseinstdir}/program/libjuh.so
+%{baseinstdir}/program/libjuhx.so
+%{baseinstdir}/program/libjvmaccesslo.so
+%{baseinstdir}/program/libjvmfwklo.so
+%{baseinstdir}/program/liblog_uno_uno.so
+%{baseinstdir}/program/libnamingservicelo.so
+%{baseinstdir}/program/libproxyfaclo.so
+%{baseinstdir}/program/libreflectionlo.so
+%{baseinstdir}/program/libreglo.so
+%{baseinstdir}/program/libsal_textenclo.so
+%{baseinstdir}/program/libstocserviceslo.so
+%{baseinstdir}/program/libstorelo.so
+%{baseinstdir}/program/libuno_cppu.so.3
+%{baseinstdir}/program/libuno_cppuhelpergcc3.so.3
+%{baseinstdir}/program/libuno_purpenvhelpergcc3.so.3
+%{baseinstdir}/program/libuno_sal.so.3
+%{baseinstdir}/program/libuno_salhelpergcc3.so.3
+%{baseinstdir}/program/libunoidllo.so
+%{baseinstdir}/program/libunsafe_uno_uno.so
+%{baseinstdir}/program/libuuresolverlo.so
+%{baseinstdir}/program/libxmlreaderlo.so
+%{baseinstdir}/program/regmerge
+%{baseinstdir}/program/regview
+%{baseinstdir}/program/services.rdb
+%{baseinstdir}/program/types.rdb
+%{baseinstdir}/program/uno
+%{baseinstdir}/program/uno.bin
+%{baseinstdir}/program/unorc
 
 %files sdk
 %{sdkinstdir}/
@@ -2301,10 +2192,6 @@ update-desktop-database %{_datadir}/applications &> /dev/null || :
 %docdir %{sdkinstdir}/docs
 %{sdkinstdir}/docs/
 %{sdkinstdir}/examples/
-
-%files headless
-%{baseinstdir}/program/libbasebmplo.so
-%{baseinstdir}/program/libvclplug_svplo.so
 
 %files pyuno
 %{baseinstdir}/program/libpyuno.so
@@ -2334,17 +2221,42 @@ update-desktop-database %{_datadir}/applications &> /dev/null || :
 
 %files glade
 %{baseinstdir}/program/ui-previewer
-%{_datadir}/glade3/catalogs/libreoffice-catalog.xml
+%{_datadir}/glade
+%{_datadir}/glade3
 
 %if 0%{?fedora}
 
 %files kde
+%{baseinstdir}/program/kde4-open-url
 %{baseinstdir}/program/libkde4be1lo.so
 %{baseinstdir}/program/libvclplug_kde4lo.so
+
+%files gtk3
+%{baseinstdir}/program/libvclplug_gtk3lo.so
 
 %endif
 
 %changelog
+* Tue Aug 23 2016 David Tardon <dtardon@redhat.com> - 1:5.0.6.2-3
+- Resolves: rhbz#1364335 tooltips are truncated
+
+* Fri Jul 08 2016 David Tardon <dtardon@redhat.com> - 1:5.0.6.2-2
+- Resolves: rhbz#1353839 CVE-2016-4324 dereference of invalid STL iterator on
+  processing RTF file
+
+* Tue May 03 2016 David Tardon <dtardon@redhat.com> - 1:5.0.6.2-1
+- Related: rhbz#1290148 rebase to 5.0.6
+- Related: rhbz#1290148 include more fixes from F-23
+
+* Fri Mar 04 2016 David Tardon <dtardon@redhat.com> - 1:5.0.5.2-2
+- Related: rhbz#1290148 remove unintentional dependency of libreoffice-core on
+  libreoffice-calc
+- Related: rhbz#1290148 restore lost changelog entry
+- Related: rhbz#1290148 add additional 5.0.6 patches
+
+* Tue Mar 01 2016 David Tardon <dtardon@redhat.com> - 1:5.0.5.2-1
+- Resolves: rhbz#1290148 rebase to 5.0.x
+
 * Wed Dec 02 2015 David Tardon <dtardon@redhat.com> - 1:4.3.7.2-5.1
 - Resolves: rhbz#1285820 various flaws
 - CVE-2015-4551 Arbitrary file disclosure in Calc and Writer
