@@ -52,7 +52,7 @@ Summary:        Free Software Productivity Suite
 Name:           libreoffice
 Epoch:          1
 Version:        %{libo_version}.2
-Release:        3%{?libo_prerelease}%{?dist}
+Release:        5%{?libo_prerelease}%{?dist}.1
 License:        (MPLv1.1 or LGPLv3+) and LGPLv3 and LGPLv2+ and BSD and (MPLv1.1 or GPLv2 or LGPLv2 or Netscape) and Public Domain and ASL 2.0 and Artistic and MPLv2.0 and CC0
 Group:          Applications/Productivity
 URL:            http://www.libreoffice.org/
@@ -307,6 +307,10 @@ Patch76: 0001-tdf-86575-for-OOXML-write-plain-REF-if-deleted-parts.patch
 Patch77: 0001-improve-perf.-of-VCL-event-dispatch.patch
 Patch78: 0001-rtf-m_aStates-can-be-empty-in-the-inner-condition.patch
 Patch79: 0001-Resolves-rhbz-1364335-tooltips-are-truncated.patch
+Patch80: 0001-lp-1566050-prevent-cyclic-reference-zombies.patch
+Patch81: 0001-fix-Link-operator.patch
+Patch82: 0001-tdf-80999-Canceling-password-prompt-should-abort-det.patch
+Patch83: 0001-disable-generation-of-ole-previews-in-ODF-format-unt.patch
 
 %if 0%{?rhel}
 # not upstreamed
@@ -2237,6 +2241,18 @@ update-desktop-database %{_datadir}/applications &> /dev/null || :
 %endif
 
 %changelog
+* Sun Mar 26 2017 David Tardon <dtardon@redhat.com> - 1:5.0.6.2-5.1
+- Resolves: rhbz#1435534 CVE-2017-3157 Arbitrary file disclosure in Calc and
+  Writer
+
+* Thu Feb 09 2017 Michael Stahl <mstahl@redhat.com> - 1:5.0.6.2-5
+- Resolves: rhbz#1426348 Encrypted files opening as plain text after
+  cancelling password dialog
+
+* Fri Dec 02 2016 Caolán McNamara <caolanm@redhat.com> - 1:5.0.6.2-4
+- Resolves: rhbz#1425535 crash in calc on exit after using csv dialog with a11y enabled
+- Resolves: rhbz#1425536 crash in calc on closing dialog with a11y enabled
+
 * Tue Aug 23 2016 David Tardon <dtardon@redhat.com> - 1:5.0.6.2-3
 - Resolves: rhbz#1364335 tooltips are truncated
 
