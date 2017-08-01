@@ -1,0 +1,37 @@
+From 46584ff3db62f69d7f93a2ddb90f444419f49e3e Mon Sep 17 00:00:00 2001
+From: Pranav Kant <pranavk@gnome.org>
+Date: Tue, 23 Jun 2015 14:37:09 +0530
+Subject: [PATCH 061/398] tilebuffer: Add timer to measure paintTile() call
+
+Change-Id: I2645863c7445e17d77e2c4e2dc24e22f8685034e
+(cherry picked from commit 580c70883ca8c9bc73ea42cb05983b9df57f55ff)
+---
+ libreofficekit/source/gtk/tilebuffer.cxx | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/libreofficekit/source/gtk/tilebuffer.cxx b/libreofficekit/source/gtk/tilebuffer.cxx
+index 3f22f983d2ab..60aa16f6c50a 100644
+--- a/libreofficekit/source/gtk/tilebuffer.cxx
++++ b/libreofficekit/source/gtk/tilebuffer.cxx
+@@ -91,7 +91,7 @@ Tile& TileBuffer::getTile(int x, int y, float aZoom)
+         aTileRectangle.x = pixelToTwip(nTileSizePixels, aZoom) * y;
+         aTileRectangle.y = pixelToTwip(nTileSizePixels, aZoom) * x;
+ 
+-        g_info ("Rendering (%d, %d)", x, y);
++        g_test_timer_start();
+         m_pLOKDocument->pClass->paintTile(m_pLOKDocument,
+                                           pBuffer,
+                                           nTileSizePixels, nTileSizePixels,
+@@ -99,6 +99,9 @@ Tile& TileBuffer::getTile(int x, int y, float aZoom)
+                                           pixelToTwip(nTileSizePixels, aZoom),
+                                           pixelToTwip(nTileSizePixels, aZoom));
+ 
++        double elapsedTime = g_test_timer_elapsed();
++        g_info ("Rendered (%d, %d) in %f seconds", x, y, elapsedTime);
++
+         //create a mapping for it
+         m_mTiles[index].setPixbuf(pPixBuf);
+         m_mTiles[index].valid = true;
+-- 
+2.12.0
+

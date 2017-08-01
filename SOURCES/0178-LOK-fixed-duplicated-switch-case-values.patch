@@ -1,0 +1,42 @@
+From f14e917df2cd85f90337a2fe7cae085390e4aa34 Mon Sep 17 00:00:00 2001
+From: Mihai Varga <mihai.mv13@gmail.com>
+Date: Mon, 5 Oct 2015 18:07:28 +0300
+Subject: [PATCH 178/398] LOK: fixed duplicated switch case values
+
+(cherry picked from commit a6ef5718475ba35b52d9de474741b640316502eb)
+---
+ libreofficekit/source/gtk/lokdocview.cxx | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
+
+diff --git a/libreofficekit/source/gtk/lokdocview.cxx b/libreofficekit/source/gtk/lokdocview.cxx
+index fa0386ba77f8..5d810d801106 100644
+--- a/libreofficekit/source/gtk/lokdocview.cxx
++++ b/libreofficekit/source/gtk/lokdocview.cxx
+@@ -661,11 +661,7 @@ callback (gpointer pData)
+     case LOK_CALLBACK_SEARCH_RESULT_COUNT:
+     {
+         size_t nPos = pCallback->m_aPayload.find_first_of(";");
+-        int nSearchResultCount = std::stoi(pCallback->m_aPayload.substr(0, nPos));
+-        if (nSearchResultCount == 0)
+-        {
+-            searchNotFound(pDocView, pCallback->m_aPayload.substr(nPos + 1));
+-        }
++        searchResultCount(pDocView, pCallback->m_aPayload.substr(0, nPos));
+     }
+     break;
+     case LOK_CALLBACK_DOCUMENT_SIZE_CHANGED:
+@@ -683,11 +679,6 @@ callback (gpointer pData)
+         setPart(pDocView, pCallback->m_aPayload);
+     }
+     break;
+-    case LOK_CALLBACK_SEARCH_RESULT_COUNT:
+-    {
+-        searchResultCount(pDocView, pCallback->m_aPayload);
+-    }
+-    break;
+     default:
+         g_assert(false);
+         break;
+-- 
+2.12.0
+

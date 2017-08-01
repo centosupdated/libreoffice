@@ -29,6 +29,7 @@
 # default for f23 onwards
 %global _hardened_build 1
 %endif
+%global girapiversion 0.1
 
 # get english only and no-langpacks for a faster smoketest build
 # fedpkg compile/install/local/mockbuild does not handle --without ATM,
@@ -52,7 +53,7 @@ Summary:        Free Software Productivity Suite
 Name:           libreoffice
 Epoch:          1
 Version:        %{libo_version}.2
-Release:        5%{?libo_prerelease}%{?dist}.1
+Release:        14%{?libo_prerelease}%{?dist}
 License:        (MPLv1.1 or LGPLv3+) and LGPLv3 and LGPLv2+ and BSD and (MPLv1.1 or GPLv2 or LGPLv2 or Netscape) and Public Domain and ASL 2.0 and Artistic and MPLv2.0 and CC0
 Group:          Applications/Productivity
 URL:            http://www.libreoffice.org/
@@ -137,10 +138,12 @@ BuildRequires: pkgconfig(freetype2)
 BuildRequires: pkgconfig(gconf-2.0)
 BuildRequires: pkgconfig(glew) >= 1.10.0
 BuildRequires: pkgconfig(glu)
+BuildRequires: pkgconfig(gobject-introspection-1.0)
 BuildRequires: pkgconfig(graphite2)
 BuildRequires: pkgconfig(gstreamer-1.0)
 BuildRequires: pkgconfig(gstreamer-plugins-base-1.0)
 BuildRequires: pkgconfig(gtk+-2.0)
+BuildRequires: pkgconfig(gtk+-3.0)
 BuildRequires: pkgconfig(harfbuzz)
 BuildRequires: pkgconfig(hunspell)
 BuildRequires: pkgconfig(ice)
@@ -189,7 +192,6 @@ BuildRequires: vigra-devel
 BuildRequires: firebird-devel
 BuildRequires: kdelibs4-devel
 BuildRequires: openCOLLADA-devel
-BuildRequires: pkgconfig(gtk+-3.0)
 BuildRequires: pkgconfig(libe-book-0.1)
 BuildRequires: pkgconfig(libeot)
 BuildRequires: pkgconfig(libgltf-0.0)
@@ -310,13 +312,429 @@ Patch79: 0001-Resolves-rhbz-1364335-tooltips-are-truncated.patch
 Patch80: 0001-lp-1566050-prevent-cyclic-reference-zombies.patch
 Patch81: 0001-fix-Link-operator.patch
 Patch82: 0001-tdf-80999-Canceling-password-prompt-should-abort-det.patch
-Patch83: 0001-disable-generation-of-ole-previews-in-ODF-format-unt.patch
+Patch83: 0001-Resolves-rhbz-1401082-gnome-hangs-opening-a-certain-.patch
+Patch84: 0001-Resolves-tdf-101213-drop-use-of-CAIRO_OPERATOR_DIFFE.patch
+Patch85: 0001-disable-generation-of-ole-previews-in-ODF-format-unt.patch
+Patch86: 0001-Resolves_rhbz-1437537-fix-csv-a11y.patch
+Patch87: 0001-ofz-372-check-if-ImplSplit-succeeded.patch
 
 %if 0%{?rhel}
 # not upstreamed
 Patch500: 0001-disable-libe-book-support.patch
 # not upstreamed
 Patch501: 0001-Revert-upload-libwps-0.4.0.patch
+
+# rebase libreofficekit to 5.1
+Patch600: 0002-LOK-remove-unused-LOK_PARTMODE_EMBEDDEDOBJ.patch
+Patch601: 0003-Look-for-libsofficeapp.dylib-in-the-right-place-on-O.patch
+Patch602: 0004-Don-t-do-any-magic-LO-OS-X-application-stuff-in-a-LO.patch
+Patch603: 0005-loplugin-staticmethods.patch
+Patch604: 0006-loplugin-cstylecast-deal-with-those-that-are-technic.patch
+Patch605: 0007-fsanitize-float-divide-by-zero.patch
+Patch606: 0008-LOK-fix-the-rectangle-format-mentioned-in-documentat.patch
+Patch607: 0009-loplugin-cstylecast-deal-with-remaining-pointer-cast.patch
+Patch608: 0010-lokdocview-add-width-and-height-to-the-visible-recta.patch
+Patch609: 0011-lokdocview-use-GtkDrawingArea-for-drawing-tiles.patch
+Patch610: 0012-Add-tile-buffering-support.patch
+Patch611: 0013-lokdocview-Use-maps-instead-of-vector.patch
+Patch612: 0014-lokdocview-Add-support-for-editing-documents.patch
+Patch613: 0015-lokdocview-move-commonly-used-functions-and-variable.patch
+Patch614: 0016-lokdocview-wrap-a-functionality-inside-a-member-func.patch
+Patch615: 0017-lokdocview-tilebuffer-clean-up.patch
+Patch616: 0018-lokdocview-fixed-rectangle-format-in-documentation-c.patch
+Patch617: 0019-lokdocview-check-payload-for-inconsistencies-before-.patch
+Patch618: 0020-lokdocview-move-GtkDrawingArea-size-request-out-of-r.patch
+Patch619: 0021-lokdocview-fix-render-calls-after-LOK-callbacks.patch
+Patch620: 0022-lokdocview-Let-G_BEGIN-END_DECLS-handle-the-compiler.patch
+Patch621: 0023-lokdocview-Lets-follow-the-GObject-naming-convention.patch
+Patch622: 0024-lokdocview-Modernise-LOKDocView-as-GObject.patch
+Patch623: 0025-lokdocview-mark-_get_type-with-const-function-attrib.patch
+Patch624: 0026-libreofficekit-fix-RHEL5-build-of-tilebuffer.patch
+Patch625: 0027-lokdocview-Make-tilebuffer-an-instance.patch
+Patch626: 0028-tilebuffer-ZoomFactor-as-member-variable-is-superflu.patch
+Patch627: 0029-tilebuffer-tileSize-as-member-variable-is-superfluou.patch
+Patch628: 0030-Werror-Wunused-private-field.patch
+Patch629: 0031-loplugin-literaltoboolconversion.patch
+Patch630: 0032-loplugin-unreffun.patch
+Patch631: 0033-Werror-Wignored-attributes-attribute-declaration-mus.patch
+Patch632: 0034-loplugin-unreffun-workaround-for-visibility-adding-r.patch
+Patch633: 0035-sw-LOK_CALLBACK_CURSOR_VISIBLE-callback.patch
+Patch634: 0036-sw-tiled-rendering-set-minimal-window-size.patch
+Patch635: 0037-Revert-sw-LOK_CALLBACK_CURSOR_VISIBLE-callback.patch
+Patch636: 0038-CID-1306215-Uninitialized-members.patch
+Patch637: 0039-lokdocview-Change-parent-class-to-GtkDrawingArea.patch
+Patch638: 0040-lokdocview-Make-this-GObject-class-introspectable.patch
+Patch639: 0041-lokdocview-Create-LOK-context-inside-of-lok_doc_view.patch
+Patch640: 0042-Fix-RHEL5-build.patch
+Patch641: 0043-cppcheck-postfixOperator.patch
+Patch642: 0044-Typo.patch
+Patch643: 0045-lokdocview-gtktiledviewer-Port-to-gtk3.patch
+Patch644: 0046-lokdocview-Port-to-gtk3-expose-event-draw.patch
+Patch645: 0047-lokdocview-gtktiledviewer-Remove-gtk-version-checks.patch
+Patch646: 0048-gtktiledviewer-Replace-deprecated-Gtk-functions.patch
+Patch647: 0049-Repository.mk-libreofficekitgtk-is-conditional-on-EN.patch
+Patch648: 0050-lokdocview-Restructure-this-GObject-class.patch
+Patch649: 0051-Superfluous-block-lets-merge-into-one.patch
+Patch650: 0052-lokdocview-couple-for-missing-static_cast-GParamFlag.patch
+Patch651: 0053-gtktiledviewer-add-copy-button.patch
+Patch652: 0054-gtktiledviewer-do-HTML-copying-if-possible.patch
+Patch653: 0055-lokdocview-Use-GInitable.patch
+Patch654: 0056-lokdocview-Use-get_instance_private-to-get-private-s.patch
+Patch655: 0057-lokdocview-fixed-a-signal-name.patch
+Patch656: 0058-cppcheck-noExplicitConstructor.patch
+Patch657: 0059-lokdocview-Don-t-handle-hyperlink-clicks.patch
+Patch658: 0060-lokdocview-Remove-superfluous-_post_key.patch
+Patch659: 0061-tilebuffer-Add-timer-to-measure-paintTile-call.patch
+Patch660: 0062-lokdocview-Handle-DELETE-key.patch
+Patch661: 0063-gtktiledviewer-Don-t-continue-on-widget-init-failure.patch
+Patch662: 0064-g_assert_nonnull-was-not-declared.patch
+Patch663: 0065-LOK-Don-t-try-to-absolutize-URL-s.patch
+Patch664: 0066-LOK-Cleanup-absolutizing-of-URLs.patch
+Patch665: 0067-LOK-Corner-case-with-working-dir-as.patch
+Patch666: 0068-lokdocview-Grab-focus-on-mouse-button-press-event.patch
+Patch667: 0069-vcl-ITiledRenderable-getTextSelection-can-be-pure-vi.patch
+Patch668: 0070-With-enable-gtk3-we-need-GLib-2.38.patch
+Patch669: 0071-gtktiledviewer-method-for-resetting-all-tiles.patch
+Patch670: 0072-lokdocview-Call-open_document-in-another-thread.patch
+Patch671: 0073-lokdocview-Emit-load-changed-signal-showing-load-pro.patch
+Patch672: 0074-gtktiledviewer-Fill-whole-statusbar-with-progressbar.patch
+Patch673: 0075-lokdocview-Use-a-thread-pool-for-most-LOK-calls.patch
+Patch674: 0076-lokdocview-Make-paintTile-async.patch
+Patch675: 0077-lokdocview-tilebuffer-Add-DOxygen-comments.patch
+Patch676: 0078-Use-thread-pool-for-LOK-call-paintTile.patch
+Patch677: 0079-lokdocview-Cannot-use-same-GTask-object-for-all-call.patch
+Patch678: 0080-lokdocview-Follow-the-camelCase-naming-convention.patch
+Patch679: 0081-lokdocview-Use-only-one-ctor-for-instantiating-LOEve.patch
+Patch680: 0082-lokdocview-Move-postMouseEvent-in-separate-LOK-threa.patch
+Patch681: 0083-lokdocview-setGraphicSelection-in-another-thread.patch
+Patch682: 0084-lokdocview-post_command-arguments-are-not-supposed-t.patch
+Patch683: 0085-libreofficekit-Werror-Wformat-security.patch
+Patch684: 0086-LOK-Implement-parts-for-Writer-too.patch
+Patch685: 0087-Removed-some-whole-page-invalidations-in-impress.patch
+Patch686: 0088-coverity-1315075-Uninitialized-pointer-field.patch
+Patch687: 0089-lokdocview-Don-t-use-extern-variable-lokThreadPool.patch
+Patch688: 0090-LOKit-set-thread-name-lo_startmain.patch
+Patch689: 0091-tdf-93154-Save-button-often-does-not-save.patch
+Patch690: 0092-sc-LOK_CALLBACK_DOCUMENT_SIZE_CHANGED-callback.patch
+Patch691: 0093-sc-fix-LOKit-invalidate-setPart.patch
+Patch692: 0094-gtktiledviewer-Jump-to-cursor-position-when-it-chang.patch
+Patch693: 0095-lok-Document-getStyles-method.patch
+Patch694: 0096-lok-namespace-and-re-work-various-types-helper-funct.patch
+Patch695: 0097-Fix-incomplete-g-i-annotations.patch
+Patch696: 0098-log-resource-usage-of-unit-tests-on-UNX-platforms.patch
+Patch697: 0099-sal-don-t-use-target-as-parameter-to-cppunittester.patch
+Patch698: 0100-LOK-added-a-general-getCommandValues-method.patch
+Patch699: 0101-LOK-allow-float-numbers-in-json-property-value-conve.patch
+Patch700: 0102-Revert-LOK-added-a-general-getCommandValues-method.patch
+Patch701: 0103-LOK-moved-the-decalaration-of-LibLODocument_Impl-to-.patch
+Patch702: 0104-desktop-enable-CppunitTest_desktop_lib-only-on-Linux.patch
+Patch703: 0105-LOK-added-a-general-getCommandValues-method.patch
+Patch704: 0106-LOK-getFonts-method.patch
+Patch705: 0107-lokdocview-GTK-calls-should-be-made-from-the-main-th.patch
+Patch706: 0108-LOK-don-t-use-unstable-API-unconditionally-when-incl.patch
+Patch707: 0109-LOK-Implement-an-own-trivial-InteractionHandler.patch
+Patch708: 0110-create_tree.sh-Generate-g-i-files.patch
+Patch709: 0111-get-feedback-for-style-font-font-size-in-tiledrender.patch
+Patch710: 0112-lok-initialize-UNO-url-command-dispatch.patch
+Patch711: 0113-LOK-Sync-the-list-of-commands-we-initialize-with-tho.patch
+Patch712: 0114-LOK-Avoid-crash-when-the-command-is-not-available-in.patch
+Patch713: 0115-tdf-94237-tiled-rendering-Use-the-entire-document-as.patch
+Patch714: 0116-sysui-depend-on-libreofficekitgtk-for-introspection.patch
+Patch715: 0117-vcl-ITiledRenderable-add-getCurrentViewShell-and-imp.patch
+Patch716: 0118-sfx2-add-SfxLokHelper.patch
+Patch717: 0119-lok-Document-add-createView.patch
+Patch718: 0120-gtktiledviewer-add-button-tooltips.patch
+Patch719: 0121-lok-Office-add-getViews.patch
+Patch720: 0122-CppunitTest_desktop_lib-fix-reported-name-of-failed-.patch
+Patch721: 0123-lok-Document-add-destroyView.patch
+Patch722: 0124-sfx2-add-missing-header-guard.patch
+Patch723: 0125-gtktiledviewer-these-globals-can-be-static.patch
+Patch724: 0126-gtktiledviewer-allow-multiple-DocView-instances.patch
+Patch725: 0127-gtktiledviewer-allow-multiple-status-bars.patch
+Patch726: 0128-gtktiledviwer-allow-GtkToolItems-in-multiple-windows.patch
+Patch727: 0129-gtktiledviwer-tool-item-registration-is-per-window.patch
+Patch728: 0130-gtktiledviewer-allow-part-selector-in-multiple-windo.patch
+Patch729: 0131-gtktiledviewer-allow-findbar-in-multiple-windows.patch
+Patch730: 0132-lokdocview-allow-not-calling-documentLoad.patch
+Patch731: 0133-gtktiledviewer-factor-out-createWindow-from-main.patch
+Patch732: 0134-gtktiledviewer-factor-out-setupDocView-from-main.patch
+Patch733: 0135-gtktiledviewer-set-up-a-new-GtkWindow-for-a-new-view.patch
+Patch734: 0136-lokdocview-avoid-GTK-calls-in-openDocumentInThread.patch
+Patch735: 0137-lokdocview-set-up-the-widget-in-all-windows.patch
+Patch736: 0138-gtktiledviewer-add-setupWidgetAndCreateWindow-to-avo.patch
+Patch737: 0139-lok-Document-add-get-setView.patch
+Patch738: 0140-Use-SfxViewFrame-Current.patch
+Patch739: 0141-gtktiledviewer-use-setView-before-postKeyEvent.patch
+Patch740: 0142-LOK-make-getViews-be-a-member-function-of-Document.patch
+Patch741: 0143-LOK-allow-postMouseEvent-in-multiple-views.patch
+Patch742: 0144-Add-missing-lok-Document-setPartMode-wrapper.patch
+Patch743: 0145-lokdocview-set-view-before-calling-lok-Document-memb.patch
+Patch744: 0146-SfxLokHelper-setView-check-if-view-is-already-curren.patch
+Patch745: 0147-sfx2-add-SfxViewShell-libreOfficeKitViewCallback.patch
+Patch746: 0148-comphelper-add-LibreOfficeKit-set-isViewCallback.patch
+Patch747: 0149-sw-implement-per-view-LOK_CALLBACK_INVALIDATE_TILES.patch
+Patch748: 0150-lok-Document-register-callback-in-the-view-if-reques.patch
+Patch749: 0151-sw-implement-per-view-LOK_CALLBACK_INVALIDATE_VISIBL.patch
+Patch750: 0152-gtktiledviewer-don-t-crash-on-opening-non-existing-f.patch
+Patch751: 0153-gtktiledviewer-fix-leftover-import-progressbar-in-cr.patch
+Patch752: 0154-sw-implement-per-view-LOK_CALLBACK_TEXT_SELECTION.patch
+Patch753: 0155-sw-implement-per-view-LOK_CALLBACK_CURSOR_VISIBLE.patch
+Patch754: 0156-CppCheck-reduce-variables-scope.patch
+Patch755: 0157-lok-add-Office-getFilterTypes.patch
+Patch756: 0158-desktop-make-LibLibreOffice_Impl-visible-to-testcase.patch
+Patch757: 0159-fix-build.patch
+Patch758: 0160-Add-lok-Office-getFilterTypes-testcase.patch
+Patch759: 0161-Move-all-introspection-comments-to-header-file.patch
+Patch760: 0162-sd-tiled-rendering-avoid-passing-explicit-0-vcl-Wind.patch
+Patch761: 0163-libreofficekit-fix-mismatched-free-delete.patch
+Patch762: 0164-lok-add-Document-getPartPageRectangles.patch
+Patch763: 0165-coverity-1325053-Dereference-after-null-check.patch
+Patch764: 0166-lokdocview-Reset-view-completely.patch
+Patch765: 0167-Impress-set-current-page-Id-before-showing-the-new-p.patch
+Patch766: 0168-desktop-vcl-support-transparency-in-VirtualDevices-w.patch
+Patch767: 0169-sw-tiled-rendering-default-to-transparent-background.patch
+Patch768: 0170-vcl-tiled-rendering-avoid-Pixel-represents-color-val.patch
+Patch769: 0171-desktop-handle-sal_uInt16-in-jsonToPropertyValues.patch
+Patch770: 0172-LOK-add-CALLBACK_SEARCH_RESULT_COUNT-and-implement-i.patch
+Patch771: 0173-lokdocview-handle-LOK_CALLBACK_SEARCH_RESULT_COUNT.patch
+Patch772: 0174-gtktiledviewer-make-it-possible-to-trigger-SearchIte.patch
+Patch773: 0175-LOK-added-the-button-type-and-key-modifier-to-postMo.patch
+Patch774: 0176-CppunitTest_sw_tiledrendering-testcase-for-LOK_CALLB.patch
+Patch775: 0177-LOK-add-the-search-phrase-to-the-search-result-count.patch
+Patch776: 0178-LOK-fixed-duplicated-switch-case-values.patch
+Patch777: 0179-LOK-add-CALLBACK_SEARCH_RESULT_SELECTION-and-impleme.patch
+Patch778: 0180-gtktiledviewer-recognize-LOK_CALLBACK_SEARCH_RESULT_.patch
+Patch779: 0181-CppunitTest_sw_tiledrendering-CALLBACK_SEARCH_RESULT.patch
+Patch780: 0182-lokdocview-log-paintTile-arguments.patch
+Patch781: 0183-sw-outline-SwViewOption-SetOnlineSpell.patch
+Patch782: 0184-Disable-spellcheck-when-LOK-is-active.patch
+Patch783: 0185-sw-extract-lcl_emitSearchResultCallbacks-from-SwView.patch
+Patch784: 0186-sw-tiled-rendering-emit-LOK_CALLBACK_SEARCH_RESULT-f.patch
+Patch785: 0187-libreofficekit-Werror-unused-macros.patch
+Patch786: 0188-lokdocview-invalidate-after-selection-change.patch
+Patch787: 0189-sc-tiled-rendering-fix-showing-all-search-results.patch
+Patch788: 0190-Make-this-compile-for-iOS-again.patch
+Patch789: 0191-comphelper-add-string-join.patch
+Patch790: 0192-sc-tiled-rendering-no-need-to-show-this-dialog.patch
+Patch791: 0193-lok-Document-initializeForRendering-handle-lack-of-l.patch
+Patch792: 0194-CppunitTest_desktop_lib-add-Calc-find-all-testcase.patch
+Patch793: 0195-editeng-sw-sc-use-comphelper-string-join.patch
+Patch794: 0196-sc-tiled-rendering-implement-LOK_CALLBACK_SEARCH_RES.patch
+Patch795: 0197-LOK-CALLBACK_SEARCH_RESULT_COUNT-is-redundant.patch
+Patch796: 0198-lokdocview-log-postUnoCommand-arguments.patch
+Patch797: 0199-gtktiledviewer-drop-tiles-on-set-part-event.patch
+Patch798: 0200-sd-tiled-rendering-make-invalidation-in-DrawViewShel.patch
+Patch799: 0201-tdf-95002-sd-tiled-rendering-fix-handling-of-images-.patch
+Patch800: 0202-disable-test-that-causes-inf.-loop.patch
+Patch801: 0203-sd-tiled-rendering-implement-LOK_CALLBACK_SEARCH_RES.patch
+Patch802: 0204-CppunitTest_sd_tiledrendering-CALLBACK_SEARCH_RESULT.patch
+Patch803: 0205-Bump-gtk-version-to-2.18.patch
+Patch804: 0206-sd-tiled-rendering-initial-search-all.patch
+Patch805: 0207-sd-tiled-rendering-search-rectangle-is-part-specific.patch
+Patch806: 0208-LOK-include-part-numbers-in-CALLBACK_SEARCH_RESULT_S.patch
+Patch807: 0209-lok-Document-paintTile-fix-non-rectangular-tiles-wrt.patch
+Patch808: 0210-sd-tiled-rendering-let-find-all-at-least-select-the-.patch
+Patch809: 0211-sd-tiled-rendering-implement-CALLBACK_SET_PART-for-f.patch
+Patch810: 0212-vcl-aAlphaBitmap.ImplGetImpBitmap-seen-as-0.patch
+Patch811: 0213-editeng-tiled-rendering-avoid-selections-callbacks-i.patch
+Patch812: 0214-sd-tiled-rendering-emit-CALLBACK_TEXT_SELECTION-on-m.patch
+Patch813: 0215-editeng-add-EditView-GetSelectionRectangles.patch
+Patch814: 0216-disable-failing-test.patch
+Patch815: 0217-lok-svg-export-Default-to-exporting-all-slides-use-t.patch
+Patch816: 0218-lok-Document-saveAs-add-Writer-Impress-Draw-png-mapp.patch
+Patch817: 0219-Add-DLOPEN_LIBS-to-configure-for-some-cases-where-ld.patch
+Patch818: 0220-sc-initial-png-export.patch
+Patch819: 0221-lokdocview-Use-G_PARAM_STATIC_STRINGS.patch
+Patch820: 0222-lok-Avoid-adding-to-recent-documents-completely.patch
+Patch821: 0223-lokdocview-Emit-a-warning-after-error.patch
+Patch822: 0224-vcl-add-ITiledRenderable-getWindow-and-implement-in-.patch
+Patch823: 0225-LOK-add-Document-paste.patch
+Patch824: 0226-gtktiledviewer-initial-paste-support.patch
+Patch825: 0227-desktop-add-lok-Document-paste-testcase.patch
+Patch826: 0228-loplugin-defaultparams.patch
+Patch827: 0229-vcl-ITiledRenderable-getWindow-can-be-pure-virtual-n.patch
+Patch828: 0230-lok-Document-paste-check-if-the-given-mime-type-is-s.patch
+Patch829: 0231-sc-implement-vcl-ITiledRenderable-isMimeTypeSupporte.patch
+Patch830: 0232-vcl-add-Window-SetClipboard.patch
+Patch831: 0233-lok-clipboard-support-rich-text-paste.patch
+Patch832: 0234-gtktiledviwer-try-to-paste-as-html-then-as-plain-tex.patch
+Patch833: 0235-sw-tiled-rendering-don-t-offer-HTML-paste-for-shape-.patch
+Patch834: 0236-fix-includes-that-are-not-stand-alone.patch
+Patch835: 0237-sd-implement-vcl-ITiledRenderable-getWindow.patch
+Patch836: 0238-sd-implement-vcl-ITiledRenderable-isMimeTypeSupporte.patch
+Patch837: 0239-vcl-getWindow-setClipboard-in-ITiledRenderable.patch
+Patch838: 0240-LOK-font-back-color-feedback.patch
+Patch839: 0241-LOK-font-back-color-callback-use-sal_Int32-instead-o.patch
+Patch840: 0242-lokdocview-ensure-private-structure-is-allocated-wit.patch
+Patch841: 0243-LOK-initial-Document-getCommandValues-for-RowColumnH.patch
+Patch842: 0244-gtktiledviewer-initial-row-headers-for-spreadsheet-d.patch
+Patch843: 0245-loplugin-staticmethods.patch
+Patch844: 0246-gtktiledviewer-initial-column-headers-for-spreadshee.patch
+Patch845: 0247-gtktiledviewer-add-missing-spreadsheet-corner-button.patch
+Patch846: 0248-loplugin-staticmethods.patch
+Patch847: 0249-sc-lok-Always-provide-a-reasonable-document-size.patch
+Patch848: 0250-lokdocview-Fix-memory-leaks.patch
+Patch849: 0251-android-don-t-use-alpha-VDev-when-painting-tiles-on-.patch
+Patch850: 0252-add-LOKit-interface-missing-description.patch
+Patch851: 0253-gtktiledviewer-add-a-few-more-trivial-buttons-and-br.patch
+Patch852: 0254-ScTabView-getRowColumnHeaders-include-info-about-col.patch
+Patch853: 0255-ScTabView-getRowColumnHeaders-emit-info-about-last-f.patch
+Patch854: 0256-sc-lok-emit-RowColumnHeader-info-in-twips.patch
+Patch855: 0257-gtktiledviewer-show-zoom-in-the-status-bar.patch
+Patch856: 0258-sc-lok-fix-rounding-errors-with-non-100-zoom.patch
+Patch857: 0259-LOK-make-use-of-MOUSEMOVE-in-calc.patch
+Patch858: 0260-gtktiledviewer-adjust-spreadsheet-row-column-headers.patch
+Patch859: 0261-lokdocview-Separate-painting-and-saving-of-tiles.patch
+Patch860: 0262-libreofficekit-Werror-unused-parameter.patch
+Patch861: 0263-lok-Fix-typo-search-result_count-search-result-count.patch
+Patch862: 0264-lok-Introduce-LOK_CALLBACK_UNO_COMMAND_RESULT-callba.patch
+Patch863: 0265-build-fix.patch
+Patch864: 0266-sc-lok-allow-requesting-row-headers-only-for-a-logic.patch
+Patch865: 0267-sc-lok-allow-requesting-column-headers-only-for-a-lo.patch
+Patch866: 0268-Werror-Wformat-security.patch
+Patch867: 0269-sc-lok-avoid-placeholder-row-when-providing-all-head.patch
+Patch868: 0270-lok-Unit-test-for-LOK_CALLBACK_UNO_COMMAND_RESULT.patch
+Patch869: 0271-lok-Fix-crash-due-to-non-initialized-callback.patch
+Patch870: 0272-Werror-Wformat-security.patch
+Patch871: 0273-sc-lok-return-absolute-positions-for-row-column-head.patch
+Patch872: 0274-CppunitTest_desktop_lib-test-absolute-positions-for-.patch
+Patch873: 0275-lokdocview-Don-t-render-tiles-while-tile-buffer-has-.patch
+Patch874: 0276-sc-lok-Cell-Cursor-callback.patch
+Patch875: 0277-sc-lok-Cache-viewdata-zoom-and-reuse-for-cursor-call.patch
+Patch876: 0278-sc-lok-make-cell-cursor-behaviour-consistent-with-de.patch
+Patch877: 0279-sc-lok-tdf-94605-introduce-uno-CellCursor.patch
+Patch878: 0280-sc-lok-update-parameter-syntax-for-.uno-CellCursor.patch
+Patch879: 0281-sw-tiled-rendering-initial-annotation-support.patch
+Patch880: 0282-sw-lok-annotations-paint-all-child-window.patch
+Patch881: 0283-gtktiledviewer-larger-default-window-size.patch
+Patch882: 0284-sw-lok-annotations-disable-the-scrollbar-for-now.patch
+Patch883: 0285-sc-lok-annotations-paint-range-and-anchor-overlay.patch
+Patch884: 0286-Revert-sc-lok-Cache-viewdata-zoom-and-reuse-for-curs.patch
+Patch885: 0287-gtktiledviewer-add-Ctrl-Alt-Shift-shortcut-support.patch
+Patch886: 0288-sc-lok-Add-initial-test-for-.uno-CellCursor.patch
+Patch887: 0289-sc-lok-add-missing-commandName.patch
+Patch888: 0290-lokdocview-assert-that-loading-of-handle-bitmaps-suc.patch
+Patch889: 0291-loplugin-nullptr-automatic-rewrite.patch
+Patch890: 0292-loplugin-nullptr-automatic-rewrite.patch
+Patch891: 0293-Keep-LibreOfficeKit.hxx-compatible-with-C-03.patch
+Patch892: 0294-Add-a-check-for-non-LIBO_INTERNAL_ONLY-C-03-compatib.patch
+Patch893: 0295-Missing-include-for-NULL.patch
+Patch894: 0296-gtktiledviewer-don-t-hide-cursor-after-doc-size-chan.patch
+Patch895: 0297-sw-lok-fix-width-of-the-notes-sidebar.patch
+Patch896: 0298-Avoid-Werror-pedantic-when-building-CppunitTest_libr.patch
+Patch897: 0299-sw-lok-fix-length-of-the-line-overlay-above-the-note.patch
+Patch898: 0300-This-PixelToLogic-call-can-be-conditional-in-SwSideb.patch
+Patch899: 0301-sd-lok-ccu-1295-force-async-image-swap.patch
+Patch900: 0302-Implement-LOK_CALLBACK_MOUSE_POINTER.patch
+Patch901: 0303-lokdocview-support-LOK_CALLBACK_MOUSE_POINTER.patch
+Patch902: 0304-sw-lok-fix-sidebarwindows-SwSidebarWin-pixel-positio.patch
+Patch903: 0305-lok-add-Clear-formatting-to-getStyles.patch
+Patch904: 0306-lok-sw-Place-default-styles-at-top-of-style-selector.patch
+Patch905: 0307-sw-lok-route-SwEditWin-MouseButtonDown-to-SidebarTex.patch
+Patch906: 0308-fix-build.patch
+Patch907: 0309-fix-build.patch
+Patch908: 0310-lok-send-list-of-commands-instead-of-ClearStyles.patch
+Patch909: 0311-Use-std-vector-instead-of-an-array-of-strings.patch
+Patch910: 0312-More-range-based-for.patch
+Patch911: 0313-sw-lok-filter-out-defalt-styles-to-avoid-duplicates.patch
+Patch912: 0314-sw-lok-forward-key-events-to-annotation-window-if-ne.patch
+Patch913: 0315-lok-Use-reference-instead-of-copy-constructing-in-ra.patch
+Patch914: 0316-LOK-setClientZoom-sets-the-client-zoom-level.patch
+Patch915: 0317-LOK-calc-formula-callback-formula-bar-implementation.patch
+Patch916: 0318-libreofficekit-loplugin-cstylecast.patch
+Patch917: 0319-sw-don-t-show-main-cursor-when-editing-a-postit.patch
+Patch918: 0320-loplugin-nullptr.patch
+Patch919: 0321-sc-lok-during-tiled-rendering-the-cell-cursor-is-alw.patch
+Patch920: 0322-editeng-lok-respect-origin-of-map-mode-for-INVALIDAT.patch
+Patch921: 0323-sw-lok-fix-blinking-cursor-position-of-comments.patch
+Patch922: 0324-editeng-lok-respect-origin-of-map-mode-for-TEXT_SELE.patch
+Patch923: 0325-sw-lok-disable-comment-menu-button-for-now.patch
+Patch924: 0326-sw-lok-comments-fix-position-of-blinking-cursor-afte.patch
+Patch925: 0327-sw-lok-comments-emit-invalidation-events-in-SidebarT.patch
+Patch926: 0328-sw-lok-comments-implement-setTextSelection-API.patch
+Patch927: 0329-sw-lok-comments-fix-callback-of-newly-created-outlin.patch
+Patch928: 0330-sw-lok-comments-fix-cursor-position-of-a-newly-creat.patch
+Patch929: 0331-sw-lok-comments-implement-mouse-move-and-mouse-up.patch
+Patch930: 0332-gtktiledviewer-the-formula-bar-is-calc-only.patch
+Patch931: 0333-gtktiledviewer-add-toolbar-buttons-to-insert-delete-.patch
+Patch932: 0334-CppunitTest_sw_tiledrendering-replace-various-ifdefs.patch
+Patch933: 0335-CppunitTest_desktop_lib-add-Writer-comments-textcase.patch
+Patch934: 0336-sc-lok-use-client-zoom-for-ViewRowColumnHeaders.patch
+Patch935: 0337-sw-lok-comments-fix-sidebar-width-with-custom-zoom.patch
+Patch936: 0338-sw-lok-comments-fix-text-selection-with-custom-zoom.patch
+Patch937: 0339-sw-lok-comments-fix-comment-widget-width-with-custom.patch
+Patch938: 0340-sw-lok-comments-fix-meta-author-data-size-with-custo.patch
+Patch939: 0341-sw-lok-comments-implement-clipboard-copy.patch
+Patch940: 0342-gtktiledviewer-set-author-name-when-inserting-a-comm.patch
+Patch941: 0343-lok-Document-initializeForRendering-support-init.-ar.patch
+Patch942: 0344-vcl-ITiledRenderable-initializeForTiledRendering-sup.patch
+Patch943: 0345-gtktiledviewer-allow-passing-initializeForRendering-.patch
+Patch944: 0346-sw-lok-comments-don-t-paint-hidden-comment-sub-widge.patch
+Patch945: 0347-editeng-lok-invalidate-on-scroll.patch
+Patch946: 0348-sw-lok-comments-optimize-sidebar-text-control-invali.patch
+Patch947: 0349-gtktiledviewer-allow-setting-custom-background-color.patch
+Patch948: 0350-Werror-Wdeprecated-declarations.patch
+Patch949: 0351-sw-lok-comments-implement-painting-of-the-vertical-s.patch
+Patch950: 0352-LOK-add-Document-getTileMode.patch
+Patch951: 0353-sw-lok-comments-fix-vertical-scrollbar-with-custom-z.patch
+Patch952: 0354-updae-getTileMode.patch
+Patch953: 0355-vcl-lok-fix-scrollbar-to-accept-mouse-events-in-twip.patch
+Patch954: 0356-sw-lok-comments-handle-mouse-up-down-events-on-the-v.patch
+Patch955: 0357-desktop-fix-LOK_DEBUG-rectangle-painting.patch
+Patch956: 0358-sw-lok-comments-fix-missing-invalidations-from-the-s.patch
+Patch957: 0359-vcl-lok-handle-tracking-coordinates-which-are-in-twi.patch
+Patch958: 0360-sw-lok-comments-implement-drag-of-the-scrollbar.patch
+Patch959: 0361-sw-lok-comments-avoid-crash-an-exit-after-clicking-t.patch
+Patch960: 0362-sw-lok-comments-fix-map-mode-state-after-changing-zo.patch
+Patch961: 0363-tdf-96243-don-t-crash-if-LibO-install.-wasn-t-found.patch
+Patch962: 0364-improve-error-message-for-nonexist.-path.patch
+Patch963: 0365-tdf-96246-Make-pRenderingArguments-nullable.patch
+Patch964: 0366-tdf-96250-desktop-empty-str-is-the-same-as-0-str-in-.patch
+Patch965: 0367-tdf-96316-Decouple-view-only-editable-modes.patch
+Patch966: 0368-tdf-96318-Add-searching-API.patch
+Patch967: 0369-lokdocview-Set-a-default-path-for-LOK-init.patch
+Patch968: 0370-tdf-96317-Add-API-for-copy-paste-from-to-the-widget.patch
+Patch969: 0371-tdf-96384-Add-a-new-signal-text-selection-to-lokdocv.patch
+Patch970: 0372-tdf-96250-LOK-guard-against-0-pRenderingArguments.patch
+Patch971: 0373-lokdocview-Remove-an-easy-FIXME.patch
+Patch972: 0374-lokdocview-Superfluous-_set_zoom-call-on-widget-init.patch
+Patch973: 0375-lokdocview-Use-GLib-basic-types.patch
+Patch974: 0376-lokdocview-Added-some-missing-comments-annotations.patch
+Patch975: 0377-lokdocview-Return-if-no-document-is-set.patch
+Patch976: 0378-coverity-1343631-Resource-leak.patch
+Patch977: 0379-coverity-1343632-Resource-leak.patch
+Patch978: 0380-coverity-1343633-Resource-leak.patch
+Patch979: 0381-coverity-1315075-Uninitialized-scalar-field.patch
+Patch980: 0382-lokdocview-Use-an-array-to-install-properties.patch
+Patch981: 0383-tdf-96514-Emits-a-notify-signal-when-zoom-changes.patch
+Patch982: 0384-lokdocview-Use-shared_ptr-to-fix-a-possible-memory-l.patch
+Patch983: 0385-tdf-96421-Return-if-no-window-is-realized.patch
+Patch984: 0386-lokdocview-Fix-WARNING-when-creating-an-error.patch
+Patch985: 0387-tdf-96513-Limit-LOKDocView-s-zoom-in-0.25-5.0.patch
+Patch986: 0388-lokdocview-Center-the-widget-inside-the-allocation.patch
+Patch987: 0389-libreofficekit-password-interaction-optional-and-off.patch
+Patch988: 0390-libreofficekit-fix-inverted-condition.patch
+Patch989: 0391-Missing-include.patch
+Patch990: 0392-lokdocview-Handle-password-protected-documents.patch
+Patch991: 0393-lok-fix-saveAs-for-a-loaded-HTML-document.patch
+Patch992: 0394-lokdocview-Center-the-widget-vertically-inside-the-a.patch
+Patch993: 0395-WaE-buggy-warning-in-vs2015-r1.patch
+Patch994: 0396-gtktiledviewer-needs-gtk3-not-gtk2.patch
+Patch995: 0397-tdf-99314-lokdocview-add-new-userprofileurl-property.patch
+Patch996: 0398-fix-build.patch
+Patch997: 0001-sysui-g-ir-scanner-is-not-available-in-when-introspe.patch
+Patch998: 0002-sysui-introspection-wants-INSTDIR-not-DESTDIR-INSTAL.patch
+Patch999: 0001-vcl-assign-nullptr-after-deleting.patch
+Patch1000: 0001-Move-SolarMutex-down-from-tools-to-comphelper-to-mak.patch
+Patch1001: 0002-vcl-add-isInitVCL-to-not-initialize-twice.patch
+Patch1002: 0003-gnome-documents-rework-SfxPickList-as-pimpl.patch
+Patch1003: 0004-rhbz-1444437-gnome-documents-finalize-may-not-occur-.patch
+Patch1004: 0005-gnome-documents-hold-solarmutex-on-dtor-patch-as-wel.patch
+Patch1005: 0006-Resolves-rhbz-144437-make-gnome-documents-not-crash-.patch
+Patch1006: 0001-gtktiledviewer-allow-testing-of-destroyView.patch
+Patch1007: 0001-Resolves-rhbz-1454693-segv-on-interrupting-tiled-ren.patch
+#end rebase
+
 %endif
 
 %define instdir %{_libdir}
@@ -700,6 +1118,27 @@ This plugin is experimental and it is not suggested for normal use.
 
 %endif
 
+%package -n libreofficekit
+Summary: A library providing access to LibreOffice functionality
+Requires: %{name}-core = %{epoch}:%{version}-%{release}
+License: MPLv2.0
+
+%description -n libreofficekit
+LibreOfficeKit can be used to access LibreOffice functionality
+through C/C++, without any need to use UNO.
+
+For now it only offers document conversion (in addition to an
+experimental tiled rendering API).
+
+%package -n libreofficekit-devel
+Summary: Development files for libreofficekit
+Requires: libreofficekit%{?_isa} = %{epoch}:%{version}-%{release}
+License: MPLv2.0
+
+%description -n libreofficekit-devel
+The libreofficekit-devel package contains libraries and header files for
+developing applications that use libreofficekit.
+
 %if 0%{?_enable_debug_packages}
 
 %define debug_package %{nil}
@@ -1062,7 +1501,7 @@ export CXXFLAGS=$ARCH_FLAGS
 %if 0%{?rhel}
 %define distrooptions --disable-eot --disable-gltf --disable-firebird-sdbc --enable-python=system
 %else # fedora
-%define distrooptions --enable-eot --enable-gtk3 --enable-kde4 --with-system-opencollada --with-system-ucpp
+%define distrooptions --enable-eot --enable-kde4 --with-system-opencollada --with-system-ucpp
 export OPENCOLLADA_CFLAGS='-I/usr/include/COLLADABaseUtils -I/usr/include/COLLADAFramework -I/usr/include/COLLADASaxFrameworkLoader -I/usr/include/GeneratedSaxParser'
 export OPENCOLLADA_LIBS='-lOpenCOLLADABaseUtils -lOpenCOLLADAFramework -lOpenCOLLADASaxFrameworkLoader -lGeneratedSaxParser'
 %endif
@@ -1085,6 +1524,7 @@ autoconf
 # TODO: enable coinmp?
 # avoid running autogen.sh on make
 touch autogen.lastrun
+# NOTE: --enable-gtk3 is just for libreofficekit
 %configure \
  %vendoroption \
  %{?with_lang} \
@@ -1096,6 +1536,7 @@ touch autogen.lastrun
  --enable-evolution2 \
  --enable-ext-nlpsolver \
  --enable-ext-wiki-publisher \
+ --enable-gtk3 \
  --enable-release-build \
  --enable-scripting-beanshell \
  --enable-scripting-javascript \
@@ -1126,12 +1567,13 @@ export GNOME_MIME_THEME=hicolor
 export PREFIXDIR=/usr
 # TODO use empty variables? Should make the renaming hacks in %%install
 # unnecessary.
-. ./bin/get_config_variables PRODUCTVERSIONSHORT PRODUCTVERSION WORKDIR
+. ./bin/get_config_variables PRODUCTVERSIONSHORT PRODUCTVERSION SRCDIR WORKDIR PKG_CONFIG INSTDIR
 pushd $WORKDIR/CustomTarget/sysui/share/libreoffice
 ./create_tree.sh
 popd
 mkdir $WORKDIR/os-integration
 cp -pr $WORKDIR/CustomTarget/sysui/share/output/usr/share/* $WORKDIR/os-integration
+cp -pr $WORKDIR/CustomTarget/sysui/share/output/girepository-1.0/LOKDocView-0.1.typelib $WORKDIR/os-integration
 
 %if %{with smallbuild}
 # remove the biggest offenders
@@ -1364,7 +1806,24 @@ install -m 0644 -p mime-info/libreoffice$PRODUCTVERSION.mime %{buildroot}%{_data
 #add our mime-types, e.g. for .oxt extensions
 install -m 0755 -d %{buildroot}%{_datadir}/mime/packages
 install -m 0644 -p mime/packages/libreoffice$PRODUCTVERSION.xml %{buildroot}%{_datadir}/mime/packages/libreoffice.xml
+
+# install LibreOfficeKit
+install -m 0755 -d %{buildroot}%{_libdir}/girepository-1.0
+install -m 0644 -p LOKDocView-%{girapiversion}.typelib %{buildroot}%{_libdir}/girepository-1.0/LOKDocView-%{girapiversion}.typelib
+install -m 0755 -d %{buildroot}%{_libdir}/gir-1.0
+install -m 0644 -p gir-1.0/LOKDocView-%{girapiversion}.gir %{buildroot}%{_libdir}/gir-1.0/LOKDocView-%{girapiversion}.gir
+mv %{buildroot}%{baseinstdir}/program/liblibreofficekitgtk.so %{buildroot}%{_libdir}
 popd
+
+%if 0%{?fedora}
+# install LibreOfficeKit headers
+install -m 0755 -d %{buildroot}%{_includedir}/LibreOfficeKit
+install -m 0644 -p include/LibreOfficeKit/* %{buildroot}%{_includedir}/LibreOfficeKit
+%endif
+
+# This is only a side effect of building LibreOfficeKit. The plugin
+# itself is not usable yet in 5.0, so let's drop it.
+rm -f %{buildroot}%{baseinstdir}/program/libvclplug_gtk3lo.so
 
 rm -rf %{buildroot}%{baseinstdir}/readmes
 rm -rf %{buildroot}%{baseinstdir}/licenses
@@ -1556,8 +2015,6 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %{baseinstdir}/program/libhelplinkerlo.so
 %{baseinstdir}/program/libhyphenlo.so
 %{baseinstdir}/program/libjdbclo.so
-# TODO: move elsewhere?
-%{baseinstdir}/program/liblibreofficekitgtk.so
 %{baseinstdir}/program/liblnglo.so
 %{baseinstdir}/program/libloglo.so
 %{baseinstdir}/program/liblocaledata_en.so
@@ -2240,18 +2697,52 @@ update-desktop-database %{_datadir}/applications &> /dev/null || :
 
 %endif
 
+%files -n libreofficekit
+%{_libdir}/girepository-1.0/LOKDocView-%{girapiversion}.typelib
+%{_libdir}/liblibreofficekitgtk.so
+
+%files -n libreofficekit-devel
+%{_libdir}/gir-1.0/LOKDocView-%{girapiversion}.gir
+
 %changelog
-* Sun Mar 26 2017 David Tardon <dtardon@redhat.com> - 1:5.0.6.2-5.1
-- Resolves: rhbz#1435534 CVE-2017-3157 Arbitrary file disclosure in Calc and
-  Writer
+* Fri Jun 16 2017 Caolán McNamara <caolanm@redhat.com> - 1:5.0.6.2-14
+- Resolves: rhbz#1454693 segv on interrupting tiled rendering
+
+* Thu Jun 15 2017 Caolán McNamara <caolanm@redhat.com> - 1:5.0.6.2-13
+- Related: rhbz#1444437 remove timer if document closed before it fires
+
+* Tue Jun 06 2017 Caolán McNamara <caolanm@redhat.com> - 1:5.0.6.2-12
+- Resolves: rhbz#1454598 crash on selecting bullet from toolbar
+
+* Thu May 25 2017 Caolán McNamara <caolanm@redhat.com> - 1:5.0.6.2-11
+- Related: rhbz#1444437 restart second instance cleanly
+
+* Wed May 10 2017 Caolán McNamara <caolanm@redhat.com> - 1:5.0.6.2-10
+- Resolves: rhbz#1444437 segv in gnome-documents integration
+
+* Wed Apr 26 2017 David Tardon <dtardon@redhat.com> - 1:5.0.6.2-9
+- Resolves: rhbz#1445635 CVE-2017-7870 Heap-buffer-overflow in
+  tools::Polygon::Insert
+
+* Fri Mar 31 2017 Caolán McNamara <caolanm@redhat.com> - 1:5.0.6.2-8
+- Resolves: rhbz#1437537 fix csv a11y
+
+* Sun Mar 26 2017 David Tardon <dtardon@redhat.com> - 1:5.0.6.2-7
+- Resolves: rhbz#1431539 gnome-documents needs libreofficekit
+- Resolves: rhbz#1435535 CVE-2017-3157 Arbitrary file disclosure in
+  Calc and Writer
+
+* Tue Feb 21 2017 Caolán McNamara <caolanm@redhat.com> - 1:5.0.6.2-6
+- Resolves: rhbz#1401082 gnome hangs opening certain docx
+- Resolves: rhbz#1421726 drop use of CAIRO_OPERATOR_DIFFERENCE
 
 * Thu Feb 09 2017 Michael Stahl <mstahl@redhat.com> - 1:5.0.6.2-5
-- Resolves: rhbz#1426348 Encrypted files opening as plain text after
+- Resolves: rhbz#1411327 Encrypted files opening as plain text after
   cancelling password dialog
 
 * Fri Dec 02 2016 Caolán McNamara <caolanm@redhat.com> - 1:5.0.6.2-4
-- Resolves: rhbz#1425535 crash in calc on exit after using csv dialog with a11y enabled
-- Resolves: rhbz#1425536 crash in calc on closing dialog with a11y enabled
+- Resolves: rhbz#1378521 crash in calc on exit after using csv dialog with a11y enabled
+- Resolves: rhbz#1397992 crash in calc on closing dialog with a11y enabled
 
 * Tue Aug 23 2016 David Tardon <dtardon@redhat.com> - 1:5.0.6.2-3
 - Resolves: rhbz#1364335 tooltips are truncated

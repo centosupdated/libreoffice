@@ -1,0 +1,28 @@
+From 6069cb43c79b715f557e6c64cc0091633292d382 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Caol=C3=A1n=20McNamara?= <caolanm@redhat.com>
+Date: Mon, 29 Jun 2015 13:31:56 +0100
+Subject: [PATCH 064/398] g_assert_nonnull was not declared
+
+Change-Id: Ie98c37d4bdaa365ac27e8620fb5bbecbb0faccdf
+(cherry picked from commit 48abc97220bd95841225cf4e18cd067ef470929a)
+---
+ libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx b/libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx
+index 131fb5bb2d33..d40cceb291ed 100644
+--- a/libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx
++++ b/libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx
+@@ -519,7 +519,9 @@ int main( int argc, char* argv[] )
+ 
+     // Docview
+     pDocView = lok_doc_view_new (argv[1], NULL, NULL);
++#if GLIB_CHECK_VERSION(2,40,0)
+     g_assert_nonnull(pDocView);
++#endif
+ 
+     g_signal_connect(pDocView, "edit-changed", G_CALLBACK(signalEdit), NULL);
+     g_signal_connect(pDocView, "command-changed", G_CALLBACK(signalCommand), NULL);
+-- 
+2.12.0
+

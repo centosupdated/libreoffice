@@ -1,0 +1,55 @@
+From 343e89c588aea46d122299b660ebcb8ec7213468 Mon Sep 17 00:00:00 2001
+From: Miklos Vajna <vmiklos@collabora.co.uk>
+Date: Wed, 16 Sep 2015 14:31:49 +0200
+Subject: [PATCH 144/398] Add missing lok::Document::setPartMode() wrapper
+
+Change-Id: I5dd5f0cfb8b34621b18a35be682249e042d9b173
+(cherry picked from commit 42844c2a8b614efa3bb7cd4f2525ce05a8647d20)
+---
+ include/LibreOfficeKit/LibreOfficeKit.h   | 6 ++----
+ include/LibreOfficeKit/LibreOfficeKit.hxx | 5 +++++
+ 2 files changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/include/LibreOfficeKit/LibreOfficeKit.h b/include/LibreOfficeKit/LibreOfficeKit.h
+index fc025aed5b15..97ae1363a136 100644
+--- a/include/LibreOfficeKit/LibreOfficeKit.h
++++ b/include/LibreOfficeKit/LibreOfficeKit.h
+@@ -93,10 +93,7 @@ struct _LibreOfficeKitDocumentClass
+     char* (*getPartName) (LibreOfficeKitDocument* pThis,
+                           int nPart);
+ 
+-    /** Sets mode of the current part.
+-     *
+-     * @param nMode - element from the LibreOfficeKitPartMode enum.
+-     */
++    /// @see lok::Document::setPartMode().
+     void (*setPartMode) (LibreOfficeKitDocument* pThis,
+                          int nMode);
+ 
+@@ -118,6 +115,7 @@ struct _LibreOfficeKitDocumentClass
+     /// @see lok::Document::initializeForRendering().
+     void (*initializeForRendering) (LibreOfficeKitDocument* pThis);
+ 
++    /// @see lok::Document::registerCallback().
+     void (*registerCallback) (LibreOfficeKitDocument* pThis,
+                               LibreOfficeKitCallback pCallback,
+                               void* pData);
+diff --git a/include/LibreOfficeKit/LibreOfficeKit.hxx b/include/LibreOfficeKit/LibreOfficeKit.hxx
+index 45ace9dfff04..7f96e194e56c 100644
+--- a/include/LibreOfficeKit/LibreOfficeKit.hxx
++++ b/include/LibreOfficeKit/LibreOfficeKit.hxx
+@@ -94,6 +94,11 @@ public:
+         return mpDoc->pClass->getPartName(mpDoc, nPart);
+     }
+ 
++    inline void setPartMode(int nMode)
++    {
++        mpDoc->pClass->setPartMode(mpDoc, nMode);
++    }
++
+     /**
+      * Renders a subset of the document to a pre-allocated buffer.
+      *
+-- 
+2.12.0
+

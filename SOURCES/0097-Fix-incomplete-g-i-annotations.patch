@@ -1,0 +1,30 @@
+From 00299a202f0a83fb9ed9d0d381cf5213c8fee42d Mon Sep 17 00:00:00 2001
+From: Pranav Kant <pranavk@gnome.org>
+Date: Sun, 16 Aug 2015 15:17:15 +0530
+Subject: [PATCH 097/398] Fix incomplete g-i annotations
+
+Change-Id: I2665a12251921523045f4071df88ca69ecd5a5c0
+(cherry picked from commit 520053459aa6a34b6d9ad52d97704399e5138d3d)
+---
+ libreofficekit/source/gtk/lokdocview.cxx | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/libreofficekit/source/gtk/lokdocview.cxx b/libreofficekit/source/gtk/lokdocview.cxx
+index 859e96b29e20..83bb8b5e0aa5 100644
+--- a/libreofficekit/source/gtk/lokdocview.cxx
++++ b/libreofficekit/source/gtk/lokdocview.cxx
+@@ -1810,7 +1810,10 @@ lok_doc_view_open_document_finish (LOKDocView* pDocView, GAsyncResult* res, GErr
+ /**
+  * lok_doc_view_open_document:
+  * @pDocView: The #LOKDocView instance
+- * @pPath: The path of the document that #LOKDocView widget should try to open
++ * @pPath: (transfer full): The path of the document that #LOKDocView widget should try to open
++ * @cancellable:
++ * @callback:
++ * @userdata:
+  *
+  * Returns: %TRUE if the document is loaded succesfully, %FALSE otherwise
+  */
+-- 
+2.12.0
+

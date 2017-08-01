@@ -1,0 +1,36 @@
+From f06969288e43555c5df8da68110c2e2b14b2bfae Mon Sep 17 00:00:00 2001
+From: Stephan Bergmann <sbergman@redhat.com>
+Date: Tue, 9 Jun 2015 11:58:24 +0200
+Subject: [PATCH 033/398] -Werror,-Wignored-attributes ("attribute declaration
+ must precede definition")
+
+Change-Id: Iee0e9ef3a623706c33f84c34c1fbbf5b173f7f5d
+(cherry picked from commit e52bae937032dd5eac14da1d54b045ad9d787b1f)
+---
+ libreofficekit/source/gtk/lokdocview.cxx | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/libreofficekit/source/gtk/lokdocview.cxx b/libreofficekit/source/gtk/lokdocview.cxx
+index 137a09b164ce..138c7f82a38f 100644
+--- a/libreofficekit/source/gtk/lokdocview.cxx
++++ b/libreofficekit/source/gtk/lokdocview.cxx
+@@ -208,6 +208,7 @@ enum
+ 
+ static guint doc_view_signals[LAST_SIGNAL] = { 0 };
+ 
++SAL_DLLPUBLIC_EXPORT GType lok_doc_view_get_type();
+ #ifdef __GNUC__
+ #pragma GCC diagnostic push
+ #pragma GCC diagnostic ignored "-Wunused-function"
+@@ -1196,8 +1197,6 @@ static void lok_doc_view_init (LOKDocView* pDocView)
+     g_signal_connect(G_OBJECT(pDocView), "destroy", G_CALLBACK(LOKDocView_Impl::destroy), 0);
+ }
+ 
+-SAL_DLLPUBLIC_EXPORT GType lok_doc_view_get_type();
+-
+ SAL_DLLPUBLIC_EXPORT GtkWidget* lok_doc_view_new( LibreOfficeKit* pOffice )
+ {
+     LOKDocView* pDocView = LOK_DOC_VIEW(gtk_type_new(lok_doc_view_get_type()));
+-- 
+2.12.0
+

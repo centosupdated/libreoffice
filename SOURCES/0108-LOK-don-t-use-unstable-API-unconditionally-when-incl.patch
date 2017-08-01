@@ -1,0 +1,40 @@
+From 6e8ac71304481d1e844dab199d2e5477ca9eeb7f Mon Sep 17 00:00:00 2001
+From: Miklos Vajna <vmiklos@collabora.co.uk>
+Date: Fri, 11 Sep 2015 14:47:17 +0200
+Subject: [PATCH 108/398] LOK: don't use unstable API unconditionally when
+ including the GTK header
+
+Change-Id: I679ddfdadbf4746d3fba64d3d5157ec070b4f6dd
+(cherry picked from commit 88c51cd55d1a9b29e62269c53b3923770253ab07)
+---
+ include/LibreOfficeKit/LibreOfficeKitGtk.h          | 1 -
+ libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx | 1 +
+ 2 files changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/include/LibreOfficeKit/LibreOfficeKitGtk.h b/include/LibreOfficeKit/LibreOfficeKitGtk.h
+index 02789ad3f585..01009fb9eb40 100644
+--- a/include/LibreOfficeKit/LibreOfficeKitGtk.h
++++ b/include/LibreOfficeKit/LibreOfficeKitGtk.h
+@@ -13,7 +13,6 @@
+ #include <gtk/gtk.h>
+ #include <gdk/gdk.h>
+ 
+-#define LOK_USE_UNSTABLE_API
+ #include <LibreOfficeKit/LibreOfficeKit.h>
+ 
+ G_BEGIN_DECLS
+diff --git a/libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx b/libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx
+index 57d0c113d6ac..ab33fc703731 100644
+--- a/libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx
++++ b/libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx
+@@ -16,6 +16,7 @@
+ #include <boost/property_tree/json_parser.hpp>
+ #include <gdk/gdkkeysyms.h>
+ 
++#define LOK_USE_UNSTABLE_API
+ #include <LibreOfficeKit/LibreOfficeKitGtk.h>
+ #include <LibreOfficeKit/LibreOfficeKitEnums.h>
+ 
+-- 
+2.12.0
+

@@ -1,0 +1,37 @@
+From c63b17a5bc9f15f1b04c01733e439486efe85003 Mon Sep 17 00:00:00 2001
+From: Miklos Vajna <vmiklos@collabora.co.uk>
+Date: Fri, 9 Oct 2015 08:27:48 +0200
+Subject: [PATCH 198/398] lokdocview: log postUnoCommand() arguments
+
+Change-Id: I0febc2b89d95bde59ad9d3a90d404b3932cc3624
+(cherry picked from commit 2e1503dbd01aa62ae4ad0af4f481797521c1c8d5)
+---
+ libreofficekit/source/gtk/lokdocview.cxx | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/libreofficekit/source/gtk/lokdocview.cxx b/libreofficekit/source/gtk/lokdocview.cxx
+index 3f1d5815d05d..4af48bbea5a5 100644
+--- a/libreofficekit/source/gtk/lokdocview.cxx
++++ b/libreofficekit/source/gtk/lokdocview.cxx
+@@ -698,7 +698,7 @@ static void callbackWorker (int nType, const char* pPayload, void* pData)
+     LOKDocView* pDocView = LOK_DOC_VIEW (pData);
+ 
+     CallbackData* pCallback = new CallbackData(nType, pPayload ? pPayload : "(nil)", pDocView);
+-    g_info("lok_doc_view_callbackWorker: %s, '%s'", callbackTypeToString(nType), pPayload);
++    g_info("callbackWorker: %s, '%s'", callbackTypeToString(nType), pPayload);
+     gdk_threads_add_idle(callback, pCallback);
+ }
+ 
+@@ -1365,6 +1365,9 @@ postCommandInThread (gpointer data)
+     LOKDocViewPrivate *priv = static_cast<LOKDocViewPrivate*>(lok_doc_view_get_instance_private (pDocView));
+ 
+     priv->m_pDocument->pClass->setView(priv->m_pDocument, priv->m_nViewId);
++    std::stringstream ss;
++    ss << "lok::Document::postUnoCommand(" << pLOEvent->m_pCommand << ", " << pLOEvent->m_pArguments << ")";
++    g_info(ss.str().c_str());
+     priv->m_pDocument->pClass->postUnoCommand(priv->m_pDocument, pLOEvent->m_pCommand, pLOEvent->m_pArguments);
+ }
+ 
+-- 
+2.12.0
+

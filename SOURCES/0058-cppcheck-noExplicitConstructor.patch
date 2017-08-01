@@ -1,0 +1,28 @@
+From 933887a5b1c5d9c07d76ab8af16bac317b02d579 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Caol=C3=A1n=20McNamara?= <caolanm@redhat.com>
+Date: Wed, 24 Jun 2015 17:35:37 +0100
+Subject: [PATCH 058/398] cppcheck: noExplicitConstructor
+
+(cherry picked from commit df5ec49bcaa57aa0a137db45d7c0766733f7e508)
+
+Change-Id: I80cd2975f17bb7fa57fa669873ef1dd8f3595a11
+---
+ desktop/source/lib/init.cxx | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/desktop/source/lib/init.cxx b/desktop/source/lib/init.cxx
+index 39a1fbffc533..aa8e27c7f48f 100644
+--- a/desktop/source/lib/init.cxx
++++ b/desktop/source/lib/init.cxx
+@@ -239,7 +239,7 @@ struct LibLODocument_Impl : public _LibreOfficeKitDocument
+     uno::Reference<css::lang::XComponent> mxComponent;
+     shared_ptr< LibreOfficeKitDocumentClass > m_pDocumentClass;
+ 
+-    LibLODocument_Impl(const uno::Reference <css::lang::XComponent> &xComponent) :
++    explicit LibLODocument_Impl(const uno::Reference <css::lang::XComponent> &xComponent) :
+         mxComponent( xComponent )
+     {
+         if (!(m_pDocumentClass = gDocumentClass.lock()))
+-- 
+2.12.0
+

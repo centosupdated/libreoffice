@@ -1,0 +1,43 @@
+From dbf9e629020d9b37a0dcec09dbb2e6dfd159519e Mon Sep 17 00:00:00 2001
+From: Miklos Vajna <vmiklos@collabora.co.uk>
+Date: Sat, 14 Nov 2015 15:10:18 +0100
+Subject: [PATCH 333/398] gtktiledviewer: add toolbar buttons to insert /
+ delete comments
+
+Change-Id: Ia566e983548a89d974c133823da2f07d5c2e35e4
+(cherry picked from commit bd05cc9a5093bbf5d2e136a6589be612df81d27e)
+---
+ libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx b/libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx
+index 7f3d94be5959..86fc9e539b39 100644
+--- a/libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx
++++ b/libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx
+@@ -1093,6 +1093,23 @@ static GtkWidget* createWindow(TiledWindow& rWindow)
+     gtk_toolbar_insert(GTK_TOOLBAR(pLowerToolbar), rWindow.m_pJustifypara, -1);
+     g_signal_connect(G_OBJECT(rWindow.m_pJustifypara), "toggled", G_CALLBACK(toggleToolItem), NULL);
+     lcl_registerToolItem(rWindow, rWindow.m_pJustifypara, ".uno:JustifyPara");
++    gtk_toolbar_insert(GTK_TOOLBAR(pLowerToolbar), gtk_separator_tool_item_new(), -1);
++
++    // Insert/delete comments.
++    GtkToolItem* pInsertAnnotation = gtk_tool_button_new(nullptr, nullptr);
++    gtk_tool_button_set_icon_name(GTK_TOOL_BUTTON(pInsertAnnotation), "changes-allow-symbolic");
++    gtk_tool_item_set_tooltip_text(pInsertAnnotation, "Insert Comment");
++    gtk_toolbar_insert(GTK_TOOLBAR(pLowerToolbar), pInsertAnnotation, -1);
++    g_signal_connect(G_OBJECT(pInsertAnnotation), "clicked", G_CALLBACK(toggleToolItem), NULL);
++    lcl_registerToolItem(rWindow, pInsertAnnotation, ".uno:InsertAnnotation");
++
++    GtkToolItem* pDeleteComment = gtk_tool_button_new(nullptr, nullptr);
++    gtk_tool_button_set_icon_name(GTK_TOOL_BUTTON(pDeleteComment), "changes-prevent-symbolic");
++    gtk_tool_item_set_tooltip_text(pDeleteComment, "Delete Comment");
++    gtk_toolbar_insert(GTK_TOOLBAR(pLowerToolbar), pDeleteComment, -1);
++    g_signal_connect(G_OBJECT(pDeleteComment), "clicked", G_CALLBACK(toggleToolItem), NULL);
++    lcl_registerToolItem(rWindow, pDeleteComment, ".uno:DeleteComment");
++
+     // Formula bar
+     GtkToolItem* pFormulaEntryContainer = gtk_tool_item_new();
+     rWindow.m_pFormulabarEntry = gtk_entry_new();
+-- 
+2.12.0
+

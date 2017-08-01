@@ -10499,7 +10499,7 @@ new file mode 100644
 index 0000000..dcfebbf
 --- /dev/null
 +++ b/vcl/unx/gtk3/gtk3gtkframe.cxx
-@@ -0,0 +1,3803 @@
+@@ -0,0 +1,3805 @@
 +/* -*- Mode: C++; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
 +/*
 + * This file is part of the LibreOffice project.
@@ -12973,8 +12973,10 @@ index 0000000..dcfebbf
 +        nState |= KeyIndicatorState::CAPSLOCK;
 +    if (gdk_keymap_get_num_lock_state(pKeyMap))
 +        nState |= KeyIndicatorState::NUMLOCK;
++#if GTK_CHECK_VERSION(3,18,0)
 +    if (gdk_keymap_get_scroll_lock_state(pKeyMap))
 +        nState |= KeyIndicatorState::SCROLLLOCK;
++#endif
 +    return nState;
 +}
 +

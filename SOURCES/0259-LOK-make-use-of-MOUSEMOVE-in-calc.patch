@@ -1,0 +1,28 @@
+From 2f89f229707b1de749c0c61b112339b3020a305c Mon Sep 17 00:00:00 2001
+From: Mihai Varga <mihai.varga@collabora.com>
+Date: Mon, 2 Nov 2015 16:52:48 +0200
+Subject: [PATCH 259/398] LOK: make use of MOUSEMOVE in calc
+
+Change-Id: Ideb7bdabd86e95cf10c7f19f0900110b816970c2
+(cherry picked from commit bcd8da6849780b9680963ef3313d14209a46e5fa)
+---
+ sc/source/ui/unoobj/docuno.cxx | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/sc/source/ui/unoobj/docuno.cxx b/sc/source/ui/unoobj/docuno.cxx
+index f9a9e03f2839..267798d4e949 100644
+--- a/sc/source/ui/unoobj/docuno.cxx
++++ b/sc/source/ui/unoobj/docuno.cxx
+@@ -624,6 +624,9 @@ void ScModelObj::postMouseEvent(int nType, int nX, int nY, int nCount, int nButt
+             pGridWindow->EndTracking(TrackingEventFlags::DontCallHdl);
+ 
+         break;
++    case LOK_MOUSEEVENT_MOUSEMOVE:
++        pGridWindow->MouseMove(aEvent);
++        break;
+     default:
+         assert(false);
+         break;
+-- 
+2.12.0
+

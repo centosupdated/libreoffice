@@ -1,0 +1,50 @@
+From 5f48949ddd73d547607e0e2b502146775efae75f Mon Sep 17 00:00:00 2001
+From: Miklos Vajna <vmiklos@collabora.co.uk>
+Date: Mon, 14 Sep 2015 15:56:34 +0200
+Subject: [PATCH 122/398] CppunitTest_desktop_lib: fix reported name of failed
+ test
+
+Change-Id: Iaa9effdcf6d6c6b2292e3fc7b666afdb3678694d
+(cherry picked from commit 4f62c14748c0e62ad0212e831d606ac32e694eca)
+---
+ desktop/qa/desktop_lib/test_desktop_lib.cxx | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
+
+diff --git a/desktop/qa/desktop_lib/test_desktop_lib.cxx b/desktop/qa/desktop_lib/test_desktop_lib.cxx
+index d5616d566f6a..8642f4491f9f 100644
+--- a/desktop/qa/desktop_lib/test_desktop_lib.cxx
++++ b/desktop/qa/desktop_lib/test_desktop_lib.cxx
+@@ -48,13 +48,14 @@ public:
+     LibLODocument_Impl* loadDoc(const char* pName);
+     void closeDoc();
+ 
+-    void runAllTests();
+     void testGetStyles();
+     void testGetFonts();
+     void testCreateView();
+ 
+     CPPUNIT_TEST_SUITE(DesktopLOKTest);
+-    CPPUNIT_TEST(runAllTests);
++    CPPUNIT_TEST(testGetStyles);
++    CPPUNIT_TEST(testGetFonts);
++    CPPUNIT_TEST(testCreateView);
+     CPPUNIT_TEST_SUITE_END();
+ 
+     uno::Reference<lang::XComponent> mxComponent;
+@@ -81,13 +82,6 @@ void DesktopLOKTest::closeDoc()
+     }
+ }
+ 
+-void DesktopLOKTest::runAllTests()
+-{
+-    testGetStyles();
+-    testGetFonts();
+-    testCreateView();
+-}
+-
+ void DesktopLOKTest::testGetStyles()
+ {
+     LibLODocument_Impl* pDocument = loadDoc("blank_text.odt");
+-- 
+2.12.0
+

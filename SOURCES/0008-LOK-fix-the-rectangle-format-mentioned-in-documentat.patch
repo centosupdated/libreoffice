@@ -1,0 +1,28 @@
+From 59ba6f6da9314d57d7c91a20c9ca6e7fc061780b Mon Sep 17 00:00:00 2001
+From: Pranav Kant <pranavk@gnome.org>
+Date: Fri, 5 Jun 2015 16:36:14 +0530
+Subject: [PATCH 008/398] LOK: fix the rectangle format mentioned in
+ documentation/comment
+
+Change-Id: I41bf3a21b5da9fc8155bbe6eb0f86078f90f6647
+(cherry picked from commit 107d31165479d602fbc644aaf41d213e58e00389)
+---
+ include/LibreOfficeKit/LibreOfficeKitEnums.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/include/LibreOfficeKit/LibreOfficeKitEnums.h b/include/LibreOfficeKit/LibreOfficeKitEnums.h
+index 66237e4512cf..bdcc2f0c256f 100644
+--- a/include/LibreOfficeKit/LibreOfficeKitEnums.h
++++ b/include/LibreOfficeKit/LibreOfficeKitEnums.h
+@@ -39,7 +39,7 @@ typedef enum
+      * Any tiles which are over the rectangle described in the payload are no
+      * longer valid.
+      *
+-     * Rectangle format: "width, height, x, y", where all numbers are document
++     * Rectangle format: "x, y, width, height", where all numbers are document
+      * coordinates, in twips. When all tiles are supposed to be dropped, the
+      * format is the "EMPTY" string.
+      */
+-- 
+2.12.0
+

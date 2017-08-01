@@ -1,0 +1,57 @@
+From 812ccd30a4d088f81c1aef29296aa702a0ba03b3 Mon Sep 17 00:00:00 2001
+From: Miklos Vajna <vmiklos@collabora.co.uk>
+Date: Thu, 15 Oct 2015 17:18:28 +0200
+Subject: [PATCH 212/398] vcl: aAlphaBitmap.ImplGetImpBitmap() seen as 0
+
+Change-Id: I3f34f0315045d33ff6e498e24c0dacb0aabb0ff9
+(cherry picked from commit 293dd731e9815c06ba8eca1fb83d86276103c820)
+---
+ desktop/qa/desktop_lib/test_desktop_lib.cxx |  8 ++++++++
+ vcl/source/outdev/bitmap.cxx                | 11 +++++++----
+ 2 files changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/desktop/qa/desktop_lib/test_desktop_lib.cxx b/desktop/qa/desktop_lib/test_desktop_lib.cxx
+index c3cc748a5d61..df8723b8cedd 100644
+--- a/desktop/qa/desktop_lib/test_desktop_lib.cxx
++++ b/desktop/qa/desktop_lib/test_desktop_lib.cxx
+@@ -298,6 +298,14 @@ void DesktopLOKTest::testPaintTile()
+     // 256.
+     pDocument->pClass->paintTile(pDocument, aBuffer.data(), nCanvasWidth, nCanvasHeight, nTilePosX, nTilePosY, nTileWidth, nTileHeight);
+ 
++    // This crashed in OutputDevice::DrawDeviceAlphaBitmap().
++    nCanvasWidth = 200;
++    nCanvasHeight = 200;
++    nTileWidth = 4000;
++    nTileHeight = 4000;
++    aBuffer.resize(nCanvasWidth * nCanvasHeight * 4);
++    pDocument->pClass->paintTile(pDocument, aBuffer.data(), nCanvasWidth, nCanvasHeight, nTilePosX, nTilePosY, nTileWidth, nTileHeight);
++
+     closeDoc();
+ }
+ 
+diff --git a/vcl/source/outdev/bitmap.cxx b/vcl/source/outdev/bitmap.cxx
+index 3f415d458878..e845562b27aa 100644
+--- a/vcl/source/outdev/bitmap.cxx
++++ b/vcl/source/outdev/bitmap.cxx
+@@ -670,11 +670,14 @@ void OutputDevice::DrawDeviceAlphaBitmap( const Bitmap& rBmp, const AlphaMask& r
+             if (mpAlphaVDev)
+             {
+                 Bitmap aAlphaBitmap( mpAlphaVDev->GetBitmap( aRelPt, aOutSz ) );
+-                SalBitmap* pSalAlphaBmp2 = aAlphaBitmap.ImplGetImpBitmap()->ImplGetSalBitmap();
+-                if (mpGraphics->BlendAlphaBitmap(aTR, *pSalSrcBmp, *pSalAlphaBmp, *pSalAlphaBmp2, this))
++                if (aAlphaBitmap.ImplGetImpBitmap())
+                 {
+-                    mpAlphaVDev->BlendBitmap(aTR, rAlpha);
+-                    return;
++                    SalBitmap* pSalAlphaBmp2 = aAlphaBitmap.ImplGetImpBitmap()->ImplGetSalBitmap();
++                    if (mpGraphics->BlendAlphaBitmap(aTR, *pSalSrcBmp, *pSalAlphaBmp, *pSalAlphaBmp2, this))
++                    {
++                        mpAlphaVDev->BlendBitmap(aTR, rAlpha);
++                        return;
++                    }
+                 }
+             }
+             else
+-- 
+2.12.0
+
