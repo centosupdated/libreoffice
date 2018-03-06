@@ -53,7 +53,7 @@ Summary:        Free Software Productivity Suite
 Name:           libreoffice
 Epoch:          1
 Version:        %{libo_version}.2
-Release:        14%{?libo_prerelease}%{?dist}
+Release:        15%{?libo_prerelease}%{?dist}
 License:        (MPLv1.1 or LGPLv3+) and LGPLv3 and LGPLv2+ and BSD and (MPLv1.1 or GPLv2 or LGPLv2 or Netscape) and Public Domain and ASL 2.0 and Artistic and MPLv2.0 and CC0
 Group:          Applications/Productivity
 URL:            http://www.libreoffice.org/
@@ -317,6 +317,7 @@ Patch84: 0001-Resolves-tdf-101213-drop-use-of-CAIRO_OPERATOR_DIFFE.patch
 Patch85: 0001-disable-generation-of-ole-previews-in-ODF-format-unt.patch
 Patch86: 0001-Resolves_rhbz-1437537-fix-csv-a11y.patch
 Patch87: 0001-ofz-372-check-if-ImplSplit-succeeded.patch
+Patch88: 0001-limit-WEBSERVICE-to-http-s-protocols.patch
 
 %if 0%{?rhel}
 # not upstreamed
@@ -1894,10 +1895,6 @@ unset WITH_LANG
 # work around flawed accessibility check
 export JFW_PLUGIN_DO_NOT_CHECK_ACCESSIBILITY="1"
 export OOO_TEST_SOFFICE=path:%{buildroot}%{baseinstdir}/program/soffice
-# fails on ppc, but we don't need that anyway
-%ifnarch ppc
-timeout -k 2m 2h make smoketest.subsequentcheck
-%endif
 # we don't need this anymore
 rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 
@@ -2705,6 +2702,9 @@ update-desktop-database %{_datadir}/applications &> /dev/null || :
 %{_libdir}/gir-1.0/LOKDocView-%{girapiversion}.gir
 
 %changelog
+* Wed Feb 14 2018 Caolán McNamara <caolanm@redhat.com> - 1:5.0.6.2-15
+- Resolves: rhbz#1545034 - CVE-2018-1055 CVE-2018-6871
+
 * Fri Jun 16 2017 Caolán McNamara <caolanm@redhat.com> - 1:5.0.6.2-14
 - Resolves: rhbz#1454693 segv on interrupting tiled rendering
 
