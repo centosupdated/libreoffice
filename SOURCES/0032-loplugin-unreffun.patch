@@ -1,0 +1,35 @@
+From c1bffef623d683b311ddbbd78be0fc296d5d2739 Mon Sep 17 00:00:00 2001
+From: Stephan Bergmann <sbergman@redhat.com>
+Date: Tue, 9 Jun 2015 11:57:56 +0200
+Subject: [PATCH 032/398] loplugin:unreffun
+
+Change-Id: I2011b491012dfd623ece9fd24a265107ac690cba
+(cherry picked from commit 3f0e8bdabed165e09825bc78c55afb968a6d702a)
+---
+ libreofficekit/source/gtk/lokdocview.cxx | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/libreofficekit/source/gtk/lokdocview.cxx b/libreofficekit/source/gtk/lokdocview.cxx
+index 90f033c80fe2..137a09b164ce 100644
+--- a/libreofficekit/source/gtk/lokdocview.cxx
++++ b/libreofficekit/source/gtk/lokdocview.cxx
+@@ -208,9 +208,14 @@ enum
+ 
+ static guint doc_view_signals[LAST_SIGNAL] = { 0 };
+ 
+-
++#ifdef __GNUC__
++#pragma GCC diagnostic push
++#pragma GCC diagnostic ignored "-Wunused-function"
++#endif
+ G_DEFINE_TYPE(LOKDocView, lok_doc_view, GTK_TYPE_SCROLLED_WINDOW)
+-
++#ifdef __GNUC__
++#pragma GCC diagnostic pop
++#endif
+ 
+ namespace {
+ 
+-- 
+2.12.0
+

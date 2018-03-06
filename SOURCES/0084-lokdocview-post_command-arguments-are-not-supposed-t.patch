@@ -1,0 +1,42 @@
+From 05fb507c0d86ad94da29826a3e61934cef476b92 Mon Sep 17 00:00:00 2001
+From: Pranav Kant <pranavk@gnome.org>
+Date: Mon, 27 Jul 2015 22:13:39 +0530
+Subject: [PATCH 084/398] lokdocview: post_command arguments are not supposed
+ to be const
+
+Change-Id: Ibc22d03d9eee9fd151ecf5773e36c2519141a5eb
+(cherry picked from commit 2d2b392dcda5bdfab61a358dc1dd725d65fba07f)
+---
+ libreofficekit/source/gtk/lokdocview.cxx | 2 +-
+ libreofficekit/source/gtk/tilebuffer.hxx | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/libreofficekit/source/gtk/lokdocview.cxx b/libreofficekit/source/gtk/lokdocview.cxx
+index edd2179495f0..b72a664c9320 100644
+--- a/libreofficekit/source/gtk/lokdocview.cxx
++++ b/libreofficekit/source/gtk/lokdocview.cxx
+@@ -1947,7 +1947,7 @@ lok_doc_view_post_command (LOKDocView* pDocView,
+     GTask* task = g_task_new(pDocView, NULL, NULL, NULL);
+     LOEvent* pLOEvent = new LOEvent(LOK_POST_COMMAND);
+     pLOEvent->m_pCommand = pCommand;
+-    pLOEvent->m_pArguments  = pArguments;
++    pLOEvent->m_pArguments  = g_strdup(pArguments);
+ 
+     g_task_set_task_data(task, pLOEvent, g_free);
+     g_thread_pool_push(lokThreadPool, g_object_ref(task), NULL);
+diff --git a/libreofficekit/source/gtk/tilebuffer.hxx b/libreofficekit/source/gtk/tilebuffer.hxx
+index d2451b6c2290..dabf72f9ea67 100644
+--- a/libreofficekit/source/gtk/tilebuffer.hxx
++++ b/libreofficekit/source/gtk/tilebuffer.hxx
+@@ -158,7 +158,7 @@ struct LOEvent
+     /// @name post_command parameters
+     ///@{
+     const gchar* m_pCommand;
+-    const gchar* m_pArguments;
++    gchar* m_pArguments;
+     ///@}
+ 
+     /// @name open_document parameter
+-- 
+2.12.0
+

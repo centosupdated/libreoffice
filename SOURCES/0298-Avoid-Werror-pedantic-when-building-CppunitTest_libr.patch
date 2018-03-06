@@ -1,0 +1,33 @@
+From f351aa3ba01945a3219cf4fb0cbb7de01a415dab Mon Sep 17 00:00:00 2001
+From: Stephan Bergmann <sbergman@redhat.com>
+Date: Tue, 10 Nov 2015 14:21:29 +0100
+Subject: [PATCH 298/398] Avoid -Werror=pedantic when building
+ CppunitTest_libreofficekit_checkapi
+
+...at least the Linux-deb-x86_64@56-lhm-ubuntu-trusty tinderbox complains that
+
+> include/LibreOfficeKit/LibreOfficeKitInit.h:223:77: error: ISO C++ forbids casting between pointer-to-function and pointer-to-object [-Werror=pedantic]
+> pSym2 = (LokHookFunction2 *) lok_dlsym(dlhandle, "libreofficekit_hook_2");
+
+Change-Id: Ibd75a44fcc7da35ea32bde3fd2a300a16493789f
+(cherry picked from commit d5f19eb658d8b20619f5591f6de824741e348910)
+---
+ solenv/gbuild/platform/com_GCC_defs.mk | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/solenv/gbuild/platform/com_GCC_defs.mk b/solenv/gbuild/platform/com_GCC_defs.mk
+index a062d8c33e77..05ffd91780cf 100644
+--- a/solenv/gbuild/platform/com_GCC_defs.mk
++++ b/solenv/gbuild/platform/com_GCC_defs.mk
+@@ -119,7 +119,7 @@ ifeq ($(COM_GCC_IS_CLANG),TRUE)
+ gb_CXX03FLAGS := -std=gnu++98 -Werror=c++11-extensions -Wno-c++11-long-long \
+     -Wno-deprecated-declarations
+ else
+-gb_CXX03FLAGS := -std=gnu++98 -pedantic-errors -Wno-long-long \
++gb_CXX03FLAGS := -std=gnu++98 -Wno-long-long \
+     -Wno-variadic-macros -Wno-non-virtual-dtor -Wno-deprecated-declarations
+ endif
+ 
+-- 
+2.12.0
+

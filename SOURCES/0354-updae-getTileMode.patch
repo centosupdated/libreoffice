@@ -1,0 +1,41 @@
+From b233cb8b04d35d8f9c9aa8c49940b229acdde0a7 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Caol=C3=A1n=20McNamara?= <caolanm@redhat.com>
+Date: Mon, 23 Nov 2015 11:04:26 +0000
+Subject: [PATCH 354/398] updae getTileMode
+
+Change-Id: Ic8d67f08d40f475020c0534570fe3bea07aa431b
+(cherry picked from commit d058765ff3c4f3aaa84c3f9bec774aed8a8b32a3)
+---
+ desktop/source/lib/init.cxx                  | 2 +-
+ include/LibreOfficeKit/LibreOfficeKitEnums.h | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/desktop/source/lib/init.cxx b/desktop/source/lib/init.cxx
+index 00c1f63ddf4c..4630ed0095b4 100644
+--- a/desktop/source/lib/init.cxx
++++ b/desktop/source/lib/init.cxx
+@@ -960,7 +960,7 @@ void doc_paintTile (LibreOfficeKitDocument* pThis,
+ 
+ static int doc_getTileMode(LibreOfficeKitDocument* /*pThis*/)
+ {
+-    return LOK_TILEMODE_RGBA;
++    return LOK_TILEMODE_BGRA;
+ }
+ 
+ static void doc_getDocumentSize(LibreOfficeKitDocument* pThis,
+diff --git a/include/LibreOfficeKit/LibreOfficeKitEnums.h b/include/LibreOfficeKit/LibreOfficeKitEnums.h
+index b713f0ed49b7..a0f5e886dcac 100644
+--- a/include/LibreOfficeKit/LibreOfficeKitEnums.h
++++ b/include/LibreOfficeKit/LibreOfficeKitEnums.h
+@@ -36,7 +36,7 @@ LibreOfficeKitPartMode;
+ typedef enum
+ {
+     LOK_TILEMODE_RGBA,
+-    LOK_TILEMODE_ARGB
++    LOK_TILEMODE_BGRA
+ }
+ LibreOfficeKitTileMode;
+ 
+-- 
+2.12.0
+

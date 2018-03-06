@@ -1,0 +1,27 @@
+From c454caba0eae7818a243f1aebca85d665cf981c9 Mon Sep 17 00:00:00 2001
+From: Julien Nabet <serval2412@yahoo.fr>
+Date: Sun, 14 Jun 2015 09:09:52 +0200
+Subject: [PATCH 043/398] cppcheck: postfixOperator
+
+Change-Id: Ia17bdf6e8f871d64add358822ea383236ecd6405
+(cherry picked from commit 01a189abcd9a4ca472a74b3b2c000c9338fc2c91)
+---
+ libreofficekit/source/gtk/tilebuffer.cxx | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/libreofficekit/source/gtk/tilebuffer.cxx b/libreofficekit/source/gtk/tilebuffer.cxx
+index 2c0ee90e08d4..3f22f983d2ab 100644
+--- a/libreofficekit/source/gtk/tilebuffer.cxx
++++ b/libreofficekit/source/gtk/tilebuffer.cxx
+@@ -54,7 +54,7 @@ void Tile::setPixbuf(GdkPixbuf *buffer)
+ void TileBuffer::resetAllTiles()
+ {
+     std::map<int, Tile>::iterator it = m_mTiles.begin();
+-    for (; it != m_mTiles.end(); it++)
++    for (; it != m_mTiles.end(); ++it)
+     {
+         it->second.release();
+     }
+-- 
+2.12.0
+

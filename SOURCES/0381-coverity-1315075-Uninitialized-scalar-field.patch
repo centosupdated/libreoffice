@@ -1,0 +1,33 @@
+From eb95d95b7554c8e1417b96b030d2880dd3e61483 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Caol=C3=A1n=20McNamara?= <caolanm@redhat.com>
+Date: Mon, 21 Dec 2015 09:11:16 +0000
+Subject: [PATCH 381/398] coverity#1315075 Uninitialized scalar field
+
+Change-Id: I003839589354f02f8064b6a6af6174d2793b9b3a
+(cherry picked from commit 92305c3c41d120b868e0821221a583697868ad6d)
+Reviewed-on: https://gerrit.libreoffice.org/21271
+Reviewed-by: David Tardon <dtardon@redhat.com>
+Tested-by: Jenkins <ci@libreoffice.org>
+(cherry picked from commit d753e9e41283ca1e0d77001ec1174426451dd7fe)
+---
+ libreofficekit/source/gtk/tilebuffer.hxx | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/libreofficekit/source/gtk/tilebuffer.hxx b/libreofficekit/source/gtk/tilebuffer.hxx
+index 244ca882d051..90d95891918b 100644
+--- a/libreofficekit/source/gtk/tilebuffer.hxx
++++ b/libreofficekit/source/gtk/tilebuffer.hxx
+@@ -268,6 +268,10 @@ struct LOEvent
+         , m_nSetGraphicSelectionType(0)
+         , m_nSetGraphicSelectionX(0)
+         , m_nSetGraphicSelectionY(0)
++        , m_nTilePixelWidth(0)
++        , m_nTilePixelHeight(0)
++        , m_nTileTwipWidth(0)
++        , m_nTileTwipHeight(0)
+     {
+     }
+ 
+-- 
+2.12.0
+

@@ -1,0 +1,50 @@
+From d7998a755c226340bfa287bfb5544a61d030f877 Mon Sep 17 00:00:00 2001
+From: Stephan Bergmann <sbergman@redhat.com>
+Date: Tue, 9 Jun 2015 11:48:12 +0200
+Subject: [PATCH 031/398] loplugin:literaltoboolconversion
+
+Change-Id: I85fa46de5b864369158d047fd3f7c683f10c822f
+(cherry picked from commit 9aa9baa78852dda5c348eb0abdbef98db3e910ed)
+---
+ libreofficekit/source/gtk/tilebuffer.cxx | 4 ++--
+ libreofficekit/source/gtk/tilebuffer.hxx | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/libreofficekit/source/gtk/tilebuffer.cxx b/libreofficekit/source/gtk/tilebuffer.cxx
+index 1d6a8b66ec80..2c0ee90e08d4 100644
+--- a/libreofficekit/source/gtk/tilebuffer.cxx
++++ b/libreofficekit/source/gtk/tilebuffer.cxx
+@@ -67,7 +67,7 @@ void TileBuffer::setInvalid(int x, int y)
+     g_info("Setting tile invalid (%d, %d)", x, y);
+     if (m_mTiles.find(index) != m_mTiles.end())
+     {
+-        m_mTiles[index].valid = 0;
++        m_mTiles[index].valid = false;
+         m_mTiles[index].release();
+         m_mTiles.erase(index);
+     }
+@@ -101,7 +101,7 @@ Tile& TileBuffer::getTile(int x, int y, float aZoom)
+ 
+         //create a mapping for it
+         m_mTiles[index].setPixbuf(pPixBuf);
+-        m_mTiles[index].valid = 1;
++        m_mTiles[index].valid = true;
+     }
+ 
+     return m_mTiles[index];
+diff --git a/libreofficekit/source/gtk/tilebuffer.hxx b/libreofficekit/source/gtk/tilebuffer.hxx
+index b9bf71b950d5..42c6d35b112b 100644
+--- a/libreofficekit/source/gtk/tilebuffer.hxx
++++ b/libreofficekit/source/gtk/tilebuffer.hxx
+@@ -51,7 +51,7 @@ float twipToPixel(float fInput, float zoom);
+ class Tile
+ {
+  public:
+-    Tile() : valid(0) {}
++    Tile() : valid(false) {}
+     ~Tile() { }
+ 
+     /**
+-- 
+2.12.0
+

@@ -1,0 +1,34 @@
+From 59c312354b33f115f359900ba5db85b61792f4ea Mon Sep 17 00:00:00 2001
+From: Pranav Kant <pranavk@libreoffice.org>
+Date: Fri, 18 Dec 2015 21:58:26 +0530
+Subject: [PATCH 383/398] tdf#96514: Emits a 'notify' signal when zoom changes
+
+Change-Id: I5f55e4cce26096afcae3ad3711efa37757aada39
+Reviewed-on: https://gerrit.libreoffice.org/20798
+Reviewed-by: David Tardon <dtardon@redhat.com>
+Tested-by: David Tardon <dtardon@redhat.com>
+(cherry picked from commit 398ef76d5dc3ec1ed22fa1d9fd9151b61cce54e2)
+Reviewed-on: https://gerrit.libreoffice.org/21273
+Tested-by: Jenkins <ci@libreoffice.org>
+Reviewed-by: Pranav Kant <pranavk@gnome.org>
+(cherry picked from commit 1fb882cb1e2eedbef688cf2b3a2ca9322486c9cb)
+---
+ libreofficekit/source/gtk/lokdocview.cxx | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/libreofficekit/source/gtk/lokdocview.cxx b/libreofficekit/source/gtk/lokdocview.cxx
+index 07e5f993b79b..5cf44e98c796 100644
+--- a/libreofficekit/source/gtk/lokdocview.cxx
++++ b/libreofficekit/source/gtk/lokdocview.cxx
+@@ -2483,6 +2483,8 @@ lok_doc_view_set_zoom (LOKDocView* pDocView, float fZoom)
+                                 nDocumentWidthPixels,
+                                 nDocumentHeightPixels);
+ 
++    g_object_notify_by_pspec(G_OBJECT(pDocView), properties[PROP_ZOOM]);
++
+     // Update the client's view size
+     GTask* task = g_task_new(pDocView, nullptr, nullptr, nullptr);
+     LOEvent* pLOEvent = new LOEvent(LOK_SET_CLIENT_ZOOM);
+-- 
+2.12.0
+

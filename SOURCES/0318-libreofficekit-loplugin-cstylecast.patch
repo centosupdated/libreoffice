@@ -1,0 +1,27 @@
+From 3a915ae6d285545311c27e6d85a4b789ae5c7a2f Mon Sep 17 00:00:00 2001
+From: Miklos Vajna <vmiklos@collabora.co.uk>
+Date: Fri, 13 Nov 2015 09:45:03 +0100
+Subject: [PATCH 318/398] libreofficekit: loplugin:cstylecast
+
+Change-Id: Iea7ba258b661c09744191933fc23a06ed57fdf3b
+(cherry picked from commit 0bf24b19c7618ee83f88aa9364f68a4db1d2c04d)
+---
+ libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx b/libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx
+index cd5b23c12bc4..45ccef792905 100644
+--- a/libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx
++++ b/libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx
+@@ -781,7 +781,7 @@ static void cursorChanged(LOKDocView* pDocView, gint nX, gint nY,
+ static void formulaChanged(LOKDocView* pLOKDocView, char* pPayload, gpointer /*pData*/)
+ {
+     TiledWindow& rWindow = lcl_getTiledWindow(GTK_WIDGET(pLOKDocView));
+-    gtk_entry_set_text((GtkEntry*)rWindow.m_pFormulabarEntry, pPayload);
++    gtk_entry_set_text(GTK_ENTRY(rWindow.m_pFormulabarEntry), pPayload);
+ }
+ 
+ static void toggleToolItem(GtkWidget* pWidget, gpointer /*pData*/)
+-- 
+2.12.0
+

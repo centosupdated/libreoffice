@@ -1,0 +1,43 @@
+From 0cb9d5c152804c2cdcd173acb99d7870912d6f26 Mon Sep 17 00:00:00 2001
+From: Pranav Kant <pranavk@gnome.org>
+Date: Sat, 6 Jun 2015 02:07:31 +0530
+Subject: [PATCH 022/398] lokdocview: Let G_BEGIN/END_DECLS handle the compiler
+ check
+
+Change-Id: I8c60c9ba13516fc2b3a926c19b41ee19805d74a5
+(cherry picked from commit 1493e66bfbceb2e57d069c0a0dbcfa64f7043da9)
+---
+ include/LibreOfficeKit/LibreOfficeKitGtk.h | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/include/LibreOfficeKit/LibreOfficeKitGtk.h b/include/LibreOfficeKit/LibreOfficeKitGtk.h
+index b3e50d31b01d..9668904b0230 100644
+--- a/include/LibreOfficeKit/LibreOfficeKitGtk.h
++++ b/include/LibreOfficeKit/LibreOfficeKitGtk.h
+@@ -16,10 +16,7 @@
+ #define LOK_USE_UNSTABLE_API
+ #include <LibreOfficeKit/LibreOfficeKit.h>
+ 
+-#ifdef __cplusplus
+-extern "C"
+-{
+-#endif
++G_BEGIN_DECLS
+ 
+ #define LOK_DOCVIEW(obj)          GTK_CHECK_CAST (obj, lok_docview_get_type(), LOKDocView)
+ #define LOK_DOCVIEW_CLASS(klass)  GTK_CHECK_CLASS_CAST (klass, lok_docview_get_type(), LOKDocViewClass)
+@@ -77,9 +74,8 @@ void            lok_docview_post_key    (GtkWidget* pWidget, GdkEventKey* pEvent
+ 
+ /// Get the visible area of the document (in twips).
+ void lok_docview_get_visarea(LOKDocView* pThis, GdkRectangle* pArea);
+-#ifdef __cplusplus
+-}
+-#endif
++
++G_END_DECLS
+ 
+ #endif // INCLUDED_LIBREOFFICEKIT_LIBREOFFICEKITGTK_H
+ 
+-- 
+2.12.0
+

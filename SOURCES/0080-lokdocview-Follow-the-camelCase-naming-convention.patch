@@ -1,0 +1,88 @@
+From cd86f9867b9e4ad7b4a7cb73784b114de2551086 Mon Sep 17 00:00:00 2001
+From: Pranav Kant <pranavk@gnome.org>
+Date: Sun, 26 Jul 2015 17:22:13 +0530
+Subject: [PATCH 080/398] lokdocview: Follow the camelCase naming convention
+
+Change-Id: I05582d33ee3535d4b677fa8138c9d573585a4252
+(cherry picked from commit ee0f4f75d2d95aaed8995337947c4cc665722aaf)
+---
+ libreofficekit/source/gtk/lokdocview.cxx | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/libreofficekit/source/gtk/lokdocview.cxx b/libreofficekit/source/gtk/lokdocview.cxx
+index bebd5fdb5546..e44f9b96886a 100644
+--- a/libreofficekit/source/gtk/lokdocview.cxx
++++ b/libreofficekit/source/gtk/lokdocview.cxx
+@@ -1050,7 +1050,7 @@ lok_doc_view_signal_motion (GtkWidget* pWidget, GdkEventMotion* pEvent)
+ }
+ 
+ static void
+-lok_doc_view_open_document_in_thread (gpointer data)
++openDocumentInThread (gpointer data)
+ {
+     GTask* task = G_TASK(data);
+     LOKDocView* pDocView = LOK_DOC_VIEW(g_task_get_source_object(task));
+@@ -1099,7 +1099,7 @@ lok_doc_view_open_document_in_thread (gpointer data)
+ }
+ 
+ static void
+-lok_doc_view_set_part_in_thread(gpointer data)
++setPartInThread(gpointer data)
+ {
+     GTask* task = G_TASK(data);
+     LOKDocView* pDocView = LOK_DOC_VIEW(g_task_get_source_object(task));
+@@ -1111,7 +1111,7 @@ lok_doc_view_set_part_in_thread(gpointer data)
+ }
+ 
+ static void
+-lok_doc_view_set_partmode_in_thread(gpointer data)
++setPartmodeInThread(gpointer data)
+ {
+     GTask* task = G_TASK(data);
+     LOKDocView* pDocView = LOK_DOC_VIEW(g_task_get_source_object(task));
+@@ -1123,7 +1123,7 @@ lok_doc_view_set_partmode_in_thread(gpointer data)
+ }
+ 
+ static void
+-lok_doc_view_set_edit_in_thread(gpointer data)
++setEditInThread(gpointer data)
+ {
+     GTask* task = G_TASK(data);
+     LOKDocView* pDocView = LOK_DOC_VIEW(g_task_get_source_object(task));
+@@ -1145,7 +1145,7 @@ lok_doc_view_set_edit_in_thread(gpointer data)
+ }
+ 
+ static void
+-lok_doc_view_post_command_in_thread (gpointer data)
++postCommandInThread (gpointer data)
+ {
+     GTask* task = G_TASK(data);
+     LOKDocView* pDocView = LOK_DOC_VIEW(g_task_get_source_object(task));
+@@ -1210,19 +1210,19 @@ lokThreadFunc(gpointer data, gpointer /*user_data*/)
+     switch (pLOEvent->m_nType)
+     {
+     case LOK_LOAD_DOC:
+-        lok_doc_view_open_document_in_thread (task);
++        openDocumentInThread(task);
+         break;
+     case LOK_POST_COMMAND:
+-        lok_doc_view_post_command_in_thread (task);
++        postCommandInThread(task);
+         break;
+     case LOK_SET_EDIT:
+-        lok_doc_view_set_edit_in_thread(task);
++        setEditInThread(task);
+         break;
+     case LOK_SET_PART:
+-        lok_doc_view_set_part_in_thread(task);
++        setPartInThread(task);
+         break;
+     case LOK_SET_PARTMODE:
+-        lok_doc_view_set_partmode_in_thread(task);
++        setPartmodeInThread(task);
+         break;
+     case LOK_POST_KEY:
+         postKeyEventInThread(task);
+-- 
+2.12.0
+

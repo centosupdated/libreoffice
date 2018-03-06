@@ -1,0 +1,27 @@
+From adee960bb03e45e26fffae2ccc36dad3eaa4d72b Mon Sep 17 00:00:00 2001
+From: Stephan Bergmann <sbergman@redhat.com>
+Date: Tue, 3 Nov 2015 14:20:01 +0100
+Subject: [PATCH 265/398] build fix?
+
+Change-Id: Icb48acfdba90b95ae55d2f4b9f05871dc3a8732b
+(cherry picked from commit dc586816a94f8deba2b6f8868f3aeb3ba0f6be51)
+---
+ desktop/qa/desktop_lib/test_desktop_lib.cxx | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/desktop/qa/desktop_lib/test_desktop_lib.cxx b/desktop/qa/desktop_lib/test_desktop_lib.cxx
+index d4135b66d1d8..c14261e82db6 100644
+--- a/desktop/qa/desktop_lib/test_desktop_lib.cxx
++++ b/desktop/qa/desktop_lib/test_desktop_lib.cxx
+@@ -333,7 +333,7 @@ void DesktopLOKTest::testPasteWriter()
+ 
+     CPPUNIT_ASSERT(pDocument->pClass->paste(pDocument, "text/plain;charset=utf-8", aText.getStr(), aText.getLength()));
+ 
+-    pDocument->pClass->postUnoCommand(pDocument, ".uno:SelectAll", 0);
++    pDocument->pClass->postUnoCommand(pDocument, ".uno:SelectAll", 0, false);
+     char* pText = pDocument->pClass->getTextSelection(pDocument, "text/plain;charset=utf-8", 0);
+     CPPUNIT_ASSERT_EQUAL(OString("hello"), OString(pText));
+     free(pText);
+-- 
+2.12.0
+

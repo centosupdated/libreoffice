@@ -1,0 +1,27 @@
+From 3c7e2e232a55843b76f10c74bc419d1a12c452f5 Mon Sep 17 00:00:00 2001
+From: Noel Grandin <noel@peralex.com>
+Date: Fri, 30 Oct 2015 14:24:26 +0200
+Subject: [PATCH 245/398] loplugin:staticmethods
+
+Change-Id: I4cdf2fa91dde1968cfb984faf0bdd3aad42eefd2
+(cherry picked from commit bee72ee6199950f9489ac4ed313db63586f2b742)
+---
+ libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx b/libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx
+index cdde08db602d..9ee6ce8a39fb 100644
+--- a/libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx
++++ b/libreofficekit/qa/gtktiledviewer/gtktiledviewer.cxx
+@@ -60,7 +60,7 @@ public:
+     static gboolean docConfigureEvent(GtkWidget* pWidget, GdkEventConfigure* pEvent, gpointer pData);
+     gboolean docConfigureEventImpl(GtkWidget* pWidget, GdkEventConfigure* pEvent);
+     /// Draws rText at the center of rRectangle on pCairo.
+-    void drawText(cairo_t* pCairo, const GdkRectangle& rRectangle, const std::string& rText);
++    static void drawText(cairo_t* pCairo, const GdkRectangle& rRectangle, const std::string& rText);
+ };
+ 
+ /// Represents all the state that is specific to one GtkWindow of this app.
+-- 
+2.12.0
+
