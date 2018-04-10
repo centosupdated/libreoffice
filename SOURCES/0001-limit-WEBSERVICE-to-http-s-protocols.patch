@@ -1,4 +1,4 @@
-From f045768636399e028963a259dc074afcaa4bef2e Mon Sep 17 00:00:00 2001
+From a3f5d838d091df6c1582b0fb6d539292edf536a0 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Caol=C3=A1n=20McNamara?= <caolanm@redhat.com>
 Date: Wed, 10 Jan 2018 14:27:35 +0000
 Subject: [PATCH] limit WEBSERVICE to http[s] protocols
@@ -141,6 +141,7 @@ Tested-by: Caolán McNamara <caolanm@redhat.com>
  sc/Library_sc.mk                          |   1 +
  sc/inc/document.hxx                       |   8 ++-
  sc/inc/documentlinkmgr.hxx                |   6 +-
+ sc/qa/unit/ucalc.cxx                      |   2 +-
  sc/source/core/data/conditio.cxx          |   6 ++
  sc/source/core/data/documen2.cxx          |   2 +-
  sc/source/core/data/documen8.cxx          |  23 +++++++
@@ -161,15 +162,15 @@ Tested-by: Caolán McNamara <caolanm@redhat.com>
  sc/source/ui/docshell/docsh4.cxx          |   4 +-
  sc/source/ui/docshell/documentlinkmgr.cxx |  20 ++++--
  sc/source/ui/view/tabvwsh4.cxx            |   2 +-
- 23 files changed, 327 insertions(+), 49 deletions(-)
+ 24 files changed, 329 insertions(+), 49 deletions(-)
  create mode 100644 sc/source/core/inc/webservicelink.hxx
  create mode 100644 sc/source/core/tool/webservicelink.cxx
 
 diff --git a/sc/Library_sc.mk b/sc/Library_sc.mk
-index d2fd5cd..02d3b7d 100644
+index 3714c966a62e..05a3ee49a32c 100644
 --- a/sc/Library_sc.mk
 +++ b/sc/Library_sc.mk
-@@ -282,6 +282,7 @@ $(eval $(call gb_Library_add_exception_objects,sc,\
+@@ -285,6 +285,7 @@ $(eval $(call gb_Library_add_exception_objects,sc,\
      sc/source/core/tool/unitconv \
      sc/source/core/tool/userlist \
      sc/source/core/tool/viewopti \
@@ -178,21 +179,21 @@ index d2fd5cd..02d3b7d 100644
      sc/source/filter/xml/datastreamimport \
      sc/source/filter/xml/XMLCalculationSettingsContext \
 diff --git a/sc/inc/document.hxx b/sc/inc/document.hxx
-index 69e6f5b..77ff388 100644
+index f5f9f0387174..d25ca0b913a8 100644
 --- a/sc/inc/document.hxx
 +++ b/sc/inc/document.hxx
-@@ -429,7 +429,7 @@ private:
+@@ -448,7 +448,7 @@ private:
+     // for detective update, is set for each change of a formula
      bool                bDetectiveDirty;
  
-     sal_uInt8               nMacroCallMode;     // Macros per warning dialog disabled?
 -    bool                bHasMacroFunc;      // valid only after loading
 +    bool                bLinkFormulaNeedingCheck; // valid only after loading, for ocDde and ocWebservice
  
-     sal_uInt8               nVisSpellState;
- 
-@@ -1793,8 +1793,10 @@ public:
-     sal_uInt8           GetMacroCallMode() const     { return nMacroCallMode; }
-     void            SetMacroCallMode(sal_uInt8 nNew)     { nMacroCallMode = nNew; }
+     sal_uInt8               nAsianCompression;
+     sal_uInt8               nAsianKerning;
+@@ -1928,8 +1928,10 @@ public:
+     bool            IsDetectiveDirty() const     { return bDetectiveDirty; }
+     void            SetDetectiveDirty(bool bSet) { bDetectiveDirty = bSet; }
  
 -    bool            GetHasMacroFunc() const      { return bHasMacroFunc; }
 -    void            SetHasMacroFunc(bool bSet)   { bHasMacroFunc = bSet; }
@@ -201,13 +202,13 @@ index 69e6f5b..77ff388 100644
 +    /** Check token array and set link check if ocDde/ocWebservice is contained. */
 +    SC_DLLPUBLIC void CheckLinkFormulaNeedingCheck( const ScTokenArray& rCode );
  
-     static bool     CheckMacroWarn();
- 
+     void            SetRangeOverflowType(sal_uInt32 nType)  { nRangeOverflowType = nType; }
+     bool            HasRangeOverflow() const                { return nRangeOverflowType != 0; }
 diff --git a/sc/inc/documentlinkmgr.hxx b/sc/inc/documentlinkmgr.hxx
-index cc42410..d7972b1 100644
+index d5d801a4aeb2..86dba66f2d3d 100644
 --- a/sc/inc/documentlinkmgr.hxx
 +++ b/sc/inc/documentlinkmgr.hxx
-@@ -53,9 +53,9 @@ public:
+@@ -55,9 +55,9 @@ public:
      bool idleCheckLinks();
  
      bool hasDdeLinks() const;
@@ -217,9 +218,9 @@ index cc42410..d7972b1 100644
 -    bool updateDdeOrOleLinks(vcl::Window* pWin);
 +    bool updateDdeOrOleOrWebServiceLinks(vcl::Window* pWin);
  
-     bool updateDdeLink( const OUString& rAppl, const OUString& rTopic, const OUString& rItem );
+     void updateDdeLink( const OUString& rAppl, const OUString& rTopic, const OUString& rItem );
  
-@@ -63,7 +63,7 @@ public:
+@@ -65,7 +65,7 @@ public:
  
      void disconnectDdeLinks();
  private:
@@ -228,11 +229,24 @@ index cc42410..d7972b1 100644
  };
  
  }
+diff --git a/sc/qa/unit/ucalc.cxx b/sc/qa/unit/ucalc.cxx
+index ea44ff7d4f3d..90ca51f47073 100644
+--- a/sc/qa/unit/ucalc.cxx
++++ b/sc/qa/unit/ucalc.cxx
+@@ -6215,7 +6215,7 @@ void Test::testEmptyCalcDocDefaults()
+     CPPUNIT_ASSERT_EQUAL( false, m_pDoc->IdleCalcTextWidth() );
+     CPPUNIT_ASSERT_EQUAL( true, m_pDoc->IsIdleEnabled() );
+     CPPUNIT_ASSERT_EQUAL( false, m_pDoc->IsDetectiveDirty() );
+-    CPPUNIT_ASSERT_EQUAL( false, m_pDoc->GetHasMacroFunc() );
++    CPPUNIT_ASSERT_EQUAL( false, m_pDoc->HasLinkFormulaNeedingCheck() );
+     CPPUNIT_ASSERT_EQUAL( false, m_pDoc->IsChartListenerCollectionNeedsUpdate() );
+ 
+     CPPUNIT_ASSERT_EQUAL( false, m_pDoc->HasRangeOverflow() );
 diff --git a/sc/source/core/data/conditio.cxx b/sc/source/core/data/conditio.cxx
-index f087af6..8627367 100644
+index c970520f3377..1fc8ee34b60b 100644
 --- a/sc/source/core/data/conditio.cxx
 +++ b/sc/source/core/data/conditio.cxx
-@@ -471,6 +471,12 @@ void ScConditionEntry::CompileXML()
+@@ -522,6 +522,12 @@ void ScConditionEntry::CompileXML()
      Compile( GetExpression(aSrcPos, 0, 0, eTempGrammar1),
               GetExpression(aSrcPos, 1, 0, eTempGrammar2),
               aStrNmsp1, aStrNmsp2, eTempGrammar1, eTempGrammar2, true );
@@ -246,20 +260,20 @@ index f087af6..8627367 100644
  
  void ScConditionEntry::SetSrcString( const OUString& rNew )
 diff --git a/sc/source/core/data/documen2.cxx b/sc/source/core/data/documen2.cxx
-index 8d3e4e3..0d494c4 100644
+index 7a41f14c01c2..017f8629c910 100644
 --- a/sc/source/core/data/documen2.cxx
 +++ b/sc/source/core/data/documen2.cxx
-@@ -202,7 +202,7 @@ ScDocument::ScDocument( ScDocumentMode eMode, SfxObjectShell* pDocShell ) :
+@@ -200,7 +200,7 @@ ScDocument::ScDocument( ScDocumentMode eMode, SfxObjectShell* pDocShell ) :
+         bInDtorClear( false ),
          bExpandRefs( false ),
          bDetectiveDirty( false ),
-         nMacroCallMode( SC_MACROCALL_ALLOWED ),
 -        bHasMacroFunc( false ),
 +        bLinkFormulaNeedingCheck( false ),
-         nVisSpellState( 0 ),
          nAsianCompression(SC_ASIANCOMPRESSION_INVALID),
          nAsianKerning(SC_ASIANKERNING_INVALID),
+         bPastingDrawFromOtherDoc( false ),
 diff --git a/sc/source/core/data/documen8.cxx b/sc/source/core/data/documen8.cxx
-index 2bdfa30..7391e1c 100644
+index 572d594b3697..49985b4cd93d 100644
 --- a/sc/source/core/data/documen8.cxx
 +++ b/sc/source/core/data/documen8.cxx
 @@ -88,6 +88,7 @@
@@ -268,9 +282,9 @@ index 2bdfa30..7391e1c 100644
  #include <scopetools.hxx>
 +#include <tokenarray.hxx>
  
- #include <boost/scoped_ptr.hpp>
+ #include <memory>
  
-@@ -1158,6 +1159,28 @@ void ScDocument::UpdateRefAreaLinks( UpdateRefMode eUpdateRefMode,
+@@ -1153,6 +1154,28 @@ void ScDocument::UpdateRefAreaLinks( UpdateRefMode eUpdateRefMode,
      }
  }
  
@@ -300,10 +314,10 @@ index 2bdfa30..7391e1c 100644
  void ScDocument::KeyInput( const KeyEvent& )
  {
 diff --git a/sc/source/core/data/formulacell.cxx b/sc/source/core/data/formulacell.cxx
-index ceb7f68..49d3133 100644
+index 381fb173d4b7..8eb4f9f23400 100644
 --- a/sc/source/core/data/formulacell.cxx
 +++ b/sc/source/core/data/formulacell.cxx
-@@ -1351,10 +1351,9 @@ void ScFormulaCell::CompileXML( sc::CompileFormulaContext& rCxt, ScProgress& rPr
+@@ -1379,10 +1379,9 @@ void ScFormulaCell::CompileXML( sc::CompileFormulaContext& rCxt, ScProgress& rPr
              bChanged = true;
      }
  
@@ -319,7 +333,7 @@ index ceb7f68..49d3133 100644
      if( pCode->IsRecalcModeAlways() || pCode->IsRecalcModeForced() ||
 diff --git a/sc/source/core/inc/webservicelink.hxx b/sc/source/core/inc/webservicelink.hxx
 new file mode 100644
-index 0000000..e61ebfd
+index 000000000000..e61ebfdb4347
 --- /dev/null
 +++ b/sc/source/core/inc/webservicelink.hxx
 @@ -0,0 +1,49 @@
@@ -373,10 +387,10 @@ index 0000000..e61ebfd
 +
 +/* vim:set shiftwidth=4 softtabstop=4 expandtab cinoptions=b1,g0,N-s cinkeys+=0=break: */
 diff --git a/sc/source/core/tool/interpr2.cxx b/sc/source/core/tool/interpr2.cxx
-index d82bc29..5f6b5af 100644
+index c40623320b3d..7f215495538b 100644
 --- a/sc/source/core/tool/interpr2.cxx
 +++ b/sc/source/core/tool/interpr2.cxx
-@@ -2421,8 +2421,14 @@ void ScInterpreter::ScDde()
+@@ -2742,8 +2742,14 @@ void ScInterpreter::ScDde()
                      pBindings->Invalidate( SID_LINKS );             // Link-Manager enablen
              }
  
@@ -393,33 +407,31 @@ index d82bc29..5f6b5af 100644
              if (pMyFormulaCell)
              {
 diff --git a/sc/source/core/tool/interpr7.cxx b/sc/source/core/tool/interpr7.cxx
-index ce69848..53524a1 100644
+index 48a34b3ece36..e2f562848a31 100644
 --- a/sc/source/core/tool/interpr7.cxx
 +++ b/sc/source/core/tool/interpr7.cxx
-@@ -10,7 +10,10 @@
- #include "interpre.hxx"
+@@ -13,7 +13,9 @@
+ #include "scmatrix.hxx"
  #include <rtl/strbuf.hxx>
  #include <formula/errorcodes.hxx>
 +#include <sfx2/bindings.hxx>
-+#include <sfx2/linkmgr.hxx>
  #include <svtools/miscopt.hxx>
 +#include <tools/urlobj.hxx>
  
  #include <com/sun/star/ucb/XSimpleFileAccess3.hpp>
  #include <com/sun/star/ucb/SimpleFileAccess.hpp>
-@@ -20,6 +23,11 @@
+@@ -23,6 +25,10 @@
  #include <datastreamgettime.hxx>
  #include <dpobject.hxx>
  #include <document.hxx>
-+#include "formulacell.hxx"
 +#include <tokenarray.hxx>
 +#include <webservicelink.hxx>
 +
 +#include <sc.hrc>
  
- #include <boost/shared_ptr.hpp>
  #include <cstring>
-@@ -145,6 +153,22 @@ void ScInterpreter::ScFilterXML()
+ #include <memory>
+@@ -234,6 +240,22 @@ void ScInterpreter::ScFilterXML()
      }
  }
  
@@ -428,7 +440,7 @@ index ce69848..53524a1 100644
 +    size_t nCount = pLinkMgr->GetLinks().size();
 +    for (size_t i=0; i<nCount; ++i)
 +    {
-+        ::sfx2::SvBaseLink* pBase = *pLinkMgr->GetLinks()[i];
++        ::sfx2::SvBaseLink* pBase = pLinkMgr->GetLinks()[i].get();
 +        if (ScWebServiceLink* pLink = dynamic_cast<ScWebServiceLink*>(pBase))
 +        {
 +            if (pLink->GetURL() == rURL)
@@ -442,14 +454,14 @@ index ce69848..53524a1 100644
  void ScInterpreter::ScWebservice()
  {
      sal_uInt8 nParamCount = GetByte();
-@@ -152,54 +176,78 @@ void ScInterpreter::ScWebservice()
+@@ -241,54 +263,82 @@ void ScInterpreter::ScWebservice()
      {
          OUString aURI = GetString().getString();
  
 -        if(aURI.isEmpty())
 +        if (aURI.isEmpty())
          {
-             PushError( errNoValue );
+             PushError( FormulaError::NoValue );
              return;
          }
  
@@ -459,8 +471,8 @@ index ce69848..53524a1 100644
 +        INetProtocol eProtocol = aObj.GetProtocol();
 +        if (eProtocol != INetProtocol::Http && eProtocol != INetProtocol::Https)
          {
--            PushError( errNoValue );
-+            PushError(errNoValue);
+-            PushError( FormulaError::NoValue );
++            PushError(FormulaError::NoValue);
              return;
          }
  
@@ -469,17 +481,16 @@ index ce69848..53524a1 100644
 -            xStream = xFileAccess->openFileRead( aURI );
 -        }
 -        catch (...)
-+        sfx2::LinkManager* pLinkMgr = pDok->GetLinkManager();
-+        if (!pLinkMgr)
++        if (!mpLinkManager)
          {
 -            // don't let any exceptions pass
--            PushError( errNoValue );
+-            PushError( FormulaError::NoValue );
 -            return;
 -        }
 -        if ( !xStream.is() )
 -        {
--            PushError( errNoValue );
-+            PushError(errNoValue);
+-            PushError( FormulaError::NoValue );
++            PushError(FormulaError::NoValue);
              return;
          }
  
@@ -489,34 +500,32 @@ index ce69848..53524a1 100644
 +        // Need to reinterpret after loading (build links)
 +        if (rArr.IsRecalcModeNormal())
 +            rArr.SetExclusiveRecalcModeOnLoad();
- 
--        sal_Int32 nRead = 0;
--        while ( ( nRead = xStream->readBytes( buffer, BUF_LEN ) ) == BUF_LEN )
--        {
--            aBuffer.append( reinterpret_cast< const char* >( buffer.getConstArray() ), nRead );
--        }
++
 +        //  while the link is not evaluated, idle must be disabled (to avoid circular references)
 +        bool bOldEnabled = pDok->IsIdleEnabled();
 +        pDok->EnableIdle(false);
 +
 +        // Get/ Create link object
-+        ScWebServiceLink* pLink = lcl_GetWebServiceLink(pLinkMgr, aURI);
- 
--        if ( nRead > 0 )
-+        bool bWasError = (pMyFormulaCell && pMyFormulaCell->GetRawError() != 0);
++        ScWebServiceLink* pLink = lcl_GetWebServiceLink(mpLinkManager, aURI);
 +
++        bool bWasError = (pMyFormulaCell && pMyFormulaCell->GetRawError() != FormulaError::NONE);
+ 
+-        sal_Int32 nRead = 0;
+-        while ( ( nRead = xStream->readBytes( buffer, BUF_LEN ) ) == BUF_LEN )
 +        if (!pLink)
          {
 -            aBuffer.append( reinterpret_cast< const char* >( buffer.getConstArray() ), nRead );
+-        }
 +            pLink = new ScWebServiceLink(pDok, aURI);
-+            pLinkMgr->InsertFileLink(*pLink, OBJECT_CLIENT_FILE, aURI);
-+            if ( pLinkMgr->GetLinks().size() == 1 )                    // the first one?
++            mpLinkManager->InsertFileLink(*pLink, OBJECT_CLIENT_FILE, aURI);
++            if ( mpLinkManager->GetLinks().size() == 1 )                    // the first one?
 +            {
 +                SfxBindings* pBindings = pDok->GetViewBindings();
 +                if (pBindings)
 +                    pBindings->Invalidate( SID_LINKS );             // Link-Manager enabled
 +            }
-+
+ 
+-        if ( nRead > 0 )
 +            //if the document was just loaded, but the ScDdeLink entry was missing, then
 +            //don't update this link until the links are updated in response to the users
 +            //decision
@@ -530,31 +539,37 @@ index ce69848..53524a1 100644
 +                // StartListening after the Update to avoid circular references
 +                pMyFormulaCell->StartListening(*pLink);
 +            }
++        }
++        else
+         {
+-            aBuffer.append( reinterpret_cast< const char* >( buffer.getConstArray() ), nRead );
++            if (pMyFormulaCell)
++                pMyFormulaCell->StartListening(*pLink);
          }
  
 -        xStream->closeInput();
 +        //  If an new Error from Reschedule appears when the link is executed then reset the errorflag
-+        if (pMyFormulaCell && pMyFormulaCell->GetRawError() != 0 && !bWasError)
-+            pMyFormulaCell->SetErrCode(0);
++        if (pMyFormulaCell && pMyFormulaCell->GetRawError() != FormulaError::NONE && !bWasError)
++            pMyFormulaCell->SetErrCode(FormulaError::NONE);
 +
 +        //  check the value
 +        if (pLink->HasResult())
 +            PushString(pLink->GetResult());
 +        else
-+            PushError(errNoValue);
++            PushError(FormulaError::NoValue);
  
 -        OUString aContent = OStringToOUString( aBuffer.makeStringAndClear(), RTL_TEXTENCODING_UTF8 );
 -        PushString( aContent );
 +        pDok->EnableIdle(bOldEnabled);
-+        pLinkMgr->CloseCachedComps();
++        mpLinkManager->CloseCachedComps();
      }
  }
  
 diff --git a/sc/source/core/tool/rangenam.cxx b/sc/source/core/tool/rangenam.cxx
-index 4235ef7..f1f8b9d 100644
+index eae117c08434..18cbabb1cd93 100644
 --- a/sc/source/core/tool/rangenam.cxx
 +++ b/sc/source/core/tool/rangenam.cxx
-@@ -63,9 +63,14 @@ ScRangeData::ScRangeData( ScDocument* pDok,
+@@ -64,9 +64,14 @@ ScRangeData::ScRangeData( ScDocument* pDok,
                  mnMaxCol    (-1)
  {
      if (!rSymbol.isEmpty())
@@ -570,7 +585,7 @@ index 4235ef7..f1f8b9d 100644
      else
      {
          // #i63513#/#i65690# don't leave pCode as NULL.
-@@ -198,6 +203,7 @@ void ScRangeData::CompileUnresolvedXML( sc::CompileFormulaContext& rCxt )
+@@ -199,6 +204,7 @@ void ScRangeData::CompileUnresolvedXML( sc::CompileFormulaContext& rCxt )
          // Don't let the compiler set an error for unknown names on final
          // compile, errors are handled by the interpreter thereafter.
          CompileRangeData( aSymbol, false);
@@ -580,7 +595,7 @@ index 4235ef7..f1f8b9d 100644
  
 diff --git a/sc/source/core/tool/webservicelink.cxx b/sc/source/core/tool/webservicelink.cxx
 new file mode 100644
-index 0000000..82310f2
+index 000000000000..82310f2b1351
 --- /dev/null
 +++ b/sc/source/core/tool/webservicelink.cxx
 @@ -0,0 +1,106 @@
@@ -691,10 +706,10 @@ index 0000000..82310f2
 +
 +/* vim:set shiftwidth=4 softtabstop=4 expandtab cinoptions=b1,g0,N-s cinkeys+=0=break: */
 diff --git a/sc/source/filter/excel/excform.cxx b/sc/source/filter/excel/excform.cxx
-index 0839955..14be167 100644
+index 67e7657f3428..889225c364bc 100644
 --- a/sc/source/filter/excel/excform.cxx
 +++ b/sc/source/filter/excel/excform.cxx
-@@ -157,6 +157,7 @@ void ImportExcel::Formula(
+@@ -156,6 +156,7 @@ void ImportExcel::Formula(
      {
          pCell = new ScFormulaCell(&rDoc.getDoc(), aScPos, *pResult);
          pCell->GetCode()->WrapReference(aScPos, EXC_MAXCOL8, EXC_MAXROW8);
@@ -703,10 +718,10 @@ index 0839955..14be167 100644
          rDoc.setFormulaCell(aScPos, pCell);
          SetLastFormula(aScPos.Col(), aScPos.Row(), fCurVal, nXF, pCell);
 diff --git a/sc/source/filter/excel/excform8.cxx b/sc/source/filter/excel/excform8.cxx
-index ebe3b64..c7e56af 100644
+index ef3d09ae1c8b..ff3387bf916b 100644
 --- a/sc/source/filter/excel/excform8.cxx
 +++ b/sc/source/filter/excel/excform8.cxx
-@@ -729,6 +729,7 @@ ConvErr ExcelToSc8::Convert( const ScTokenArray*& rpTokArray, XclImpStream& aIn,
+@@ -730,6 +730,7 @@ ConvErr ExcelToSc8::Convert( const ScTokenArray*& rpTokArray, XclImpStream& aIn,
                                          << nMerk0 << ocClose;
                                  aPool >> aStack;
                                  pExtName->CreateDdeData( GetDoc(), aApplic, aTopic );
@@ -715,7 +730,7 @@ index ebe3b64..c7e56af 100644
                          }
                          break;
 diff --git a/sc/source/filter/excel/impop.cxx b/sc/source/filter/excel/impop.cxx
-index 904209d..69e536e 100644
+index 01b5b736951e..a76a81db3ff8 100644
 --- a/sc/source/filter/excel/impop.cxx
 +++ b/sc/source/filter/excel/impop.cxx
 @@ -866,6 +866,7 @@ void ImportExcel::Shrfmla()
@@ -727,36 +742,36 @@ index 904209d..69e536e 100644
      rDoc.setFormulaCell(aPos, pCell);
      pCell->SetNeedNumberFormat(false);
 diff --git a/sc/source/filter/excel/xicontent.cxx b/sc/source/filter/excel/xicontent.cxx
-index 9613019..589ce4b 100644
+index bb80a929b35f..d2418806da53 100644
 --- a/sc/source/filter/excel/xicontent.cxx
 +++ b/sc/source/filter/excel/xicontent.cxx
-@@ -641,7 +641,10 @@ void XclImpCondFormat::ReadCF( XclImpStream& rStrm )
+@@ -662,7 +662,10 @@ void XclImpCondFormat::ReadCF( XclImpStream& rStrm )
          rFmlaConv.Convert( pTokArr, rStrm, nFmlaSize1, false, FT_CondFormat );
          // formula converter owns pTokArr -> create a copy of the token array
          if( pTokArr )
 +        {
              xTokArr1.reset( pTokArr->Clone() );
-+            GetDocPtr()->CheckLinkFormulaNeedingCheck( *xTokArr1);
++            GetDocRef().CheckLinkFormulaNeedingCheck( *xTokArr1);
 +        }
      }
  
      ::std::unique_ptr< ScTokenArray > pTokArr2;
-@@ -652,7 +655,10 @@ void XclImpCondFormat::ReadCF( XclImpStream& rStrm )
+@@ -673,7 +676,10 @@ void XclImpCondFormat::ReadCF( XclImpStream& rStrm )
          rFmlaConv.Convert( pTokArr, rStrm, nFmlaSize2, false, FT_CondFormat );
          // formula converter owns pTokArr -> create a copy of the token array
          if( pTokArr )
 +        {
              pTokArr2.reset( pTokArr->Clone() );
-+            GetDocPtr()->CheckLinkFormulaNeedingCheck( *pTokArr2);
++            GetDocRef().CheckLinkFormulaNeedingCheck( *pTokArr2);
 +        }
      }
  
      // *** create the Calc conditional formatting ***
 diff --git a/sc/source/filter/excel/xiname.cxx b/sc/source/filter/excel/xiname.cxx
-index c1bee5a..344ecb6 100644
+index 7189c2a0a2f2..efc181921091 100644
 --- a/sc/source/filter/excel/xiname.cxx
 +++ b/sc/source/filter/excel/xiname.cxx
-@@ -264,7 +264,10 @@ void XclImpName::InsertName(const ScTokenArray* pArray)
+@@ -265,7 +265,10 @@ void XclImpName::InsertName(const ScTokenArray* pArray)
          }
      }
      if (pData)
@@ -768,10 +783,10 @@ index c1bee5a..344ecb6 100644
  
  XclImpNameManager::XclImpNameManager( const XclImpRoot& rRoot ) :
 diff --git a/sc/source/filter/oox/condformatbuffer.cxx b/sc/source/filter/oox/condformatbuffer.cxx
-index 955b304..9ffcf51 100644
+index 1d0dd13fd773..aa8fbbaa4d96 100644
 --- a/sc/source/filter/oox/condformatbuffer.cxx
 +++ b/sc/source/filter/oox/condformatbuffer.cxx
-@@ -882,11 +882,13 @@ void CondFormatRule::finalizeImport()
+@@ -874,11 +874,13 @@ void CondFormatRule::finalizeImport()
          {
              pTokenArray2.reset(new ScTokenArray());
              ScTokenConversion::ConvertToTokenArray( rDoc, *pTokenArray2.get(), maModel.maFormulas[ 1 ] );
@@ -786,7 +801,7 @@ index 955b304..9ffcf51 100644
                                              &aTokenArray, pTokenArray2.get(), &rDoc, aPos, aStyleName);
          mpFormat->AddEntry(pNewEntry);
 diff --git a/sc/source/filter/oox/defnamesbuffer.cxx b/sc/source/filter/oox/defnamesbuffer.cxx
-index fa2a0cf..c4cb011 100644
+index 79457ab57e5f..a1d10906c687 100644
 --- a/sc/source/filter/oox/defnamesbuffer.cxx
 +++ b/sc/source/filter/oox/defnamesbuffer.cxx
 @@ -38,6 +38,7 @@
@@ -797,19 +812,19 @@ index fa2a0cf..c4cb011 100644
  
  namespace oox {
  namespace xls {
-@@ -392,6 +393,7 @@ std::unique_ptr<ScTokenArray> DefinedName::getScTokens()
+@@ -334,6 +335,7 @@ std::unique_ptr<ScTokenArray> DefinedName::getScTokens(
      // after, a resulting error must be reset.
-     sal_uInt16 nErr = pArray->GetCodeError();
+     FormulaError nErr = pArray->GetCodeError();
      aCompiler.CompileTokenArray();
 +    getScDocument().CheckLinkFormulaNeedingCheck( *pArray);
      pArray->DelRPN();
      pArray->SetCodeError(nErr);
  
 diff --git a/sc/source/filter/oox/formulabuffer.cxx b/sc/source/filter/oox/formulabuffer.cxx
-index 189017d..2d20e9d 100644
+index 003d0b96769b..bfa229292775 100644
 --- a/sc/source/filter/oox/formulabuffer.cxx
 +++ b/sc/source/filter/oox/formulabuffer.cxx
-@@ -229,6 +229,10 @@ void applyCellFormulas(
+@@ -223,6 +223,10 @@ void applyCellFormulas(
              continue;
  
          aCompiler.CompileTokenArray(); // Generate RPN tokens.
@@ -821,10 +836,10 @@ index 189017d..2d20e9d 100644
          rDoc.setFormulaCell(aPos, pCell);
          rCache.store(aPos, pCell);
 diff --git a/sc/source/ui/docshell/docsh4.cxx b/sc/source/ui/docshell/docsh4.cxx
-index 9fcf549..2645c7f 100644
+index 81dbf194d0c7..a2b1b11ee646 100644
 --- a/sc/source/ui/docshell/docsh4.cxx
 +++ b/sc/source/ui/docshell/docsh4.cxx
-@@ -455,7 +455,7 @@ void ScDocShell::Execute( SfxRequest& rReq )
+@@ -450,7 +450,7 @@ void ScDocShell::Execute( SfxRequest& rReq )
                      ReloadTabLinks();
                      aDocument.UpdateExternalRefLinks(GetActiveDialogParent());
  
@@ -833,7 +848,7 @@ index 9fcf549..2645c7f 100644
  
                      if (bAnyDde)
                      {
-@@ -477,6 +477,8 @@ void ScDocShell::Execute( SfxRequest& rReq )
+@@ -472,6 +472,8 @@ void ScDocShell::Execute( SfxRequest& rReq )
                      rEmbeddedObjectContainer.setUserAllowsLinkUpdate(false);
                      rReq.Ignore();
                  }
@@ -843,7 +858,7 @@ index 9fcf549..2645c7f 100644
              break;
  
 diff --git a/sc/source/ui/docshell/documentlinkmgr.cxx b/sc/source/ui/docshell/documentlinkmgr.cxx
-index 8e5a5c3..ae8984b 100644
+index 520b8542afc0..b8a9df65cb6b 100644
 --- a/sc/source/ui/docshell/documentlinkmgr.cxx
 +++ b/sc/source/ui/docshell/documentlinkmgr.cxx
 @@ -20,6 +20,7 @@
@@ -905,10 +920,10 @@ index 8e5a5c3..ae8984b 100644
          if (!pDdeLink)
              continue;
 diff --git a/sc/source/ui/view/tabvwsh4.cxx b/sc/source/ui/view/tabvwsh4.cxx
-index ff3a5a1..c7209c1 100644
+index e8f4491ae26e..17fb575a162f 100644
 --- a/sc/source/ui/view/tabvwsh4.cxx
 +++ b/sc/source/ui/view/tabvwsh4.cxx
-@@ -1584,7 +1584,7 @@ void ScTabViewShell::Construct( TriState nForceDesignMode )
+@@ -1575,7 +1575,7 @@ void ScTabViewShell::Construct( TriState nForceDesignMode )
              if (!bLink)
              {
                  const sc::DocumentLinkManager& rMgr = rDoc.GetDocLinkManager();
