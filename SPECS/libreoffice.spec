@@ -57,7 +57,7 @@ Summary:        Free Software Productivity Suite
 Name:           libreoffice
 Epoch:          1
 Version:        %{libo_version}.1
-Release:        10%{?libo_prerelease}%{?dist}
+Release:        19%{?libo_prerelease}%{?dist}
 License:        (MPLv1.1 or LGPLv3+) and LGPLv3 and LGPLv2+ and BSD and (MPLv1.1 or GPLv2 or LGPLv2 or Netscape) and Public Domain and ASL 2.0 and Artistic and MPLv2.0 and CC0
 URL:            http://www.libreoffice.org/
 
@@ -268,10 +268,23 @@ Patch38: 0001-rhbz-1527945-segv-on-failed-open-of-password-protect.patch
 Patch39: 0001-Resolves-rhbz-1535541-fdo-88004-mimetypes-are-.macro.patch
 Patch40: 0001-rhbz-1541486-Fix-localized-ness-of-ooSetupFactoryUIN.patch
 Patch41: 0001-limit-WEBSERVICE-to-http-s-protocols.patch
+Patch42: 0001-ofz-5747-short-sal_Int32-like-in-StgDataStrm.patch
+Patch43: 0001-ofz-6173-check-index-before-use.patch
+Patch44: 0001-Resolves-rhbz-1546997-search-not-found-at-0-0-when-w.patch
+Patch45: 0001-Related-tdf-100925-background-not-getting-set-under-.patch
+Patch46: 0001-tdf-95843-Wait-for-fire_glxtest_process-also-in-head.patch
+Patch47: 0001-set-Referer-on-link-mediadescriptor.patch
+Patch48: 0001-rhbz-1589029-impress-not-showing-text-highlight-in-p.patch
+Patch49: 0001-Resolves-rhbz-1610692-rectangles-ctor-takes-topleft-.patch
+Patch50: 0001-tdf-106577-cairo_mask-pattern-affects-more-surface-t.patch
+Patch51: 0001-Related-tdf-106577-extend-damage-rect-a-little-for-T.patch
+Patch52: 0001-Resolves-rhbz-1614419-crash-in-pptx-nss-usage-under-.patch
+Patch53: 0001-rhbz-1614419-use-workaround-for-PK11_ImportSymKey-fa.patch
 
 %if 0%{?rhel}
 # not upstreamed
 Patch500: 0001-disable-libe-book-support.patch
+Patch501: 0001-Resolves-rhbz-1545262-Workaround-for-spurious-ppc64l.patch
 %endif
 
 %define instdir %{_libdir}
@@ -2337,6 +2350,34 @@ done
 %{_includedir}/LibreOfficeKit
 
 %changelog
+* Fri Aug 10 2018 Caolán McNamara <caolanm@redhat.com> - 1:5.3.6.1-19
+- Resolves: rhbz#1614419 detect PK11_ImportSymKey failure under FIPS
+
+* Fri Aug 03 2018 Caolán McNamara <caolanm@redhat.com> - 1:5.3.6.1-18
+- Resolves: rhbz#1610904 draw glitches in drag cursor
+
+* Wed Aug 01 2018 Stephan Bergmann <sbergman@redhat.com> - 1:5.3.6.1-17
+- Resolves: rhbz#1545262 Workaround for spurious ppc64le automated testing crash
+- Resolves: rhbz#1610692 silence console warnings from print dialog
+
+* Mon Jun 11 2018 Caolán McNamara <caolanm@redhat.com> - 1:5.3.6.1-16
+- Resolves: rhbz#1589029 impress not showing text-highlight in presentation mode
+
+* Wed May 09 2018 Caolán McNamara <caolanm@redhat.com> - 1:5.3.6.1-15
+- Resolves: rhbz#1575826 CVE-2018-10583
+
+* Thu Apr 26 2018 Caolán McNamara <caolanm@redhat.com> - 1:5.3.6.1-14
+- Resolves: rhbz#1568579 zombie when run in daemon mode
+
+* Wed Apr 25 2018 Caolán McNamara <caolanm@redhat.com> - 1:5.3.6.1-13
+- Resolves: rhbz#1388764 in calc old text shown underneath new text sometimes
+
+* Wed Apr 25 2018 Caolán McNamara <caolanm@redhat.com> - 1:5.3.6.1-12
+- Resolves: rhbz#1546997 'search not found' misplaced
+
+* Mon Apr 23 2018 Caolán McNamara <caolanm@redhat.com> - 1:5.3.6.1-11
+- Resolves: rhbz#1570487 rhbz#1570491 CVE-2018-10119 CVE-2018-10120
+
 * Fri Feb 16 2018 Stephan Bergmann <sbergman@redhat.com> - 1:5.3.6.1-10
 - Resolves: rhbz#1545629 libreoffice-debuginfo doesn't contain debug info
 
