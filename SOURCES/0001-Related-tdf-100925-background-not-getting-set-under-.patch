@@ -1,0 +1,44 @@
+From dd53132119ca8640eea82bfaf26c85f4542ce8c2 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Caol=C3=A1n=20McNamara?= <caolanm@redhat.com>
+Date: Thu, 12 Apr 2018 14:53:20 +0100
+Subject: [PATCH] Related: tdf#100925 background not getting set under X
+ sometimes
+
+not sure why this is the case, but it is reminiscent of rhbz#1283420 which
+results in missing glyphs in some circumstances
+X11CairoTextRender::getCairoContext has a hack in it for that problem, whic
+forces a read from the underlying X Drawable before writing to it which seems
+to have the effect of syncing it up.
+
+So, just before drawing the bg, draw a glyph on it to get it synced, and then
+overwrite it.
+
+Change-Id: I2ffff7e8e989b91821869d8b75a59728ac513d1b
+Reviewed-on: https://gerrit.libreoffice.org/52819
+Tested-by: Jenkins <ci@libreoffice.org>
+Reviewed-by: Eike Rathke <erack@redhat.com>
+---
+ sc/source/ui/view/gridwin4.cxx | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/sc/source/ui/view/gridwin4.cxx b/sc/source/ui/view/gridwin4.cxx
+index cc8b0ee..ba3622d 100644
+--- a/sc/source/ui/view/gridwin4.cxx
++++ b/sc/source/ui/view/gridwin4.cxx
+@@ -1038,7 +1038,12 @@ void ScGridWindow::DrawContent(OutputDevice &rDevice, const ScTableInfo& rTableI
+         }
+ 
+         // paint the background
+-        rDevice.DrawRect(rDevice.PixelToLogic(aBackground));
++        Rectangle aLogicRect(rDevice.PixelToLogic(aBackground));
++        //tdf#100925, rhbz#1283420, Draw some text here, to get
++        //X11CairoTextRender::getCairoContext called, so that the forced read
++        //from the underlying X Drawable gets it to sync.
++        rDevice.DrawText(aLogicRect.BottomLeft(), " ");
++        rDevice.DrawRect(aLogicRect);
+ 
+         // paint the editeng text
+         Rectangle aEditRect(Point(nScrX, nScrY), Size(aOutputData.GetScrW(), aOutputData.GetScrH()));
+-- 
+2.14.3
+
