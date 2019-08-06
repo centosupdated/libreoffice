@@ -57,7 +57,7 @@ Summary:        Free Software Productivity Suite
 Name:           libreoffice
 Epoch:          1
 Version:        %{libo_version}.1
-Release:        19%{?libo_prerelease}%{?dist}
+Release:        21%{?libo_prerelease}%{?dist}
 License:        (MPLv1.1 or LGPLv3+) and LGPLv3 and LGPLv2+ and BSD and (MPLv1.1 or GPLv2 or LGPLv2 or Netscape) and Public Domain and ASL 2.0 and Artistic and MPLv2.0 and CC0
 URL:            http://www.libreoffice.org/
 
@@ -280,6 +280,7 @@ Patch50: 0001-tdf-106577-cairo_mask-pattern-affects-more-surface-t.patch
 Patch51: 0001-Related-tdf-106577-extend-damage-rect-a-little-for-T.patch
 Patch52: 0001-Resolves-rhbz-1614419-crash-in-pptx-nss-usage-under-.patch
 Patch53: 0001-rhbz-1614419-use-workaround-for-PK11_ImportSymKey-fa.patch
+Patch54: 0001-keep-pyuno-script-processing-below-base-uri.patch
 
 %if 0%{?rhel}
 # not upstreamed
@@ -719,8 +720,6 @@ A plug-in for LibreOffice that enables integration into the KDE desktop environm
 
 %package -n libreofficekit
 Summary: A library providing access to LibreOffice functionality
-Requires: %{name}-core%{?_isa} = %{epoch}:%{version}-%{release}
-Requires: %{name}-filters%{?_isa} = %{epoch}:%{version}-%{release}
 License: MPLv2.0
 
 %description -n libreofficekit
@@ -2350,6 +2349,12 @@ done
 %{_includedir}/LibreOfficeKit
 
 %changelog
+* Thu Feb 21 2019 Caolán McNamara <caolanm@redhat.com> - 1:5.3.6.1-21
+- Resolves: rhbz#1066844 drop libreofficekit requires
+
+* Mon Feb 04 2019 Caolán McNamara <caolanm@redhat.com> - 1:5.3.6.1-20
+- Resolves: rhbz#1672003 CVE-2018-16858
+
 * Fri Aug 10 2018 Caolán McNamara <caolanm@redhat.com> - 1:5.3.6.1-19
 - Resolves: rhbz#1614419 detect PK11_ImportSymKey failure under FIPS
 
