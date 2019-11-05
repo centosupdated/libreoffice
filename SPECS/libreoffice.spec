@@ -64,7 +64,7 @@ Summary:        Free Software Productivity Suite
 Name:           libreoffice
 Epoch:          1
 Version:        %{libo_version}.1
-Release:        13%{?libo_prerelease}%{?dist}
+Release:        19%{?libo_prerelease}%{?dist}
 License:        (MPLv1.1 or LGPLv3+) and LGPLv3 and LGPLv2+ and BSD and (MPLv1.1 or GPLv2 or LGPLv2 or Netscape) and Public Domain and ASL 2.0 and MPLv2.0 and CC0
 URL:            http://www.libreoffice.org/
 
@@ -79,15 +79,19 @@ Source7:        http://dev-www.libreoffice.org/extern/185d60944ea767075d27247c31
 Source8:        libreoffice-multiliblauncher.sh
 
 Source9:        %{external_url}/a7983f859eafb2677d7ff386a023bc40-xsltml_2.1.2.zip
+%if 0%{?fedora}
 Source10:       %{external_url}/798b2ffdc8bcfe7bca2cf92b62caf685-rhino1_5R5.zip
 Source11:       %{external_url}/35c94d2df8893241173de1d16b6034c0-swingExSrc.zip
+%endif
 #Unfortunately later versions of hsqldb changed the file format, so if we use a later version we loose
 #backwards compatability.
 Source12:       %{external_url}/17410483b5b5f267aa18b7e00b65e6e0-hsqldb_1_8_0.zip
 %global bundling_options %{?bundling_options} --without-system-hsqldb
 
 Provides: bundled(hsqldb) = 1.8.0
+%if 0%{?fedora}
 Provides: bundled(rhino) = 1.5
+%endif
 Provides: bundled(xsltml) = 2.1.2
 
 # symbolic icons
@@ -292,6 +296,8 @@ Patch20: 0005-rhbz-1618703-Allow-to-use-OpenSSL-as-backend-for-rtl.patch
 Patch21: 0001-Resolves-rhbz-1647507-try-inputted-password-as-both-.patch
 Patch22: 0001-tdf-121203-DOCX-import-fix-loss-of-free-form-text-in.patch
 Patch23: 0001-keep-pyuno-script-processing-below-base-uri.patch
+Patch24: 0001-rhbz-1691287-tdf-53029-ui-prompt-for-printer-authent.patch
+Patch25: 0001-Resolves-rhbz-1715109-add-All-files-to-the-graphic-i.patch
 
 %if 0%{?rhel}
 # not upstreamed
@@ -360,6 +366,10 @@ Requires: java-headless >= 1:1.6
 Obsoletes: libreoffice-headless < 1:4.4.0.0
 Provides: libreoffice-headless = %{epoch}:%{version}-%{release}
 Provides: libreoffice-headless%{?_isa} = %{epoch}:%{version}-%{release}
+%if 0%{?rhel}
+Obsoletes: libreoffice-bsh < 1:6.0.6.2
+Obsoletes: libreoffice-rhino < 1:6.0.6.2
+%endif
 
 %description core
 The shared core libraries and support files for LibreOffice.
@@ -389,6 +399,7 @@ Requires: %{name}-ure%{?_isa} = %{epoch}:%{version}-%{release}
 GUI database front-end for LibreOffice. Allows creation and management of 
 databases through a GUI.
 
+%if 0%{?fedora}
 %package bsh
 Summary: BeanShell support for LibreOffice
 Requires: bsh
@@ -396,6 +407,14 @@ Requires: %{name}-core%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description bsh
 Support BeanShell scripts in LibreOffice.
+
+%package rhino
+Summary: JavaScript support for LibreOffice
+Requires: %{name}-core%{?_isa} = %{epoch}:%{version}-%{release}
+
+%description rhino
+Support JavaScript scripts in LibreOffice.
+%endif
 
 %package officebean
 Summary: JavaBean for LibreOffice Components
@@ -414,13 +433,6 @@ BuildArch: noarch
 
 %description officebean-common
 Arch-independent part of %{name}-officebean.
-
-%package rhino
-Summary: JavaScript support for LibreOffice
-Requires: %{name}-core%{?_isa} = %{epoch}:%{version}-%{release}
-
-%description rhino
-Support JavaScript scripts in LibreOffice.
 
 %package wiki-publisher
 Summary: Create Wiki articles on MediaWiki servers with LibreOffice
@@ -1071,7 +1083,7 @@ export CFLAGS=$ARCH_FLAGS
 export CXXFLAGS=$ARCH_FLAGS
 
 %if 0%{?rhel}
-%define distrooptions --disable-eot --enable-python=system --with-system-ucpp
+%define distrooptions --disable-eot --enable-python=system --with-system-ucpp --disable-scripting-beanshell --disable-scripting-javascript
 %else # fedora
 %define distrooptions --enable-eot --enable-kde4 --with-system-ucpp
 %endif
@@ -1894,6 +1906,7 @@ update-desktop-database %{_datadir}/applications &> /dev/null || :
 update-desktop-database %{_datadir}/applications &> /dev/null || :
 %endif
 
+%if 0%{?fedora}
 %files bsh
 %{baseinstdir}/program/classes/ScriptProviderForBeanShell.jar
 %{baseinstdir}/program/services/scriptproviderforbeanshell.rdb
@@ -1904,6 +1917,7 @@ update-desktop-database %{_datadir}/applications &> /dev/null || :
 %{baseinstdir}/program/classes/ScriptProviderForJavaScript.jar
 %{baseinstdir}/program/services/scriptproviderforjavascript.rdb
 %{baseinstdir}/share/Scripts/javascript
+%endif
 
 %files wiki-publisher
 %docdir %{baseinstdir}/share/extensions/wiki-publisher/license
@@ -2316,6 +2330,25 @@ done
 %{_includedir}/LibreOfficeKit
 
 %changelog
+* Mon Aug 19 2019 Caolán McNamara <caolanm@redhat.com> - 1:6.0.6.1-19
+- Related: rhbz#1691287 escape backslashes etc in username
+
+* Tue Aug 13 2019 Caolán McNamara <caolanm@redhat.com> - 1:6.0.6.1-18
+- Resolves: rhbz#1691287 improve prompt for auth-info-required
+
+* Fri Jun 28 2019 Marek Kasik <mkasik@redhat.com> - 1:6.0.6.1-17
+- Rebuild due to soname bump in poppler-0.66.0-21
+- Resolves: #1715842
+
+* Tue Jun 04 2019 Caolán McNamara <caolanm@redhat.com> - 1:6.0.6.1-16
+- Resolves: rhbz#1715109 add 'All files' to the graphic filter list
+
+* Fri Apr 26 2019 Caolán McNamara <caolanm@redhat.com> - 1:6.0.6.1-15
+- Resolves: rhbz#1703375 disable bsh and rhino for rhel
+
+* Fri Mar 29 2019 Caolán McNamara <caolanm@redhat.com> - 1:6.0.6.1-14
+- Resolves: rhbz#1691287 prompt for auth-info-required
+
 * Fri Feb 08 2019 Caolán McNamara <caolanm@redhat.com> - 1:6.0.6.1-13
 - Related: rhbz#1672004 fix serbian/swedish autocorr rpm upgrade
 
