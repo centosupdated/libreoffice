@@ -64,7 +64,7 @@ Summary:        Free Software Productivity Suite
 Name:           libreoffice
 Epoch:          1
 Version:        %{libo_version}.1
-Release:        16%{?libo_prerelease}%{?dist}
+Release:        20%{?libo_prerelease}%{?dist}
 License:        (MPLv1.1 or LGPLv3+) and LGPLv3 and LGPLv2+ and BSD and (MPLv1.1 or GPLv2 or LGPLv2 or Netscape) and Public Domain and ASL 2.0 and MPLv2.0 and CC0
 URL:            http://www.libreoffice.org/
 
@@ -298,6 +298,15 @@ Patch22: 0001-tdf-121203-DOCX-import-fix-loss-of-free-form-text-in.patch
 Patch23: 0001-keep-pyuno-script-processing-below-base-uri.patch
 Patch24: 0001-rhbz-1691287-tdf-53029-ui-prompt-for-printer-authent.patch
 Patch25: 0001-Resolves-rhbz-1715109-add-All-files-to-the-graphic-i.patch
+Patch26: CVE-2019-9848.patch
+Patch27: CVE-2019-9849.patch
+Patch28: CVE-2019-9850.patch
+Patch29: CVE-2019-9851.patch
+Patch30: CVE-2019-9852.patch
+Patch31: CVE-2019-9853.patch
+Patch32: CVE-2019-9854.patch
+Patch33: CVE-2019-9855.patch
+Patch34: 0001-Make-Noto-Color-Emoji-font-work-on-Linux.patch
 
 %if 0%{?rhel}
 # not upstreamed
@@ -2330,6 +2339,20 @@ done
 %{_includedir}/LibreOfficeKit
 
 %changelog
+* Mon Oct 14 2019 Caolán McNamara <caolanm@redhat.com> - 1:6.0.6.1-20
+- Resolves: rhbz#1743958 CVE-2019-9849, etc.
+- Resolves: rhbz#1648281 Junk character gets added when some emojis are inserted
+
+* Mon Aug 19 2019 Caolán McNamara <caolanm@redhat.com> - 1:6.0.6.1-19
+- Related: rhbz#1691287 escape backslashes etc in username
+
+* Tue Aug 13 2019 Caolán McNamara <caolanm@redhat.com> - 1:6.0.6.1-18
+- Resolves: rhbz#1691287 improve prompt for auth-info-required
+
+* Fri Jun 28 2019 Marek Kasik <mkasik@redhat.com> - 1:6.0.6.1-17
+- Rebuild due to soname bump in poppler-0.66.0-21
+- Resolves: #1715842
+
 * Tue Jun 04 2019 Caolán McNamara <caolanm@redhat.com> - 1:6.0.6.1-16
 - Resolves: rhbz#1715109 add 'All files' to the graphic filter list
 

@@ -1,4 +1,4 @@
-From f1df94c1415302792d31ce4b6e28b7eb93d769fd Mon Sep 17 00:00:00 2001
+From e2a12e931018f04b8aba1644ac22b8f1e57a0d0d Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Caol=C3=A1n=20McNamara?= <caolanm@redhat.com>
 Date: Tue, 26 Mar 2019 12:09:03 +0000
 Subject: [PATCH] rhbz#1691287 tdf#53029 ui prompt for printer authentication
@@ -6,11 +6,21 @@ Subject: [PATCH] rhbz#1691287 tdf#53029 ui prompt for printer authentication
 refactor and reuse existing dialog to add potential domain entry
 
 Change-Id: Ib884931f8ccc62aad9b3e92ecf93d1da7ffe607b
+
+Related: rhbz#1691287 fill in default domain and username
+
+and grab focus to first entry entry
+
+Change-Id: Icb50766948c77072eaab9faf89436c6ecbb49ecc
+
+Related: tdf#53029 escape backslash in username for 'domain\username'
+
+Change-Id: I645623886396b55ccea273bfd697cf319b53f506
 ---
  vcl/inc/printerinfomanager.hxx        |   2 +
  vcl/uiconfig/ui/cupspassworddialog.ui |  34 +++-
- vcl/unx/generic/printer/cupsmgr.cxx   | 221 ++++++++++++++++++--------
- 3 files changed, 183 insertions(+), 74 deletions(-)
+ vcl/unx/generic/printer/cupsmgr.cxx   | 259 +++++++++++++++++++-------
+ 3 files changed, 221 insertions(+), 74 deletions(-)
 
 diff --git a/vcl/inc/printerinfomanager.hxx b/vcl/inc/printerinfomanager.hxx
 index 7691fbeebc6c..4c225a22f91e 100644
@@ -95,7 +105,7 @@ index f4fb757209bb..2c17d1397c3e 100644
              </child>
            </object>
 diff --git a/vcl/unx/generic/printer/cupsmgr.cxx b/vcl/unx/generic/printer/cupsmgr.cxx
-index 328e9246e9f5..c872bde70dcf 100644
+index 328e9246e9f5..0f5a647f92a6 100644
 --- a/vcl/unx/generic/printer/cupsmgr.cxx
 +++ b/vcl/unx/generic/printer/cupsmgr.cxx
 @@ -319,6 +319,8 @@ void CUPSManager::initialize()
@@ -107,7 +117,7 @@ index 328e9246e9f5..c872bde70dcf 100644
          }
  
          OUStringBuffer aBuf( 256 );
-@@ -617,6 +619,106 @@ void CUPSManager::getOptionsFromDocumentSetup( const JobData& rJob, bool bBanner
+@@ -617,6 +619,143 @@ void CUPSManager::getOptionsFromDocumentSetup( const JobData& rJob, bool bBanner
      }
  }
  
@@ -167,6 +177,7 @@ index 328e9246e9f5..c872bde70dcf 100644
 +    {
 +        get(m_xText, "text");
 +        get(m_xDomainLabel, "label3");
++        get(m_xDomainEdit, "domain");
 +        get(m_xUserLabel, "label1");
 +        get(m_xUserEdit, "user");
 +        get(m_xPassLabel, "label2");
@@ -175,7 +186,14 @@ index 328e9246e9f5..c872bde70dcf 100644
 +        OUString aText(m_xText->GetText());
 +        aText = aText.replaceFirst("%s", OStringToOUString(rServer, osl_getThreadTextEncoding()));
 +        m_xText->SetText(aText);
-+        m_xUserEdit->SetText(OStringToOUString(rUserName, osl_getThreadTextEncoding()));
++        m_xDomainEdit->SetText("WORKGROUP");
++        if (rUserName.isEmpty())
++            m_xUserEdit->GrabFocus();
++        else
++        {
++            m_xUserEdit->SetText(OStringToOUString(rUserName, osl_getThreadTextEncoding()));
++            m_xPassEdit->GrabFocus();
++        }
 +    }
 +
 +    RTSPWDialog::~RTSPWDialog()
@@ -211,10 +229,39 @@ index 328e9246e9f5..c872bde70dcf 100644
 +    }
 +}
 +
++namespace
++{
++    OString EscapeCupsOption(const OString& rIn)
++    {
++        OStringBuffer sRet;
++        sal_Int32 nLen = rIn.getLength();
++        for (sal_Int32 i = 0; i < nLen; ++i)
++        {
++            switch(rIn[i])
++            {
++                case '\\':
++                case '\'':
++                case '\"':
++                case ',':
++                case ' ':
++                case '\f':
++                case '\n':
++                case '\r':
++                case '\t':
++                case '\v':
++                    sRet.append('\\');
++                    break;
++            }
++            sRet.append(rIn[i]);
++        }
++        return sRet.makeStringAndClear();
++    }
++}
++
  bool CUPSManager::endSpool( const OUString& rPrintername, const OUString& rJobTitle, FILE* pFile, const JobData& rDocumentJobData, bool bBanner, const OUString& rFaxNumber )
  {
      SAL_INFO( "vcl.unx.print", "endSpool: " << rPrintername << "," << rJobTitle << " copy count = " << rDocumentJobData.m_nCopies );
-@@ -642,7 +744,55 @@ bool CUPSManager::endSpool( const OUString& rPrintername, const OUString& rJobTi
+@@ -642,7 +781,56 @@ bool CUPSManager::endSpool( const OUString& rPrintername, const OUString& rJobTi
          // setup cups options
          int nNumOptions = 0;
          cups_option_t* pOptions = nullptr;
@@ -242,27 +289,28 @@ index 328e9246e9f5..c872bde70dcf 100644
 +            if (bDomain || bUser || bPass)
 +            {
 +                OString sPrinterName(OUStringToOString(rPrintername, RTL_TEXTENCODING_UTF8));
-+                RTSPWDialog aDialog(nullptr, sPrinterName, "");
-+                aDialog.SetDomainVisible(bDomain);
-+                aDialog.SetUserVisible(bUser);
-+                aDialog.SetPassVisible(bPass);
++                OString sUser = cupsUser();
++                ScopedVclPtrInstance<RTSPWDialog> aDialog(nullptr, sPrinterName, sUser);
++                aDialog->SetDomainVisible(bDomain);
++                aDialog->SetUserVisible(bUser);
++                aDialog->SetPassVisible(bPass);
 +
-+                if (aDialog.Execute() == RET_OK)
++                if (aDialog->Execute() == RET_OK)
 +                {
 +                    OString sAuth;
 +                    if (bDomain)
-+                        sAuth = aDialog.getDomain().replaceAll(",", "\\,");
++                        sAuth = EscapeCupsOption(aDialog->getDomain());
 +                    if (bUser)
 +                    {
-+                        if (!sAuth.isEmpty())
++                        if (bDomain)
 +                            sAuth += ",";
-+                        sAuth += aDialog.getUserName().replaceAll(",", "\\,");
++                        sAuth += EscapeCupsOption(aDialog->getUserName());
 +                    }
 +                    if (bPass)
 +                    {
-+                        if (!sAuth.isEmpty())
++                        if (bUser || bDomain)
 +                            sAuth += ",";
-+                        sAuth += aDialog.getPassword().replaceAll(",", "\\,");
++                        sAuth += EscapeCupsOption(aDialog->getPassword());
 +                    }
 +                    nNumOptions = cupsAddOption("auth-info", sAuth.getStr(), nNumOptions, &pOptions);
 +                }
@@ -271,7 +319,7 @@ index 328e9246e9f5..c872bde70dcf 100644
  
          OString sJobName(OUStringToOString(rJobTitle, aEnc));
  
-@@ -825,75 +975,6 @@ bool CUPSManager::writePrinterConfig()
+@@ -825,75 +1013,6 @@ bool CUPSManager::writePrinterConfig()
      return PrinterInfoManager::writePrinterConfig();
  }
  
