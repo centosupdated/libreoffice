@@ -57,7 +57,7 @@ Summary:        Free Software Productivity Suite
 Name:           libreoffice
 Epoch:          1
 Version:        %{libo_version}.1
-Release:        21%{?libo_prerelease}%{?dist}
+Release:        24%{?libo_prerelease}%{?dist}
 License:        (MPLv1.1 or LGPLv3+) and LGPLv3 and LGPLv2+ and BSD and (MPLv1.1 or GPLv2 or LGPLv2 or Netscape) and Public Domain and ASL 2.0 and Artistic and MPLv2.0 and CC0
 URL:            http://www.libreoffice.org/
 
@@ -281,6 +281,15 @@ Patch51: 0001-Related-tdf-106577-extend-damage-rect-a-little-for-T.patch
 Patch52: 0001-Resolves-rhbz-1614419-crash-in-pptx-nss-usage-under-.patch
 Patch53: 0001-rhbz-1614419-use-workaround-for-PK11_ImportSymKey-fa.patch
 Patch54: 0001-keep-pyuno-script-processing-below-base-uri.patch
+Patch55: CVE-2019-9848.patch
+Patch56: CVE-2019-9849.patch
+Patch57: CVE-2019-9850.patch
+Patch58: CVE-2019-9851.patch
+Patch59: CVE-2019-9852.patch
+Patch60: CVE-2019-9853.patch
+Patch61: CVE-2019-9854.patch
+Patch62: CVE-2019-9855.patch
+Patch63: 0001-rhbz-1728763-bg-of-blocks-is-black.patch
 
 %if 0%{?rhel}
 # not upstreamed
@@ -1490,12 +1499,6 @@ for jar in %{buildroot}%{baseinstdir}/program/classes/*.jar; do
     esac
 done
 
-%check
-unset WITH_LANG
-# work around flawed accessibility check
-export JFW_PLUGIN_DO_NOT_CHECK_ACCESSIBILITY="1"
-export OOO_TEST_SOFFICE=path:%{buildroot}%{baseinstdir}/program/soffice
-# timeout -k 2m 2h make smoketest.subsequentcheck
 # we don't need this anymore
 rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 
@@ -2349,6 +2352,16 @@ done
 %{_includedir}/LibreOfficeKit
 
 %changelog
+* Tue Oct 29 2019 Caolán McNamara <caolanm@redhat.com> - 1:5.3.6.1-24
+- Resolves: rhbz#1728763 bg of blocks is black
+
+* Mon Sep 09 2019 Caolán McNamara <caolanm@redhat.com> - 1:5.3.6.1-23
+- Resolves: rhbz#1601372 libreoffice fails to build with --nocheck
+
+* Fri Sep 06 2019 Caolán McNamara <caolanm@redhat.com> - 1:5.3.6.1-22
+- Resolves: rhbz#1743962 CVE-2019-9848
+- Resolves: rhbz#1743954 CVE-2019-9849
+
 * Thu Feb 21 2019 Caolán McNamara <caolanm@redhat.com> - 1:5.3.6.1-21
 - Resolves: rhbz#1066844 drop libreofficekit requires
 
