@@ -54,7 +54,7 @@ Summary:        Free Software Productivity Suite
 Name:           libreoffice
 Epoch:          1
 Version:        %{libo_version}.2
-Release:        1%{?libo_prerelease}%{?dist}
+Release:        2%{?libo_prerelease}%{?dist}
 License:        (MPLv1.1 or LGPLv3+) and LGPLv3 and LGPLv2+ and BSD and (MPLv1.1 or GPLv2 or LGPLv2 or Netscape) and Public Domain and ASL 2.0 and MPLv2.0 and CC0
 URL:            http://www.libreoffice.org/
 
@@ -246,6 +246,11 @@ Patch6: 0001-AppendInfoBar-can-return-null.patch
 Patch7: 0001-General-Internet-Error-dialog-appearing-on-gio-mount.patch
 Patch8: 0001-rhbz-1820868-deref-of-null-xLayoutManager.patch
 Patch9: 0001-Resolves-tdf-132288-don-t-merge-adjacent-properties-.patch
+Patch10: 0001-tdf-131069-always-produce-utf-8-from-gettext.patch
+Patch11: 0001-Keep-order-of-GDK-input-events-intact.patch
+Patch12: 0001-Resolves-tdf-133411-drop-CONTENT_FLOWS_TO-from-dialo.patch
+Patch13: 0001-limit-forms-to-http-s.patch
+Patch14: 0001-use-the-LinkManager-persist-to-determine-the-Referer.patch
 
 %if 0%{?rhel}
 # not upstreamed
@@ -2148,6 +2153,9 @@ done
 %{_includedir}/LibreOfficeKit
 
 %changelog
+* Tue Jun 02 2020 Caolán McNamara <caolanm@redhat.com> - 1:6.3.6.2-2
+- Resolves: rhbz#1841907 always produce utf-8 from gettext
+
 * Tue Apr 28 2020 Caolán McNamara <caolanm@redhat.com> - 1:6.3.6.2-1
 - rhbz#1796893 latest stable release
 
