@@ -1,0 +1,40 @@
+From ac68d29966f78ac8799f31f13578e4843a49043f Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Caol=C3=A1n=20McNamara?= <caolanm@redhat.com>
+Date: Tue, 14 Apr 2020 13:46:44 +0100
+Subject: [PATCH] "General Internet Error" dialog appearing on gio mount
+
+we get a GError of G_IO_ERROR_FAILED_HANDLED which is documented
+as "Operation failed and a helper program has already interacted with the user.
+Do not display any error dialog." PENDING seems to describe this state
+better than a generic error case and results in no error dialog.
+
+Change-Id: Iee382e49edaa0a734526659971e0339991e2c03e
+---
+ ucb/source/ucp/gio/gio_content.cxx | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/ucb/source/ucp/gio/gio_content.cxx b/ucb/source/ucp/gio/gio_content.cxx
+index 77a5c0127ae7..8576713974a8 100644
+--- a/ucb/source/ucp/gio/gio_content.cxx
++++ b/ucb/source/ucp/gio/gio_content.cxx
+@@ -196,6 +196,9 @@ css::uno::Any convertToException(GError *pError, const css::uno::Reference< css:
+                 css::task::InteractionClassification_ERROR, css::ucb::IOErrorCode_NAME_TOO_LONG, aArgs);
+               EXCEPT(aExcept); }
+             break;
++        case G_IO_ERROR_FAILED_HANDLED: /* Operation failed and a helper program
++                                           has already interacted with the user. Do not display any error
++                                           dialog */
+         case G_IO_ERROR_PENDING:
+             { css::ucb::InteractiveAugmentedIOException aExcept(sMessage, rContext,
+                 css::task::InteractionClassification_ERROR, css::ucb::IOErrorCode_PENDING, aArgs);
+@@ -257,7 +260,6 @@ css::uno::Any convertToException(GError *pError, const css::uno::Reference< css:
+         case G_IO_ERROR_NOT_EMPTY:
+         case G_IO_ERROR_NOT_SYMBOLIC_LINK:
+         case G_IO_ERROR_NOT_MOUNTABLE_FILE:
+-        case G_IO_ERROR_FAILED_HANDLED:
+             { css::ucb::InteractiveNetworkGeneralException aExcept(sMessage, rContext,
+                 css::task::InteractionClassification_ERROR);
+               EXCEPT(aExcept);}
+-- 
+2.25.1
+
