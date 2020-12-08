@@ -54,7 +54,7 @@ Summary:        Free Software Productivity Suite
 Name:           libreoffice
 Epoch:          1
 Version:        %{libo_version}.2
-Release:        3%{?libo_prerelease}%{?dist}
+Release:        4%{?libo_prerelease}%{?dist}
 License:        (MPLv1.1 or LGPLv3+) and LGPLv3 and LGPLv2+ and BSD and (MPLv1.1 or GPLv2 or LGPLv2 or Netscape) and Public Domain and ASL 2.0 and MPLv2.0 and CC0
 URL:            http://www.libreoffice.org/
 
@@ -256,6 +256,14 @@ Patch14: 0001-munge-cmis-headers-to-remove-exception-specs.patch
 Patch15: 0001-1.2.25-is-sufficient.patch
 Patch16: 0001-replace-Palatino-Linotype-with-Liberation-Serif.patch
 Patch17: 0001-Revert-tdf-69060-lock-refreshing-font-data-when-load.patch
+Patch18: 0001-Resolves-rhbz-1893846-if-last-close-had-insert-index.patch
+Patch19: 0002-resource-leak.patch
+Patch20: 0003-copy_paste_error-data1-looks-like-a-copy-paste-error.patch
+Patch21: 0004-Fix-use-of-uninitialized-SwFEShell-bTableCopied.patch
+Patch22: 0005-cid-1460969-Uninitialized-scalar-field.patch
+Patch23: 0006-tdf-137897-scRetypePassInputDlg-re-allow-password-re.patch
+Patch24: 0007-tdf-137982-m_xFrame-is-already-disposed.patch
+Patch25: 0008-Resolves-tdf-137215-restore-original-modality-before.patch
 
 %if 0%{?rhel}
 # not upstreamed
@@ -2238,6 +2246,9 @@ done
 %{_includedir}/LibreOfficeKit
 
 %changelog
+* Mon Nov 09 2020 Caolán McNamara <caolanm@redhat.com> - 1:6.4.7.2-4
+- Resolves: rhbz#1889801 rebuild for poppler
+
 * Thu Oct 29 2020 Caolán McNamara <caolanm@redhat.com> - 1:6.4.7.2-3
 - Related: rhbz#1874234 fix upgrade dependency problems
 
