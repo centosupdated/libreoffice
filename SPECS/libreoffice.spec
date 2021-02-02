@@ -57,7 +57,7 @@ Summary:        Free Software Productivity Suite
 Name:           libreoffice
 Epoch:          1
 Version:        %{libo_version}.1
-Release:        24%{?libo_prerelease}%{?dist}
+Release:        25%{?libo_prerelease}%{?dist}
 License:        (MPLv1.1 or LGPLv3+) and LGPLv3 and LGPLv2+ and BSD and (MPLv1.1 or GPLv2 or LGPLv2 or Netscape) and Public Domain and ASL 2.0 and Artistic and MPLv2.0 and CC0
 URL:            http://www.libreoffice.org/
 
@@ -290,6 +290,7 @@ Patch60: CVE-2019-9853.patch
 Patch61: CVE-2019-9854.patch
 Patch62: CVE-2019-9855.patch
 Patch63: 0001-rhbz-1728763-bg-of-blocks-is-black.patch
+Patch64: 0001-Resolves-rhbz-1900004-Support-Red-Hat-Inc.-as-Java-v.patch
 
 %if 0%{?rhel}
 # not upstreamed
@@ -2352,6 +2353,9 @@ done
 %{_includedir}/LibreOfficeKit
 
 %changelog
+* Tue Dec 01 2020 Stephan Bergmann <sbergman@redhat.com> - 1:5.3.6.1-25
+- Resolves: rhbz#1900004 Support Red Hat, Inc. as Java vendor
+
 * Tue Oct 29 2019 Caolán McNamara <caolanm@redhat.com> - 1:5.3.6.1-24
 - Resolves: rhbz#1728763 bg of blocks is black
 
