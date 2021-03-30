@@ -3,7 +3,7 @@
 %global _python_bytecompile_extra 1
 
 # download path contains version without the last (fourth) digit
-%global libo_version 6.3.6
+%global libo_version 6.4.7
 # Should contain .alphaX / .betaX, if this is pre-release (actually
 # pre-RC) version. The pre-release string is part of tarball file names,
 # so we need a way to define it easily at one place.
@@ -54,7 +54,7 @@ Summary:        Free Software Productivity Suite
 Name:           libreoffice
 Epoch:          1
 Version:        %{libo_version}.2
-Release:        2%{?libo_prerelease}%{?dist}
+Release:        5%{?libo_prerelease}%{?dist}
 License:        (MPLv1.1 or LGPLv3+) and LGPLv3 and LGPLv2+ and BSD and (MPLv1.1 or GPLv2 or LGPLv2 or Netscape) and Public Domain and ASL 2.0 and MPLv2.0 and CC0
 URL:            http://www.libreoffice.org/
 
@@ -77,7 +77,7 @@ Source11:       %{external_url}/35c94d2df8893241173de1d16b6034c0-swingExSrc.zip
 #backwards compatability.
 Source12:       %{external_url}/17410483b5b5f267aa18b7e00b65e6e0-hsqldb_1_8_0.zip
 Source13:       %{external_url}/884ed41809687c3e168fc7c19b16585149ff058eca79acbf3ee784f6630704cc-opens___.ttf
-%global bundling_options %{?bundling_options} --without-system-hsqldb --disable-libnumbertext
+%global bundling_options %{?bundling_options} --without-system-hsqldb
 
 Provides: bundled(hsqldb) = 1.8.0
 %if 0%{?fedora}
@@ -140,8 +140,6 @@ BuildRequires: pkgconfig(epoxy)
 BuildRequires: pkgconfig(evolution-data-server-1.2)
 BuildRequires: pkgconfig(expat)
 BuildRequires: pkgconfig(freetype2)
-BuildRequires: pkgconfig(glew) >= 1.10.0
-BuildRequires: pkgconfig(glu)
 BuildRequires: pkgconfig(gobject-introspection-1.0)
 BuildRequires: pkgconfig(gstreamer-1.0)
 BuildRequires: pkgconfig(gstreamer-plugins-base-1.0)
@@ -209,12 +207,15 @@ BuildRequires: pkgconfig(harfbuzz)
 BuildRequires: pkgconfig(libeot)
 BuildRequires: pkgconfig(libepubgen-0.1)
 BuildRequires: pkgconfig(libqxp-0.0)
-BuildRequires: pkgconfig(liborcus-0.14)
-BuildRequires: pkgconfig(mdds-1.4)
+BuildRequires: pkgconfig(liborcus-0.15)
+BuildRequires: pkgconfig(mdds-1.5)
+BuildRequires: libnumbertext-devel
 
 # java stuff
 BuildRequires: ant
+%if 0%{?fedora}
 BuildRequires: bsh
+%endif
 BuildRequires: java-devel
 BuildRequires: junit
 BuildRequires: pentaho-reporting-flow-engine
@@ -237,20 +238,35 @@ Requires: %{name}-emailmerge%{?_isa} = %{epoch}:%{version}-%{release}
 # not upstreamed: upstream wants an automatic restart after a crash; we
 # want a nice abrt report
 Patch0: 0001-don-t-suppress-crashes.patch
+# disable tip-of-the-day dialog by default
 Patch1: 0001-disble-tip-of-the-day-dialog-by-default.patch
+# rhbz#1736810 disable opencl by default again
 Patch2: 0001-Resolves-rhbz-1432468-disable-opencl-by-default.patch
-Patch3: 0001-rhbz-1775767-null-deref.patch
-Patch4: 0001-Adapt-SAL_WARN-to-C-20-deleted-ostream-for-sal_Unico.patch
-Patch5: 0001-rhbz-1810732-crash-assert-inserting-document-with-in.patch
-Patch6: 0001-AppendInfoBar-can-return-null.patch
-Patch7: 0001-General-Internet-Error-dialog-appearing-on-gio-mount.patch
-Patch8: 0001-rhbz-1820868-deref-of-null-xLayoutManager.patch
-Patch9: 0001-Resolves-tdf-132288-don-t-merge-adjacent-properties-.patch
-Patch10: 0001-tdf-131069-always-produce-utf-8-from-gettext.patch
-Patch11: 0001-Keep-order-of-GDK-input-events-intact.patch
-Patch12: 0001-Resolves-tdf-133411-drop-CONTENT_FLOWS_TO-from-dialo.patch
-Patch13: 0001-limit-forms-to-http-s.patch
-Patch14: 0001-use-the-LinkManager-persist-to-determine-the-Referer.patch
+# backported
+Patch3: 0001-replace-boost-bimap-in-sdext-pdfimport.patch
+Patch4: 0001-fix-detecting-qrcodegen.patch
+Patch5: 0001-Flatpak-Add-app-bin-libreoffice-app-libreoffice-prog.patch
+Patch6: 0001-Restructure-solenv-bin-assemble-flatpak.sh.patch
+Patch7: 0001-Related-tdf-127782-resize-the-print-dialog-to-its-op.patch
+Patch8: 0001-rhbz-1870501-crash-on-reexport-of-odg.patch
+Patch9: 0001-export-HYPERLINK-target-in-html-clipboard-export.patch
+Patch10: 0001-use-gdk_wayland_window_set_application_id-when-it-be.patch
+Patch11: 0001-tdf-137209-unparent-widgets-in-fragment-dtor.patch
+Patch12: 0001-rhbz-1891326-suggest-package-install-of-the-most-app.patch
+Patch13: 0001-0.5.1-is-sufficient.patch
+Patch14: 0001-munge-cmis-headers-to-remove-exception-specs.patch
+Patch15: 0001-1.2.25-is-sufficient.patch
+Patch16: 0001-replace-Palatino-Linotype-with-Liberation-Serif.patch
+Patch17: 0001-Revert-tdf-69060-lock-refreshing-font-data-when-load.patch
+Patch18: 0001-Resolves-rhbz-1893846-if-last-close-had-insert-index.patch
+Patch19: 0002-resource-leak.patch
+Patch20: 0003-copy_paste_error-data1-looks-like-a-copy-paste-error.patch
+Patch21: 0004-Fix-use-of-uninitialized-SwFEShell-bTableCopied.patch
+Patch22: 0005-cid-1460969-Uninitialized-scalar-field.patch
+Patch23: 0006-tdf-137897-scRetypePassInputDlg-re-allow-password-re.patch
+Patch24: 0007-tdf-137982-m_xFrame-is-already-disposed.patch
+Patch25: 0008-Resolves-tdf-137215-restore-original-modality-before.patch
+Patch26: 0001-rhbz-1882616-move-cursor-one-step-at-a-time-in-the-d.patch
 
 %if 0%{?rhel}
 # not upstreamed
@@ -286,10 +302,8 @@ Summary: All import / export filters
 Requires: %{name}-core%{?_isa} = %{epoch}:%{version}-%{release}
 Requires: %{name}-ure%{?_isa} = %{epoch}:%{version}-%{release}
 Requires: %{name}-calc%{?_isa} = %{epoch}:%{version}-%{release}
-Requires: %{name}-draw%{?_isa} = %{epoch}:%{version}-%{release}
 Requires: %{name}-graphicfilter%{?_isa} = %{epoch}:%{version}-%{release}
 Requires: %{name}-impress%{?_isa} = %{epoch}:%{version}-%{release}
-Requires: %{name}-math%{?_isa} = %{epoch}:%{version}-%{release}
 Requires: %{name}-writer%{?_isa} = %{epoch}:%{version}-%{release}
 Requires: %{name}-xsltfilter%{?_isa} = %{epoch}:%{version}-%{release}
 
@@ -310,6 +324,7 @@ Requires: %{name}-langpack-en = %{epoch}:%{version}-%{release}
 # rhbz#949106 libreoffice-core drags in both openjdk 1.7.0 and 1.8.0
 Requires: java-headless >= 1:1.6
 Obsoletes: libreoffice-headless < 1:4.4.0.0
+Obsoletes: libreoffice-math-debuginfo < 1:6.4.7.2
 Provides: libreoffice-headless = %{epoch}:%{version}-%{release}
 Provides: libreoffice-headless%{?_isa} = %{epoch}:%{version}-%{release}
 %if 0%{?rhel}
@@ -404,7 +419,6 @@ programming model when more complex, nonlinear programming is required.
 %package ogltrans
 Summary: 3D OpenGL slide transitions for LibreOffice
 Requires: %{name}-core%{?_isa} = %{epoch}:%{version}-%{release}
-Requires: %{name}-impress%{?_isa} = %{epoch}:%{version}-%{release}
 Requires: %{name}-ure%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description ogltrans
@@ -414,7 +428,6 @@ Requires good quality 3D support for your graphics card for best experience.
 %package pdfimport
 Summary: PDF Importer for LibreOffice Draw
 Requires: %{name}-core%{?_isa} = %{epoch}:%{version}-%{release}
-Requires: %{name}-draw%{?_isa} = %{epoch}:%{version}-%{release}
 Requires: %{name}-ure%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description pdfimport
@@ -476,6 +489,7 @@ The LibreOffice Drawing Application.
 Summary: LibreOffice Presentation Application
 Requires: %{name}-core%{?_isa} = %{epoch}:%{version}-%{release}
 Requires: %{name}-data = %{epoch}:%{version}-%{release}
+Requires: %{name}-ogltrans%{?_isa} = %{epoch}:%{version}-%{release}
 Requires: %{name}-pdfimport%{?_isa} = %{epoch}:%{version}-%{release}
 Requires: %{name}-pyuno%{?_isa} = %{epoch}:%{version}-%{release}
 Requires: %{name}-graphicfilter%{?_isa} = %{epoch}:%{version}-%{release}
@@ -605,6 +619,7 @@ Requires: %{name}-core%{?_isa} = %{epoch}:%{version}-%{release}
 Requires: %{name}-ure%{?_isa} = %{epoch}:%{version}-%{release}
 Requires: gstreamer1(element-gtksink)%{?mark64}
 Obsoletes: libreoffice-gtk2 < 1:6.2.0.0
+Obsoletes: libreoffice-gtk2-debuginfo < 1:6.2.0.0
 Supplements: (%{name}-core%{?_isa} and gtk3%{?_isa})
 
 %description gtk3
@@ -740,7 +755,11 @@ This package provides gdb pretty printers for package %{name}.
 Summary: %{langname} language pack for LibreOffice \
 Requires: %{name}-core%{?_isa} = %{epoch}:%{version}-%{release} \
 %{-a:Requires: autocorr-%{-a*}}%{!-a:%{-A:Requires: autocorr-%{lang}}} \
+%if 0%{?rhel} && 0%{?rhel} < 9 \
 %{-f:Requires: font(:lang=%{-f*})}%{!-f:%{-F:Requires: font(:lang=%{lang})}} \
+%else \
+%{-f:Recommends: langpacks-%{-f*}}%{!-f:%{-F:Recommends: langpacks-%{lang}}} \
+%endif \
 %{-h:Requires: hunspell-%{-h*}}%{!-h:%{-H:Requires: hunspell-%{lang}}} \
 %{-m:Requires: mythes-%{-m*}}%{!-m:%{-M:Requires: mythes-%{lang}}} \
 %{-y:Requires: hyphen-%{-y*}}%{!-y:%{-Y:Requires: hyphen-%{lang}}} \
@@ -811,84 +830,85 @@ Rules for auto-correcting common %{langname} typing errors. \
 
 %if %{with langpacks}
 
-%langpack -l af -n Afrikaans -F -H -Y -A
-%langpack -l ar -n Arabic -F -H -s ctl -T
-%langpack -l as -n Assamese -F -H -Y
+%langpack -l af -n Afrikaans -F -H -Y -A -X
+%langpack -l ar -n Arabic -F -H -s ctl -T -X
+%langpack -l as -n Assamese -F -H -Y -X
 %langpack -l bg -n Bulgarian -F -H -Y -M -A -T -X
-%langpack -l bn -n Bengali -F -H -Y -T
-%langpack -l br -n Breton -F -H
+%langpack -l bn -n Bengali -F -H -Y -T -X
+%langpack -l br -n Breton -F -H -X
 %langpack -l ca -n Catalan -F -H -Y -M -A -T -X
 %langpack -l cs -n Czech -F -H -Y -M -A -T -X
-%langpack -l cy -n Welsh -F -H -Y
+%langpack -l cy -n Welsh -F -H -Y -X
 %langpack -l da -n Danish -F -H -Y -M -A -T -X
 %langpack -l de -n German -F -H -Y -M -A -T -X
-%langpack -l dz -n Dzongkha -F -s ctl -T
-%langpack -l el -n Greek -F -H -Y -M -T
+%langpack -l dz -n Dzongkha -F -s ctl -T -X
+%langpack -l el -n Greek -F -H -Y -M -T -X
 %langpack -l es -n Spanish -F -H -Y -M -A -T -X
-%langpack -l et -n Estonian -F -H -Y -T
-%langpack -l eu -n Basque -F -H -Y -T
+%langpack -l et -n Estonian -F -H -Y -T -X
+%langpack -l eu -n Basque -F -H -Y -T -X
 %langpack -l fa -n Farsi -A -H -Y -s ctl -X
 %langpack -l fi -n Finnish -F -r libreoffice-voikko -A -T -X
 %langpack -l fr -n French -F -H -Y -M -A -T -X
-%langpack -l ga -n Irish -F -H -Y -M -A
-%langpack -l gl -n Galician -F -H -Y -T
-%langpack -l gu -n Gujarati -F -H -Y -s ctl -T
-%langpack -l he -n Hebrew -F -H -s ctl -T
+%langpack -l ga -n Irish -F -H -Y -M -A -X
+%langpack -l gl -n Galician -F -H -Y -T -X
+%langpack -l gu -n Gujarati -F -H -Y -s ctl -T -X
+%langpack -l he -n Hebrew -F -H -s ctl -T -X
 %langpack -l hi -n Hindi -F -H -Y -s ctl -T -X
 %langpack -l hr -n Croatian -F -H -Y -A -T -X
 %langpack -l hu -n Hungarian -F -H -Y -M -A -T -X
 %{baseinstdir}/share/wordbook/hu_AkH11.dic
-%langpack -l id -n Indonesian -F -H -Y -T
+%langpack -l id -n Indonesian -F -H -Y -T -X
 %langpack -l it -n Italian -F -H -Y -M -A -T -X
 %langpack -l ja -n Japanese -F -A -s cjk -T -X
-%langpack -l kk -n Kazakh -F -H
-%langpack -l kn -n Kannada -F -H -Y
+%langpack -l kk -n Kazakh -F -H -X
+%langpack -l kn -n Kannada -F -H -Y -X
 %langpack -l ko -n Korean -F -H -A -s cjk -T -X
 %langpack -l lt -n Lithuanian -F -H -Y -A -T -X
-%langpack -l lv -n Latvian -F -H -Y -M -T
-%langpack -l mai -n Maithili -F
-%langpack -l ml -n Malayalam -F -H -Y
-%langpack -l mr -n Marathi -F -H -Y
-%langpack -l nb -n Bokmal -F -H -Y -M -T
-%langpack -l nl -n Dutch -F -H -Y -M -A -T -X
+%langpack -l lv -n Latvian -F -H -Y -M -T -X
+%langpack -l mai -n Maithili -F -X
+%langpack -l ml -n Malayalam -F -H -Y -X
+%langpack -l mr -n Marathi -F -H -Y -X
+%langpack -l nb -n Bokmal -F -H -Y -M -T -X
+%langpack -l nl -n Dutch -F -H -Y -M -A -T -X -X
 %langpack -l nn -n Nynorsk -F -H -Y -M -T
 %define langpack_lang Southern Ndebele
-%langpack -l nr -n %{langpack_lang} -F -H
+%langpack -l nr -n %{langpack_lang} -F -H -X
 %define langpack_lang Northern Sotho
-%langpack -l nso -n %{langpack_lang} -F -H
-%langpack -l or -n Odia -F -H -Y -s ctl
-%langpack -l pa -n Punjabi -F -H -Y -s ctl -L pa-IN -g pa_IN
+%langpack -l nso -n %{langpack_lang} -F -H -X
+%langpack -l or -n Odia -F -H -Y -s ctl -X
+%langpack -l pa -n Punjabi -F -H -Y -s ctl -L pa-IN -g pa_IN -X
 %langpack -l pl -n Polish -F -H -Y -M -A -T -X
 %define langpack_lang Brazilian Portuguese
 %langpack -l pt-BR -n %{langpack_lang} -f pt -h pt -y pt -m pt -a pt -p pt_BR -T -X -g pt_BR
 %langpack -l pt-PT -n Portuguese -f pt -h pt -y pt -m pt -a pt -p pt_PT -T -L pt -x pt
 %langpack -l ro -n Romanian -A -F -H -Y -M -T -X
 %langpack -l ru -n Russian -F -H -Y -M -A -T -X
-%langpack -l si -n Sinhalese -F -H -S ctl -T
+%langpack -l si -n Sinhalese -F -H -S ctl -T -X
 %langpack -l sk -n Slovak -F -H -Y -M -A -T -X
 %langpack -l sl -n Slovenian -F -H -Y -M -A -T -X
 %{baseinstdir}/share/wordbook/sl.dic
 
 #rhbz#452379 clump serbian translations together
-%langpack -l sr -n Serbian -F -H -Y -A -i sr-Latn -k sr@latin -j sr_Latn
-%langpack -l ss -n Swati -F -H
+%langpack -l sr -n Serbian -F -H -Y -A -i sr-Latn -k sr@latin -j sr_Latn -x sr*
+%langpack -l ss -n Swati -F -H -X
 %define langpack_lang Southern Sotho
-%langpack -l st -n %{langpack_lang} -F -H
+# note that langpacks-st seems to be missing as of the time of writing, so no -F here
+%langpack -l st -n %{langpack_lang} -H -X
 %langpack -l sv -n Swedish -F -H -Y -M -A -T -X
-%langpack -l ta -n Tamil -F -H -Y -s ctl -T
-%langpack -l te -n Telugu -F -H -Y
-%langpack -l th -n Thai -F -H -s ctl -c ctlseqcheck_th
-%langpack -l tn -n Tswana -F -H
+%langpack -l ta -n Tamil -F -H -Y -s ctl -T -X
+%langpack -l te -n Telugu -F -H -Y -X
+%langpack -l th -n Thai -F -H -s ctl -c ctlseqcheck_th -X
+%langpack -l tn -n Tswana -F -H -X
 %langpack -l tr -n Turkish -F -A -T -X
-%langpack -l ts -n Tsonga -F -H
-%langpack -l uk -n Ukrainian -F -H -Y -M -T
-%langpack -l ve -n Venda -F -H
-%langpack -l xh -n Xhosa -F -H
+%langpack -l ts -n Tsonga -F -H -X
+%langpack -l uk -n Ukrainian -F -H -Y -M -T -X
+%langpack -l ve -n Venda -F -H -X
+%langpack -l xh -n Xhosa -F -H -X
 %define langpack_lang Simplified Chinese
 %langpack -l zh-Hans -n %{langpack_lang} -f zh-cn -a zh -p zh_CN -s cjk -T -L zh-CN -x zh-CN -g zh_CN
 %define langpack_lang Traditional Chinese
 %langpack -l zh-Hant -n %{langpack_lang} -f zh-tw -a zh -p zh_TW -s cjk -T -L zh-TW -x zh-TW -g zh_TW
-%langpack -l zu -n Zulu -F -H -Y
+%langpack -l zu -n Zulu -F -H -Y -X
 %undefine langpack_lang
 
 %endif
@@ -998,6 +1018,8 @@ sed -i -e /CppunitTest_sw_ooxmlexport10/d sw/Module_sw.mk
 sed -i -e /CppunitTest_sw_uiwriter/d sw/Module_sw.mk
 sed -i -e /CppunitTest_sc_subsequent_filters_test/d sc/Module_sc.mk
 %endif
+sed -i -e /CppunitTest_sal_osl/d sal/Module_sal.mk
+
 git commit -q -a -m 'temporarily disable failing tests'
 
 # Seeing .git dir makes some of the build tools change their behavior.
@@ -1042,7 +1064,7 @@ SMP_MFLAGS=%{?_smp_mflags}
 SMP_MFLAGS=$[${SMP_MFLAGS/-j/}]
 
 %if 0%{?flatpak}
-%define flatpakoptions --with-boost-libdir=%{_libdir} --with-jfreereport-jar=/app/share/java/flow-engine.jar --with-libbase-jar=/app/share/java/libbase.jar --with-libfonts-jar=/app/share/java/libfonts.jar --with-libformula-jar=/app/share/java/libformula.jar --with-liblayout-jar=/app/share/java/liblayout.jar --with-libloader-jar=/app/share/java/libloader.jar --with-librepository-jar=/app/share/java/librepository.jar --with-libserializer-jar=/app/share/java/libserializer.jar --with-libxml-jar=/app/share/java/libxml.jar FIREBIRDCONFIG=%{_libdir}/fb_config QT4INC=%{_includedir}
+%define flatpakoptions --with-boost-libdir=%{_libdir} --with-beanshell-jar=/app/share/java/bsh.jar --with-commons-logging-jar=/app/share/java/commons-logging.jar --with-external-dict-dir=/app/share/myspell --with-external-hyph-dir=/app/share/hyphen --with-external-thes-dir=/app/share/mythes --with-flute-jar=/app/share/java/flute.jar --with-jdk-home=/app/lib/jvm/java-1.8.0-openjdk --with-jfreereport-jar=/app/share/java/flow-engine.jar --with-libbase-jar=/app/share/java/libbase.jar --with-libfonts-jar=/app/share/java/libfonts.jar --with-libformula-jar=/app/share/java/libformula.jar --with-liblayout-jar=/app/share/java/liblayout.jar --with-libloader-jar=/app/share/java/libloader.jar --with-librepository-jar=/app/share/java/librepository.jar --with-libserializer-jar=/app/share/java/libserializer.jar --with-libxml-jar=/app/share/java/libxml.jar --with-sac-jar=/app/share/java/sac.jar FIREBIRDCONFIG=%{_libdir}/fb_config QT4INC=%{_includedir}
 %endif
 
 # TODO: enable coinmp?
@@ -1057,8 +1079,7 @@ touch autogen.lastrun
  --disable-openssl \
  --disable-firebird-sdbc \
  --disable-pdfium \
- --disable-systray \
- --disable-gtk \
+ --disable-qrcodegen \
  --enable-dconf \
  --enable-evolution2 \
  --enable-ext-nlpsolver \
@@ -1105,7 +1126,7 @@ pushd $WORKDIR/CustomTarget/sysui/share/libreoffice
 popd
 mkdir $WORKDIR/os-integration
 cp -pr $WORKDIR/CustomTarget/sysui/share/output/usr/share/* $WORKDIR/os-integration
-cp -pr $WORKDIR/CustomTarget/sysui/share/output/girepository-1.0/LOKDocView-%{girapiversion}.* $WORKDIR/os-integration
+cp -pr $WORKDIR/CustomTarget/sysui/share/libreoffice/LOKDocView-%{girapiversion}.* $WORKDIR/os-integration
 
 %if %{with smallbuild}
 # remove the biggest offenders
@@ -1314,8 +1335,8 @@ for file in *.desktop; do
         -e "s/$PRODUCTVERSIONSHORT//g" \
         $file
 done
-# rhbz#156677 / rhbz#186515 do not show math and startcenter
-sed -i -e /NoDisplay/s/false/true/ math.desktop startcenter.desktop
+# rhbz#186515 do not show startcenter
+sed -i -e /NoDisplay/s/false/true/ startcenter.desktop
 # relocate the .desktop and icon files
 install -m 0755 -d %{buildroot}%{_datadir}/applications
 for app in base calc draw impress math startcenter writer xsltfilter; do
@@ -1324,6 +1345,13 @@ for app in base calc draw impress math startcenter writer xsltfilter; do
     install -m 0644 -p $app.desktop %{buildroot}%{_datadir}/applications/libreoffice-$app.desktop
 done
 popd
+%if 0%{?flatpak}
+# Transform the libreoffice-*.desktop files into
+# org.libreoffice.LibreOffice.*.desktop ones:
+solenv/bin/assemble-flatpak-desktop.sh %{buildroot}%{_datadir}/applications/ \
+ %{buildroot}%{_datadir}/applications/
+rm %{buildroot}%{_datadir}/applications/libreoffice-*.desktop
+%endif
 
 pushd $WORKDIR/os-integration
 #get rid of the gnome icons and other unneeded files
@@ -1344,7 +1372,7 @@ install -m 0644 -p mime/packages/libreoffice$PRODUCTVERSION.xml %{buildroot}%{_d
 
 %if 0%{?fedora}
 # restrict abipkgdiff to shared objects that actually have a stable ABI
-for pkg in core base officebean ogltrans pdfimport calc writer impress math graphicfilter postgresql ure pyuno x11 gtk3 kde5 libreofficekit; do
+for pkg in core base officebean ogltrans pdfimport calc writer impress graphicfilter postgresql ure pyuno x11 gtk3 kde5 libreofficekit; do
     cat > %{buildroot}%{baseinstdir}/program/${pkg}.abignore << _EOF
 [suppress_file]
 file_name_not_regexp=.*\.so\.[0-9]+
@@ -1356,7 +1384,7 @@ done
 install -m 0755 -d %{buildroot}%{_libdir}/girepository-1.0
 install -m 0644 -p LOKDocView-%{girapiversion}.typelib %{buildroot}%{_libdir}/girepository-1.0/LOKDocView-%{girapiversion}.typelib
 install -m 0755 -d %{buildroot}%{_libdir}/gir-1.0
-install -m 0644 -p gir-1.0/LOKDocView-%{girapiversion}.gir %{buildroot}%{_libdir}/gir-1.0/LOKDocView-%{girapiversion}.gir
+install -m 0644 -p LOKDocView-%{girapiversion}.gir %{buildroot}%{_libdir}/gir-1.0/LOKDocView-%{girapiversion}.gir
 mv %{buildroot}%{baseinstdir}/program/liblibreofficekitgtk.so %{buildroot}%{_libdir}
 popd
 
@@ -1395,6 +1423,19 @@ install -m 0644 -p %{SOURCE46} %{buildroot}%{_datadir}/icons/hicolor/symbolic/ap
 install -m 0644 -p %{SOURCE47} %{buildroot}%{_datadir}/icons/hicolor/symbolic/apps
 install -m 0644 -p %{SOURCE48} %{buildroot}%{_datadir}/icons/hicolor/symbolic/apps
 
+%if 0%{?flatpak}
+# Duplicate icons/*/*/apps/libreoffice-* as
+# icons/*/*/apps/org.libreoffice.LibreOffice.* (so they end up "with both their
+# original libreoffice-* name as well as the org.libreoffice name needed by
+# Flatpak, which fixes the window icons", see <https://github.com/flathub/
+# org.libreoffice.LibreOffice/commit/945f6caad87658b1df1e8918bd5f64939058ab7f>
+# "clean up desktop integration"):
+for i in %{buildroot}%{_datadir}/icons/*/*/apps/libreoffice-*; do
+    cp -a "$i" \
+     "$(dirname "$i")"/org.libreoffice.LibreOffice."${i##*/apps/libreoffice-}"
+done
+%endif
+
 # install man pages
 install -m 0755 -d %{buildroot}%{_mandir}/man1
 install -m 0644 -p sysui/desktop/man/*.1 %{buildroot}%{_mandir}/man1
@@ -1423,6 +1464,26 @@ appstream-util replace-screenshots %{buildroot}%{_datadir}/metainfo/libreoffice-
 appstream-util replace-screenshots %{buildroot}%{_datadir}/metainfo/libreoffice-impress.appdata.xml \
   https://raw.githubusercontent.com/hughsie/fedora-appstream/master/screenshots-extra/libreoffice-impress/a.png 
 %endif
+%if 0%{?flatpak}
+# Assemble the libreoffice-*.appdata.xml files into a single
+# org.libreoffice.LibreOffice.appdata.xml; first create the single file:
+solenv/bin/assemble-flatpak-appdata-step1.sh \
+ %{buildroot}%{_datadir}/metainfo/ 0
+%if 0%{?fedora}
+# ...then update the screenshots in the single file (see above):
+appstream-util replace-screenshots \
+ %{buildroot}%{_datadir}/metainfo/org.libreoffice.LibreOffice.appdata.xml \
+ https://raw.githubusercontent.com/hughsie/fedora-appstream/master/screenshots-extra/libreoffice-writer/a.png \
+ https://raw.githubusercontent.com/hughsie/fedora-appstream/master/screenshots-extra/libreoffice-writer/b.png \
+ https://raw.githubusercontent.com/hughsie/fedora-appstream/master/screenshots-extra/libreoffice-calc/a.png \
+ https://raw.githubusercontent.com/hughsie/fedora-appstream/master/screenshots-extra/libreoffice-draw/a.png \
+ https://raw.githubusercontent.com/hughsie/fedora-appstream/master/screenshots-extra/libreoffice-impress/a.png
+%endif
+# ...then append the original files to the single file:
+solenv/bin/assemble-flatpak-appdata-step2.sh \
+ %{buildroot}%{_datadir}/metainfo/ %{buildroot}%{_datadir}/metainfo/
+rm %{buildroot}%{_datadir}/metainfo/libreoffice-*.appdata.xml
+%endif
 
 # rhbz#1247399 - move stable API jars to noarch java location
 install -m 0755 -d %{buildroot}%{_javadir}/%{name}
@@ -1437,8 +1498,8 @@ for jar in %{buildroot}%{baseinstdir}/program/classes/*.jar; do
 done
 
 %check
-%ifnarch ppc64 s390x aarch64
-# make
+%ifnarch ppc64 s390x aarch64 armv7hl
+make
 # we don't need this anymore
 rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %endif
@@ -1503,7 +1564,7 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %{baseinstdir}/program/libdbahsqllo.so
 %{baseinstdir}/program/libdbaselo.so
 %{baseinstdir}/program/libdbaxmllo.so
-%{baseinstdir}/program/libdbmmlo.so
+#{baseinstdir}/program/libdbmmlo.so
 %{baseinstdir}/program/libdbpool2.so
 %{baseinstdir}/program/libdbtoolslo.so
 %{baseinstdir}/program/libdbulo.so
@@ -1609,6 +1670,8 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %{baseinstdir}/program/services/services.rdb
 %{baseinstdir}/program/libsimplecanvaslo.so
 %{baseinstdir}/program/libslideshowlo.so
+%{baseinstdir}/program/libsmlo.so
+%{baseinstdir}/program/libsmdlo.so
 %{baseinstdir}/program/libsofficeapp.so
 %{baseinstdir}/program/libstringresourcelo.so
 %{baseinstdir}/program/libsysshlo.so
@@ -1638,6 +1701,7 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %dir %{baseinstdir}/share/config
 %{baseinstdir}/share/config/images_breeze.zip
 %{baseinstdir}/share/config/images_breeze_dark.zip
+%{baseinstdir}/share/config/images_breeze_dark_svg.zip
 %{baseinstdir}/share/config/images_colibre.zip
 %{baseinstdir}/share/config/images_elementary.zip
 %{baseinstdir}/share/config/images_helpimg.zip
@@ -1645,6 +1709,7 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %{baseinstdir}/share/config/images_karasa_jaga_svg.zip
 %{baseinstdir}/share/config/images_sifr.zip
 %{baseinstdir}/share/config/images_sifr_dark.zip
+%{baseinstdir}/share/config/images_sifr_dark_svg.zip
 %{baseinstdir}/share/config/images_sifr_svg.zip
 %{baseinstdir}/share/config/images_tango.zip
 %{baseinstdir}/share/config/images_breeze_svg.zip
@@ -1669,9 +1734,11 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %config %{baseinstdir}/share/psprint/psprint.conf
 %{baseinstdir}/share/psprint/driver
 %dir %{baseinstdir}/share/registry
+%{baseinstdir}/share/registry/draw.xcd
 %{baseinstdir}/share/registry/gnome.xcd
 %{baseinstdir}/share/registry/lingucomponent.xcd
 %{baseinstdir}/share/registry/main.xcd
+%{baseinstdir}/share/registry/math.xcd
 %{baseinstdir}/share/registry/oo-ad-ldap.xcd.sample
 %{baseinstdir}/share/registry/oo-ldap.xcd.sample
 %dir %{baseinstdir}/share/registry/res
@@ -1749,7 +1816,12 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %{baseinstdir}/share/filter/vml-shape-types
 %{baseinstdir}/share/xdg/
 %{baseinstdir}/program/redirectrc
+%if 0%{?flatpak}
+%{_datadir}/metainfo/org.libreoffice.LibreOffice.appdata.xml
+%{_datadir}/applications/org.libreoffice.LibreOffice.desktop
+%else
 %{_datadir}/applications/libreoffice-startcenter.desktop
+%endif
 #launchers
 %{_bindir}/libreoffice
 %{_bindir}/openoffice.org
@@ -1767,6 +1839,7 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %{baseinstdir}/program/classes/reportbuilder.jar
 %{baseinstdir}/program/classes/reportbuilderwizard.jar
 %{baseinstdir}/program/classes/sdbc_hsqldb.jar
+%{baseinstdir}/program/access2base.py
 %if 0%{?fedora}
 %{baseinstdir}/program/base.abignore
 %endif
@@ -1779,8 +1852,12 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %{baseinstdir}/share/registry/base.xcd
 %{baseinstdir}/share/registry/reportbuilder.xcd
 %{baseinstdir}/program/sbase
+%if 0%{?flatpak}
+%{_datadir}/applications/org.libreoffice.LibreOffice.base.desktop
+%else
 %{_datadir}/metainfo/libreoffice-base.appdata.xml
 %{_datadir}/applications/libreoffice-base.desktop
+%endif
 %{_bindir}/oobase
 %{_mandir}/man1/oobase.1*
 
@@ -1875,17 +1952,24 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %{baseinstdir}/share/registry/calc.xcd
 %{baseinstdir}/program/pagein-calc
 %{baseinstdir}/program/scalc
+%if 0%{?flatpak}
+%{_datadir}/applications/org.libreoffice.LibreOffice.calc.desktop
+%else
 %{_datadir}/metainfo/libreoffice-calc.appdata.xml
 %{_datadir}/applications/libreoffice-calc.desktop
+%endif
 %{_bindir}/oocalc
 %{_mandir}/man1/oocalc.1*
 
 %files draw
-%{baseinstdir}/share/registry/draw.xcd
 %{baseinstdir}/program/pagein-draw
 %{baseinstdir}/program/sdraw
+%if 0%{?flatpak}
+%{_datadir}/applications/org.libreoffice.LibreOffice.draw.desktop
+%else
 %{_datadir}/metainfo/libreoffice-draw.appdata.xml
 %{_datadir}/applications/libreoffice-draw.desktop
+%endif
 %{_bindir}/oodraw
 %{_mandir}/man1/oodraw.1*
 
@@ -1909,8 +1993,12 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %{baseinstdir}/share/registry/writer.xcd
 %{baseinstdir}/program/pagein-writer
 %{baseinstdir}/program/swriter
+%if 0%{?flatpak}
+%{_datadir}/applications/org.libreoffice.LibreOffice.writer.desktop
+%else
 %{_datadir}/metainfo/libreoffice-writer.appdata.xml
 %{_datadir}/applications/libreoffice-writer.desktop
+%endif
 %{_bindir}/oowriter
 %{_mandir}/man1/oowriter.1*
 
@@ -1929,20 +2017,22 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %{baseinstdir}/share/registry/impress.xcd
 %{baseinstdir}/program/pagein-impress
 %{baseinstdir}/program/simpress
+%if 0%{?flatpak}
+%{_datadir}/applications/org.libreoffice.LibreOffice.impress.desktop
+%else
 %{_datadir}/metainfo/libreoffice-impress.appdata.xml
 %{_datadir}/applications/libreoffice-impress.desktop
+%endif
 %{_bindir}/ooimpress
 %{_mandir}/man1/ooimpress.1*
 
 %files math
-%if 0%{?fedora}
-%{baseinstdir}/program/math.abignore
-%endif
-%{baseinstdir}/program/libsmlo.so
-%{baseinstdir}/program/libsmdlo.so
-%{baseinstdir}/share/registry/math.xcd
 %{baseinstdir}/program/smath
+%if 0%{?flatpak}
+%{_datadir}/applications/org.libreoffice.LibreOffice.math.desktop
+%else
 %{_datadir}/applications/libreoffice-math.desktop
+%endif
 %{_bindir}/oomath
 %{_mandir}/man1/oomath.1*
 
@@ -1959,7 +2049,11 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %files xsltfilter
 %{baseinstdir}/share/xslt
 %{baseinstdir}/share/registry/xsltfilter.xcd
+%if 0%{?flatpak}
+%{_datadir}/applications/org.libreoffice.LibreOffice.xsltfilter.desktop
+%else
 %{_datadir}/applications/libreoffice-xsltfilter.desktop
+%endif
 
 %files postgresql
 %if 0%{?fedora}
@@ -2082,6 +2176,10 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %files data
 %{_datadir}/icons/hicolor/*/*/libreoffice*
 %{_datadir}/icons/locolor/*/*/libreoffice*
+%if 0%{?flatpak}
+%{_datadir}/icons/hicolor/*/*/org.libreoffice.LibreOffice.*
+%{_datadir}/icons/locolor/*/*/org.libreoffice.LibreOffice.*
+%endif
 %{_datadir}/mime-info/libreoffice.*
 %{_datadir}/mime/packages/libreoffice.xml
 # TODO: rename -data to -core-common?
@@ -2130,8 +2228,8 @@ done
 %if 0%{?fedora}
 %{baseinstdir}/program/kde5.abignore
 %endif
-%{baseinstdir}/program/libkde5be1lo.so
-%{baseinstdir}/program/libvclplug_kde5lo.so
+%{baseinstdir}/program/libkf5be1lo.so
+%{baseinstdir}/program/libvclplug_kf5lo.so
 %{baseinstdir}/program/libvclplug_qt5lo.so
 
 %files kf5
@@ -2153,6 +2251,24 @@ done
 %{_includedir}/LibreOfficeKit
 
 %changelog
+* Wed Feb 03 2021 Caolán McNamara <caolanm@redhat.com> - 1:6.4.7.2-5
+- Resolves: rhbz#1924619 bad insertion of emoji
+
+* Mon Nov 09 2020 Caolán McNamara <caolanm@redhat.com> - 1:6.4.7.2-4
+- Resolves: rhbz#1889801 rebuild for poppler
+
+* Thu Oct 29 2020 Caolán McNamara <caolanm@redhat.com> - 1:6.4.7.2-3
+- Related: rhbz#1874234 fix upgrade dependency problems
+
+* Wed Oct 28 2020 Caolán McNamara <caolanm@redhat.com> - 1:6.4.7.2-2
+- Related: rhbz#1874234 hang in check
+
+* Wed Oct 21 2020 Caolán McNamara <caolanm@redhat.com> - 1:6.4.7.2-1
+- Resolves: rhbz#1874234 latest stable release
+
+* Wed Jul 08 2020 Caolán McNamara <caolanm@redhat.com> - 1:6.3.6.2-3
+- Obsoletes any libreoffice-gtk2-debuginfo along with libreoffice-gtk2
+
 * Tue Jun 02 2020 Caolán McNamara <caolanm@redhat.com> - 1:6.3.6.2-2
 - Resolves: rhbz#1841907 always produce utf-8 from gettext
 

@@ -1,4 +1,4 @@
-From 005507845c65714b78de36a332a5037f2f4f1a51 Mon Sep 17 00:00:00 2001
+From d6e2cdb0023e422546e3ece5bf9915f7c490ced8 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Caol=C3=A1n=20McNamara?= <caolanm@redhat.com>
 Date: Fri, 20 Mar 2020 14:24:05 +0000
 Subject: [PATCH] disble tip-of-the-day dialog by default
@@ -9,12 +9,12 @@ Change-Id: Ie7f0e3fe3dda12c2ec88c376d2b57419253ae5cf
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/officecfg/registry/schema/org/openoffice/Office/Common.xcs b/officecfg/registry/schema/org/openoffice/Office/Common.xcs
-index 6d54c81..04484eb 100644
+index e7c339e2e22e..9aa88ef1aa02 100644
 --- a/officecfg/registry/schema/org/openoffice/Office/Common.xcs
 +++ b/officecfg/registry/schema/org/openoffice/Office/Common.xcs
-@@ -5468,7 +5468,7 @@
+@@ -5570,7 +5570,7 @@
          <info>
-           <desc>Determines whether the Tip-Of-The-Day dialog is shown on startup.</desc>
+           <desc>Determines whether the Tip-of-the-Day dialog is shown on startup.</desc>
          </info>
 -        <value>true</value>
 +        <value>false</value>
