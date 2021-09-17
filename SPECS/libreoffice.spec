@@ -54,7 +54,7 @@ Summary:        Free Software Productivity Suite
 Name:           libreoffice
 Epoch:          1
 Version:        %{libo_version}.2
-Release:        5%{?libo_prerelease}%{?dist}
+Release:        6%{?libo_prerelease}%{?dist}
 License:        (MPLv1.1 or LGPLv3+) and LGPLv3 and LGPLv2+ and BSD and (MPLv1.1 or GPLv2 or LGPLv2 or Netscape) and Public Domain and ASL 2.0 and MPLv2.0 and CC0
 URL:            http://www.libreoffice.org/
 
@@ -267,6 +267,8 @@ Patch23: 0006-tdf-137897-scRetypePassInputDlg-re-allow-password-re.patch
 Patch24: 0007-tdf-137982-m_xFrame-is-already-disposed.patch
 Patch25: 0008-Resolves-tdf-137215-restore-original-modality-before.patch
 Patch26: 0001-rhbz-1882616-move-cursor-one-step-at-a-time-in-the-d.patch
+Patch27: 0001-rhbz-1980800-allow-convert-to-csv-to-write-each-shee.patch
+Patch28: 0001-Resolves-tdf-132739-two-style-tags-where-there-shoul.patch
 
 %if 0%{?rhel}
 # not upstreamed
@@ -2251,6 +2253,11 @@ done
 %{_includedir}/LibreOfficeKit
 
 %changelog
+* Mon Sep 06 2021 Caolán McNamara <caolanm@redhat.com> - 1:6.4.7.2-6
+- Resolves: rhbz#1980800 allow convert to csv to write each sheet to
+  separate file
+- Resolves: rhbz#1992695 two style tags where there should be one
+
 * Wed Feb 03 2021 Caolán McNamara <caolanm@redhat.com> - 1:6.4.7.2-5
 - Resolves: rhbz#1924619 bad insertion of emoji
 
