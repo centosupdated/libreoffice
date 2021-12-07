@@ -1,5 +1,5 @@
 # download path contains version without the last (fourth) digit
-%global libo_version 7.1.5
+%global libo_version 7.1.7
 # Should contain .alphaX / .betaX, if this is pre-release (actually
 # pre-RC) version. The pre-release string is part of tarball file names,
 # so we need a way to define it easily at one place.
@@ -50,7 +50,7 @@ Summary:        Free Software Productivity Suite
 Name:           libreoffice
 Epoch:          1
 Version:        %{libo_version}.2
-Release:        4%{?libo_prerelease}%{?dist}
+Release:        3%{?libo_prerelease}%{?dist}
 License:        (MPLv1.1 or LGPLv3+) and LGPLv3 and LGPLv2+ and BSD and (MPLv1.1 or GPLv2 or LGPLv2 or Netscape) and Public Domain and ASL 2.0 and MPLv2.0 and CC0
 URL:            http://www.libreoffice.org/
 
@@ -116,7 +116,6 @@ BuildRequires: perl(base)
 BuildRequires: glibc-all-langpacks
 BuildRequires: libappstream-glib
 %endif
-BuildRequires: ucpp
 BuildRequires: zip
 
 # libs / headers - common
@@ -255,9 +254,15 @@ Patch5: 0001-Get-rid-of-apache-commons-logging.patch
 Patch6: 0001-gtk3-workaround-missing-gdk_threads_enter-calls-in-e.patch
 Patch7: 0001-Replace-inet_ntoa-with-inet_ntop.patch
 Patch8: 0001-Simplify-construction-of-a-hardcoded-IPv4-address.patch
-Patch9: 0001-Remove-unused-DOCTYPE-from-odk-examples-xcu-file.patch
-Patch10: 0001-math.desktop-include-Spreadsheet-category.patch
-Patch11: 0001-rhbz-1980800-allow-convert-to-csv-to-write-each-shee.patch
+Patch9: 0001-math.desktop-include-Spreadsheet-category.patch
+Patch10: 0001-rhbz-1980800-allow-convert-to-csv-to-write-each-shee.patch
+Patch11: 0001-make-with-idlc-cpp-cpp-work-for-gcc-cpp-as-a-ucpp-re.patch
+Patch12: 0001-Revert-tdf-101630-gdrive-support-w-oAuth-and-Drive-A.patch
+Patch13: 0001-document-new-shouldn-t-get-prefixed-to-become-libreo.patch
+Patch14: 0001-Resolves-tdf-145567-restore-focus-to-the-usual-frame.patch
+Patch15: 0001-Resolves-tdf-140250-don-t-share-adjustments-between-.patch
+Patch16: 0001-fix-comparison-when-searching-cache.patch
+Patch17: 0001-tdf-121546-sw-don-t-use-undo-array-s-m_pOutlineNodes.patch
 
 # not upstreamed
 Patch500: 0001-disable-libe-book-support.patch
@@ -1111,7 +1116,7 @@ touch autogen.lastrun
  --with-gdrive-client-secret="GYWrDtzyZQZ0_g5YoBCC6F0I" \
  --with-gdrive-client-id="457862564325.apps.googleusercontent.com" \
  --enable-python=system \
- --with-system-ucpp \
+ --with-idlc-cpp=cpp \
  %{distrooptions} \
  %{?bundling_options} \
  %{?archoptions} \
@@ -1497,7 +1502,7 @@ install -m 0755 -d %{buildroot}%{_javadir}/%{name}
 for jar in %{buildroot}%{baseinstdir}/program/classes/*.jar; do
     j=`basename $jar`
     case ${j%.jar} in
-        juh|jurt|ridl|unoloader|unoil|officebean)
+        juh|jurt|libreoffice|ridl|unoloader|unoil|officebean)
             mv $jar %{buildroot}%{_javadir}/%{name}
             ln -sr %{buildroot}%{_javadir}/%{name}/$j $jar
             ;;
@@ -2133,6 +2138,7 @@ rm -f %{buildroot}%{baseinstdir}/program/classes/smoketest.jar
 %dir %{_javadir}/%{name}
 %{_javadir}/%{name}/juh.jar
 %{_javadir}/%{name}/jurt.jar
+%{_javadir}/%{name}/libreoffice.jar
 %{_javadir}/%{name}/ridl.jar
 %{_javadir}/%{name}/unoloader.jar
 %license instdir/LICENSE
@@ -2243,7 +2249,23 @@ gtk-update-icon-cache -q %{_datadir}/icons/hicolor &>/dev/null || :
 %{_includedir}/LibreOfficeKit
 
 %changelog
-* Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com>
+* Mon Nov 22 2021 Caolán McNamara <caolanm@redhat.com> - 1:7.1.7.2-3
+- Resolves: rhbz2023185 merge in fedora 34 changes
+
+* Mon Nov 08 2021 Caolán McNamara <caolanm@redhat.com> - 1:7.1.7.2-2
+- Resolves: tdf#145567 restore start center focus to the right widget
+
+* Fri Oct 29 2021 Caolán McNamara <caolanm@redhat.com> - 1:7.1.7.2-1
+- Resolves: rhbz#2014990 upgrade to 7.1.7
+
+* Mon Oct 11 2021 Caolán McNamara <caolanm@redhat.com> - 1:7.1.6.2-2
+- Resolves: rhbz#2001452 upgrade to 7.1.6
+
+* Thu Aug 12 2021 Caolán McNamara <caolanm@redhat.com> - 1:7.1.5.2-5
+- replace use of ucpp with gcc cpp
+- Resolves: tdf#132739 two html style tags where there should be just one
+
+* Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1:7.1.5.2-4
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
 
