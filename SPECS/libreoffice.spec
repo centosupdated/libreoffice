@@ -2288,10 +2288,10 @@ done
 
 %changelog
 * Fri Oct 14 2022 Caolán McNamara <caolanm@redhat.com> - 1:6.4.7.2-12
-- Resolves: rhbz#2134752 CVE-2022-26305 Untrusted Macros
-- Resolves: rhbz#2134751 CVE-2022-26307 Weak Master Keys
-- Resolves: rhbz#2134750 CVE-2022-26306 Static Initialization Vector
-- Resolves: rhbz#2134753 CVE-2022-3140 Macro URL arbitrary script execution
+- Resolves: rhbz#2118928 CVE-2022-26305 Untrusted Macros
+- Resolves: rhbz#2118924 CVE-2022-26307 Weak Master Keys
+- Resolves: rhbz#2118920 CVE-2022-26306 Static Initialization Vector
+- Resolves: rhbz#2134702 CVE-2022-3140 Macro URL arbitrary script execution
 
 * Mon Mar 07 2022 Caolán McNamara <caolanm@redhat.com> - 1:6.4.7.2-11
 - Resolves: rhbz#2060559 CVE-2021-25636
