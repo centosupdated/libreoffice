@@ -57,7 +57,7 @@ Summary:        Free Software Productivity Suite
 Name:           libreoffice
 Epoch:          1
 Version:        %{libo_version}.1
-Release:        7%{?libo_prerelease}%{?dist}
+Release:        8%{?libo_prerelease}%{?dist}
 License:        (MPLv1.1 or LGPLv3+) and LGPLv3 and LGPLv2+ and BSD and (MPLv1.1 or GPLv2 or LGPLv2 or Netscape) and Public Domain and ASL 2.0 and MPLv2.0 and CC0
 URL:            http://www.libreoffice.org/
 
@@ -274,6 +274,10 @@ Patch18: 0001-annocheck-warning-about-missing-.note.gnu.property-s.patch
 Patch19: 0001-EditTextObjectImpl-copy-ctor-doesn-t-exactly-copy-Ed.patch
 Patch20: 0001-CVE-2021-25636.patch
 Patch21: 0001-Resolves-rhbz-2081661-gtk-critical-gtk_tree_view_scr.patch
+Patch22: 0001-CVE-2022-26305-compare-authors-using-Thumbprint.patch
+Patch23: 0002-CVE-2022-26307-make-hash-encoding-match-decoding.patch
+Patch24: 0003-CVE-2022-26306-add-Initialization-Vectors-to-passwor.patch
+Patch25: 0004-CVE-2022-2630-6-7-add-infobar-to-prompt-to-refresh-t.patch
 
 # not upstreamed
 Patch500: 0001-disable-libe-book-support.patch
@@ -2270,6 +2274,12 @@ gtk-update-icon-cache -q %{_datadir}/icons/hicolor &>/dev/null || :
 %{_includedir}/LibreOfficeKit
 
 %changelog
+* Thu Oct 20 2022 Caolán McNamara <caolanm@redhat.com> - 1:7.1.8.1-8
+- Resolves: rhbz#2134759 Untrusted Macros
+- Resolves: rhbz#2134757 Weak Master Keys
+- Resolves: rhbz#2134755 Static Initialization Vector
+- Resolves: rhbz#2134761 Macro URL arbitrary script execution
+
 * Tue May 10 2022 Caolán McNamara <caolanm@redhat.com> - 1:7.1.8.1-7
 - Resolves: rhbz#2081661 fix gtk_tree_view_scroll_to_cell assert
 
