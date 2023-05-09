@@ -278,6 +278,7 @@ Patch22: 0001-CVE-2022-26305-compare-authors-using-Thumbprint.patch
 Patch23: 0002-CVE-2022-26307-make-hash-encoding-match-decoding.patch
 Patch24: 0003-CVE-2022-26306-add-Initialization-Vectors-to-passwor.patch
 Patch25: 0004-CVE-2022-2630-6-7-add-infobar-to-prompt-to-refresh-t.patch
+Patch26: 0005-CVE-2022-3140-Filter-out-unwanted-command-URIs.patch
 
 # not upstreamed
 Patch500: 0001-disable-libe-book-support.patch
