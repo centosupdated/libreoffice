@@ -57,7 +57,7 @@ Summary:        Free Software Productivity Suite
 Name:           libreoffice
 Epoch:          1
 Version:        %{libo_version}.1
-Release:        25%{?libo_prerelease}%{?dist}
+Release:        26%{?libo_prerelease}%{?dist}
 License:        (MPLv1.1 or LGPLv3+) and LGPLv3 and LGPLv2+ and BSD and (MPLv1.1 or GPLv2 or LGPLv2 or Netscape) and Public Domain and ASL 2.0 and Artistic and MPLv2.0 and CC0
 URL:            http://www.libreoffice.org/
 
@@ -291,6 +291,12 @@ Patch61: CVE-2019-9854.patch
 Patch62: CVE-2019-9855.patch
 Patch63: 0001-rhbz-1728763-bg-of-blocks-is-black.patch
 Patch64: 0001-Resolves-rhbz-1900004-Support-Red-Hat-Inc.-as-Java-v.patch
+Patch65: 0001-CVE-2022-38745.patch
+Patch66: 0001-Obtain-actual-0-parameter-count-for-OR-AND-and-1-par.patch
+Patch67: 0002-Stack-check-safety-belt-before-fishing-in-muddy-wate.patch
+Patch68: 0003-Always-push-a-result-even-if-it-s-only-an-error.patch
+Patch69: 0001-disable-script-dump.patch
+Patch70: 0001-CVE-2023-6185-escape-url-passed-to-gstreamer.patch
 
 %if 0%{?rhel}
 # not upstreamed
@@ -1067,6 +1073,10 @@ git am %{patches}
 
 sed -i -e /CppunitTest_sw_ooxmlexport7/d sw/Module_sw.mk
 sed -i -e /CppunitTest_sd_import_tests/d sd/Module_sd.mk
+# Broken with system nss. See also upstream commit ac519af951541b7313a4c98e1bee463bf47356be
+sed -i -e '/^\s*CPPUNIT_TEST(testInsertCertificate_PEM_ODT);/d' desktop/qa/desktop_lib/test_desktop_lib.cxx
+sed -i -e '/^\s*CPPUNIT_TEST(testInsertCertificate_PEM_DOCX);/d' desktop/qa/desktop_lib/test_desktop_lib.cxx
+
 git commit -q -a -m 'temporarily disable failing tests'
 
 # Seeing .git dir makes some of the build tools change their behavior.
@@ -2353,6 +2363,12 @@ done
 %{_includedir}/LibreOfficeKit
 
 %changelog
+* Fri May 17 2024 Eike Rathke <erack@redhat.com> - 1:5.3.6.1-26
+- Fix CVE-2022-38745 Empty entry in Java class path
+- Fix CVE-2023-0950 Array Index UnderFlow in Calc Formula Parsing
+- Fix CVE-2023-1183 libreoffice: Arbitrary File Write
+- Fix CVE-2023-6185 escape url passed to gstreamer
+
 * Tue Dec 01 2020 Stephan Bergmann <sbergman@redhat.com> - 1:5.3.6.1-25
 - Resolves: rhbz#1900004 Support Red Hat, Inc. as Java vendor
 
